@@ -115,7 +115,7 @@ Archived earlier, at the start of Week 4 (Autumn):
 
 Always current (not tied to a week):
 - Half-term check-in: how is each subject going? (`weekly/check-in/`)
-- **What I learned today** (`weekly/today/`): daily recall, subject + 3–5 key words + one explaining sentence, sent to the parent's sheet.
+- **What I learned today** (`weekly/today/`): daily recall, subject + 3–5 key words + one explaining sentence, sent to the parent's sheet. A separate optional "Want to know more?" box below lets the child ask for more explanation or practice on any topic; it is sent as a Daily row with Key words `(wants more: <choice>)` and does not count as that day's recall.
 - **Feedback** (`feedback/feedback.json` + `feedback/index.html`): feedback written *to her* on marked work. Each entry `{id, date, subject, title, tool: "<subject>/<tool>/", mark?, summary, next, items[{block, q, mark, good, fix, model}]}`. Practice tools show the latest entry for their tool at the top and each item under its question (matched by block id); the Feedback page lists everything, with a "New" badge. Public, so codename only: no real name, school, teachers, level estimates or parent notes.
 - **Daily card**: manifest top-level `daily: {path, key}` puts a "What did you learn today?" card at the very top of the child's page: Write it / Nothing today buttons, a Mon–Fri strip (filled = written, dashed = nothing new), calm wording when done or at weekends. It reads `<key>days` written by the daily page. ember uses it.
 - **Home links**: manifest top-level `links: [{badge, title, path, feed?}]` add permanent rows to the This-week box (ember: My feedback with an "N new" count from `feed`).

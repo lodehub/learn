@@ -49,6 +49,9 @@ textarea{min-height:76px;resize:vertical}
 .done-msg.show{display:block}
 .wkend{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mute);margin:0 0 14px;display:none}
 .wkend.show{display:block}
+.ask h2{margin:0 0 4px}
+.ask .lede{margin:0 0 4px}
+.entry.want b{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -86,6 +89,19 @@ textarea{min-height:76px;resize:vertical}
   <div class="btns"><button class="btn" type="button" id="add">Save this lesson</button></div>
 </div>
 
+<div class="card ask" id="askCard">
+  <h2>Want to know more?</h2>
+  <p class="lede">Optional. Anything you'd like to understand better or practise more, from any lesson, even an old one. It goes into your homework.</p>
+  <label class="f">Subject</label>
+  <div class="chips" id="askSubj"></div>
+  <label class="f" for="askText">What would you like more on?</label>
+  <textarea id="askText" placeholder="e.g. linear equations: I get stuck when x is on both sides"></textarea>
+  <label class="f">What would help most?</label>
+  <div class="chips" id="askHow"></div>
+  <p class="hint" id="askHint"></p>
+  <div class="btns"><button class="btn" type="button" id="askAdd">Ask for this</button></div>
+</div>
+
 <h2>This week so far</h2>
 <div class="card" id="list"></div>
 <div id="sendSlot"></div>
@@ -116,6 +132,22 @@ if(/[?&]nothing\b/.test(location.search))$("noneBtn").onclick();
 if(days[iso(new Date())]==="done")$("noneCard").style.display="none";
 SUBJ.forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
   b.onclick=function(){subject=s;[].forEach.call($("subj").children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})};$("subj").appendChild(b)});
+var askSubject=null,askHow=null,HOW=["Explain it to me","More practice","Both"];
+function chipRow(box,list,pick){list.forEach(function(s){var b=document.createElement("button");b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
+  b.onclick=function(){pick(s);[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})};box.appendChild(b)})}
+function clearChips(box){[].forEach.call(box.children,function(x){x.setAttribute("aria-pressed","false")})}
+chipRow($("askSubj"),SUBJ,function(s){askSubject=s});
+chipRow($("askHow"),HOW,function(s){askHow=s});
+$("askAdd").onclick=function(){
+  var t=$("askText").value.trim(),h=$("askHint");
+  if(!t){$("askText").focus();h.textContent="Write what you'd like more on.";h.className="hint";return}
+  var e={id:Date.now().toString(36),date:iso(new Date()),subject:askSubject||"Other",words:"(wants more: "+(askHow||"not sure")+")",sentence:t,want:true};
+  entries.push(e);save("entries",entries);
+  if(LS){LS.put(e.id,{date:e.date,subject:e.subject,words:e.words,sentence:e.sentence});LS.flush()}
+  $("askText").value="";askSubject=null;askHow=null;clearChips($("askSubj"));clearChips($("askHow"));
+  h.textContent="Sent ✓ We'll build it into your homework.";h.className="hint ok";
+  draw();
+};
 function linked(t){return /\b(because|so|which means|therefore|this means|as a result|this shows|this suggests|due to|causes?|leads? to)\b/i.test(t)}
 $("sent").oninput=function(){var t=$("sent").value.trim();var h=$("hint");
   if(!t){h.textContent="";h.className="hint";return}
@@ -141,12 +173,12 @@ function draw(){
   var day="";
   mine.forEach(function(e){
     if(e.date!==day){day=e.date;var h=document.createElement("p");h.className="day";h.textContent=new Date(e.date+"T12:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"short"});L.appendChild(h)}
-    var div=document.createElement("div");div.className="entry";
+    var div=document.createElement("div");div.className="entry"+(e.want?" want":"");
     var del=document.createElement("button");del.type="button";del.textContent="remove";
-    del.onclick=function(){if(del.dataset.sure){entries=entries.filter(function(x){return x.id!==e.id});save("entries",entries);if(!entries.some(function(x){return x.date===e.date})){delete days[e.date];save("days",days)}if(LS)LS.put(e.id,{date:e.date,subject:e.subject,words:"(removed)",sentence:""});draw()}else{del.dataset.sure=1;del.textContent="tap again to remove"}};
+    del.onclick=function(){if(del.dataset.sure){entries=entries.filter(function(x){return x.id!==e.id});save("entries",entries);if(!e.want&&!entries.some(function(x){return x.date===e.date&&!x.want})){delete days[e.date];save("days",days)}if(LS)LS.put(e.id,{date:e.date,subject:e.subject,words:"(removed)",sentence:""});draw()}else{del.dataset.sure=1;del.textContent="tap again to remove"}};
     div.appendChild(del);
-    var b=document.createElement("b");b.textContent=e.subject+": ";div.appendChild(b);
-    div.appendChild(document.createTextNode(e.words||""));
+    var b=document.createElement("b");b.textContent=e.want?"Want more ("+e.subject+"): ":e.subject+": ";div.appendChild(b);
+    div.appendChild(document.createTextNode(e.want?e.words.replace(/^\(wants more: |\)$/g,""):(e.words||"")));
     if(e.sentence){var s=document.createElement("div");s.className="s";s.textContent=e.sentence;div.appendChild(s)}
     L.appendChild(div);
   });
