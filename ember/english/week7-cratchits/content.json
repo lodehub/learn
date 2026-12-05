@@ -1,0 +1,242 @@
+{
+ "kicker": "Ember · English · Week 7",
+ "title": "The Cratchits’ Christmas: Quote, effect, So What (A Christmas Carol)",
+ "sub": "Last week every analysis question was right, and your own paragraph earned all 3 marks (you ticked 0!). This week: Chapter 3, the Cratchit family’s Christmas dinner, and the moment the Ghost throws Scrooge’s own cruel words back at him. The big idea is <b>kindness</b>. About 15 minutes on screen, then two paragraphs on paper.",
+ "skill": "Quote, effect, So What.",
+ "target": "AQA Literature Level 3 needs “explained comments on the writer’s methods”; Level 4 “clear explanation”. Each paragraph: a short quote, the effect of one word or method, then So What: what it shows about kindness, or about Scrooge. Say each idea once, then move on.",
+ "print": "week7-cratchits-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "4 min",
+   "sub": "Last week: Belle. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Read the character right",
+     "q": "Belle says: ‘if it can cheer and comfort you in time to come, as I would have tried to do, I have no just cause to grieve.’ What does this show about Belle?",
+     "o": [
+      "She doesn’t love Scrooge any more.",
+      "She still cares about Scrooge: she hopes money will comfort him, as she would have done.",
+      "She is angry and wants revenge."
+     ],
+     "c": 1,
+     "why": "Last week you wrote that Belle “doesn’t love him anymore”. Her words say the opposite: she still wishes him well. It is <b>Scrooge</b> who has changed. Check what a character actually says before you judge them."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Say it once",
+     "q": "Which sentence explains an effect, instead of repeating the quote?",
+     "o": [
+      "“Fraught with misery” shows how miserable she is.",
+      "“Fraught with misery” is sad.",
+      "“Now that we are two” shows greed has split one shared life into two, pushing Scrooge away from the person who loved him."
+     ],
+     "c": 2,
+     "why": "“Misery shows she is miserable” says the same thing twice. An effect adds something new: what the words make us see."
+    }
+   ]
+  },
+  {
+   "h": "2. Read the extract",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p class=\"pr-note\">AQA English Literature 8702/1, June 2025, extract for Q08 (Charles Dickens, A Christmas Carol, Chapter 3)</p><p><i>In this extract, the Ghost of Christmas Present shows Scrooge the Cratchit family at Christmas.</i></p><p>At last the dinner was all done, the cloth was cleared, the hearth swept, and the fire made up. The compound in the jug being tasted, and considered perfect, apples and oranges were put upon the table, and a shovel-full of chestnuts on the fire. Then all the Cratchit family drew round the hearth, in what Bob Cratchit called a circle, meaning half a one; and at Bob Cratchit’s elbow stood the family display of glass. Two tumblers, and a custard-cup without a handle.</p><p>These held the hot stuff from the jug, however, as well as golden goblets would have done; and Bob served it out with beaming looks, while the chestnuts on the fire sputtered and cracked noisily. Then Bob proposed:</p><p>“A Merry Christmas to us all, my dears. God bless us!”</p><p>Which all the family re-echoed.</p><p>“God bless us every one!” said Tiny Tim, the last of all.</p><p>He sat very close to his father’s side upon his little stool. Bob held his withered little hand in his, as if he loved the child, and wished to keep him by his side, and dreaded that he might be taken from him.</p><p>“Spirit,” said Scrooge, with an interest he had never felt before, “tell me if Tiny Tim will live.”</p><p>“I see a vacant seat,” replied the Ghost, “in the poor chimney-corner, and a crutch without an owner, carefully preserved. If these shadows remain unaltered by the Future, the child will die.”</p><p>“No, no,” said Scrooge. “Oh, no, kind Spirit! say he will be spared.”</p><p>“If these shadows remain unaltered by the Future, none other of my race,” returned the Ghost, “will find him here. What then? If he be like to die, he had better do it, and decrease the surplus population.”</p><p>Scrooge hung his head to hear his own words quoted by the Spirit, and was overcome with penitence and grief.</p><p>“Man,” said the Ghost, “if man you be in heart, not adamant, forbear that wicked cant until you have discovered What the surplus is, and Where it is. Will you decide what men shall live, what men shall die? It may be, that in the sight of Heaven, you are more worthless and less fit to live than millions like this poor man’s child. Oh God! to hear the insect on the leaf pronouncing on the too much life among his hungry brothers in the dust!”</p><p>Scrooge bent before the Ghost’s rebuke, and trembling cast his eyes upon the ground. But he raised them speedily, on hearing his own name.</p><p>“Mr. Scrooge!” said Bob; “I’ll give you Mr. Scrooge, the Founder of the Feast!”</p><p class=\"pr-note\">Words: <b>compound in the jug</b> a hot drink they mixed; <b>tumblers</b> drinking glasses; <b>goblets</b> fancy cups; <b>withered</b> thin and weak; <b>vacant</b> empty; <b>surplus population</b> “extra” people (Scrooge said this in Chapter 1 about the poor); <b>penitence</b> being sorry for doing wrong; <b>adamant</b> hard as stone; <b>forbear that wicked cant</b> stop saying those wicked words; <b>rebuke</b> telling-off.</p>"
+    }
+   ]
+  },
+  {
+   "h": "3. Quote, effect, So What",
+   "time": "10 min",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "c1",
+     "h": "Poor glasses, rich family",
+     "q": "‘Two tumblers, and a custard-cup without a handle. These held the hot stuff from the jug, however, as well as golden goblets would have done’. What is the main effect?",
+     "o": [
+      "It tells us they have three cups.",
+      "The cups show the Cratchits are poor, but “as well as golden goblets” shows they are happy anyway: love and kindness make them rich in a way money can’t.",
+      "It shows Bob likes hot drinks."
+     ],
+     "c": 1,
+     "why": "Think back to Belle’s “golden idol”. Scrooge has gold and no love; the Cratchits have a cracked cup and each other. Dickens sets them side by side on purpose."
+    },
+    {
+     "type": "mc",
+     "id": "c2",
+     "h": "Emotive detail",
+     "q": "‘Bob held his withered little hand in his, as if he loved the child, and wished to keep him by his side, and dreaded that he might be taken from him.’ How does this work?",
+     "o": [
+      "“Withered little hand” makes Tim seem weak and ill, and the list of what Bob feels (loved, wished, dreaded) builds our fear that Tim will die. We care about him, so we care what Scrooge does next.",
+      "It describes Tiny Tim’s hand.",
+      "It uses the word “and” three times."
+     ],
+     "c": 0,
+     "why": "“It uses ‘and’” names a feature with no effect (Level 2). The effect is on <b>us</b>: Dickens makes us fear for Tim so Scrooge’s question “will Tiny Tim live?” matters."
+    },
+    {
+     "type": "mc",
+     "id": "c3",
+     "h": "His own words",
+     "q": "The Ghost says: ‘If he be like to die, he had better do it, and decrease the surplus population.’ Which is the strongest So What?",
+     "o": [
+      "This shows the Ghost is cruel.",
+      "This shows Tiny Tim is ill.",
+      "The Ghost repeats Scrooge’s own words from Chapter 1. Now the “surplus” has a face, a sick child Scrooge cares about, so Scrooge feels “penitence and grief”: Dickens shows his change beginning."
+     ],
+     "c": 2,
+     "why": "The Ghost isn’t cruel: he is quoting Scrooge. The So What is about Scrooge: hearing his words aimed at a real child makes him ashamed. That is the turning point."
+    },
+    {
+     "type": "mc",
+     "id": "c4",
+     "h": "A metaphor",
+     "q": "‘Oh God! to hear the insect on the leaf pronouncing on the too much life among his hungry brothers in the dust!’ Who is the “insect on the leaf”?",
+     "o": [
+      "Tiny Tim",
+      "Scrooge: a tiny creature sitting comfortably above others, judging who deserves to live",
+      "Bob Cratchit"
+     ],
+     "c": 1,
+     "why": "Scrooge thinks he is important, but to the Ghost he is as small as an insect. Rich people sitting “on the leaf” have no right to judge the poor “in the dust”, who are their “brothers”."
+    },
+    {
+     "type": "order",
+     "id": "ladder",
+     "h": "Climb the levels",
+     "q": "Four comments on ‘“God bless us every one!” said Tiny Tim’. Tap them from weakest to strongest.",
+     "items": [
+      "Tiny Tim says God bless us every one.",
+      "Dickens uses repetition: the family re-echoes “God bless us”.",
+      "Tim adds “every one”, so his blessing includes everybody, even people outside the family.",
+      "Tim, the weakest and poorest, blesses “every one”, even Scrooge: Dickens shows that kindness is for everyone, which is exactly what Scrooge has refused to believe."
+     ],
+     "labels": [
+      "Retells",
+      "Names a method",
+      "Explains the effect",
+      "Effect + So What"
+     ],
+     "done": "The top comment does all three, once each: quote, effect, So What."
+    },
+    {
+     "type": "write",
+     "id": "own",
+     "marks": 3,
+     "rows": 5,
+     "h": "Your paragraph",
+     "q": "Choose one short quote about the Cratchits <b>or</b> what the Ghost says to Scrooge. Write: the quote, the effect of a word or method in it, and So What: what it shows about kindness or about Scrooge.",
+     "starters": [
+      "Dickens writes “…”.",
+      "The word “…” suggests…",
+      "This suggests that kindness…"
+     ],
+     "minWords": 40,
+     "mark": {
+      "points": [
+       {
+        "t": "a short, exact quote, read correctly (check who is speaking and what they mean)",
+        "m": 1
+       },
+       {
+        "t": "the effect of a word or method, saying something new (not repeating the quote)",
+        "m": 1
+       },
+       {
+        "t": "a So What about kindness, Scrooge or Dickens’ ideas",
+        "m": 1
+       }
+      ],
+      "note": "Point to the words in your answer, then tick. Last week you earned all 3 but ticked 0: if the words are there, the mark is yours."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "25 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper. It is the real GCSE question. For now, write about the <b>extract only</b>: two or three Quote, effect, So What paragraphs, by hand, in 25 minutes. Then mark it against AQA’s levels on the last page."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I checked who is speaking and what they mean before analysing.",
+      "Every quote is short (a few words) and exact.",
+      "Each effect says something new, not the quote again.",
+      "Every So What is about kindness, Scrooge or Dickens’ ideas.",
+      "I pointed to the words in my answer before each tick."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Why does the Ghost repeat ‘surplus population’, and so what does it do to Scrooge?”",
+     "note": "For the parent: listen for “they are Scrooge’s own words from Chapter 1” and then a So What, e.g. “now he sees the ‘surplus’ is a real child he cares about, so he feels ashamed and starts to change”. If she stops at the first part, ask “and how does Scrooge feel when he hears it?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "English Week 7: the Cratchits’ Christmas (written)",
+  "sub": "Ember · Real GCSE question, extract only · about 25 minutes",
+  "intro": "<b>Skill: Quote, effect, So What.</b> Each paragraph: a short quote, the effect of one word or method, then what it shows about kindness or Scrooge. Say each idea once.",
+  "blocks": [
+   {
+    "type": "info",
+    "h": "The extract (Chapter 3)",
+    "html": "<div style=\"font-size:0.86em\"><p style=\"margin:0 0 4px\">At last the dinner was all done, the cloth was cleared, the hearth swept, and the fire made up. The compound in the jug being tasted, and considered perfect, apples and oranges were put upon the table, and a shovel-full of chestnuts on the fire. Then all the Cratchit family drew round the hearth, in what Bob Cratchit called a circle, meaning half a one; and at Bob Cratchit’s elbow stood the family display of glass. Two tumblers, and a custard-cup without a handle.</p><p style=\"margin:0 0 4px\">These held the hot stuff from the jug, however, as well as golden goblets would have done; and Bob served it out with beaming looks, while the chestnuts on the fire sputtered and cracked noisily. Then Bob proposed:</p><p style=\"margin:0 0 4px\">“A Merry Christmas to us all, my dears. God bless us!”</p><p style=\"margin:0 0 4px\">Which all the family re-echoed.</p><p style=\"margin:0 0 4px\">“God bless us every one!” said Tiny Tim, the last of all.</p><p style=\"margin:0 0 4px\">He sat very close to his father’s side upon his little stool. Bob held his withered little hand in his, as if he loved the child, and wished to keep him by his side, and dreaded that he might be taken from him.</p><p style=\"margin:0 0 4px\">“Spirit,” said Scrooge, with an interest he had never felt before, “tell me if Tiny Tim will live.”</p><p style=\"margin:0 0 4px\">“I see a vacant seat,” replied the Ghost, “in the poor chimney-corner, and a crutch without an owner, carefully preserved. If these shadows remain unaltered by the Future, the child will die.”</p><p style=\"margin:0 0 4px\">“No, no,” said Scrooge. “Oh, no, kind Spirit! say he will be spared.”</p><p style=\"margin:0 0 4px\">“If these shadows remain unaltered by the Future, none other of my race,” returned the Ghost, “will find him here. What then? If he be like to die, he had better do it, and decrease the surplus population.”</p><p style=\"margin:0 0 4px\">Scrooge hung his head to hear his own words quoted by the Spirit, and was overcome with penitence and grief.</p><p style=\"margin:0 0 4px\">“Man,” said the Ghost, “if man you be in heart, not adamant, forbear that wicked cant until you have discovered What the surplus is, and Where it is. Will you decide what men shall live, what men shall die? It may be, that in the sight of Heaven, you are more worthless and less fit to live than millions like this poor man’s child. Oh God! to hear the insect on the leaf pronouncing on the too much life among his hungry brothers in the dust!”</p><p style=\"margin:0 0 4px\">Scrooge bent before the Ghost’s rebuke, and trembling cast his eyes upon the ground. But he raised them speedily, on hearing his own name.</p><p style=\"margin:0 0 4px\">“Mr. Scrooge!” said Bob; “I’ll give you Mr. Scrooge, the Founder of the Feast!”</p></div>"
+   },
+   {
+    "type": "plan",
+    "h": "Plan (5 min): one row per paragraph",
+    "cols": [
+     "Quote",
+     "Effect (word or method)",
+     "So What (kindness / Scrooge)"
+    ],
+    "pageBreak": true
+   },
+   {
+    "marks": 30,
+    "source": "AQA English Literature 8702/1, June 2025, Q08",
+    "stem": "Your version this week: write about the extract only, two or three paragraphs. (The full GCSE answer also covers the novel as a whole.)",
+    "q": "Starting with this extract, explore how Dickens presents the importance of kindness in <i>A Christmas Carol</i>.<br><br>Write about:<br>• how Dickens presents kindness in this extract<br>• how Dickens presents the importance of kindness in the novel as a whole.",
+    "lines": 22
+   }
+  ],
+  "selfcheck": [
+   "Each paragraph has a short, exact quote, read correctly.",
+   "Each paragraph explains the effect of one word or method, without repeating the quote.",
+   "Each paragraph ends with So What: kindness, Scrooge or Dickens’ ideas.",
+   "I used at least one method name (contrast, metaphor, repetition, emotive detail) <b>and</b> said what it does.",
+   "Reflection: which So What was hardest to write? Where would you put yourself on the levels below?"
+  ],
+  "marking": [
+   {
+    "h": "AQA’s levels (8702/1 mark scheme, AO2: the writer’s methods)",
+    "html": "<ul><li><b>Level 2</b> (supported, relevant comments): “Identification of writers’ methods. Some reference to subject terminology.”</li><li><b>Level 3</b> (explained, structured comments): “Explained/relevant comments on writer’s methods with some relevant use of subject terminology. Identification of effects of writer’s methods to create meanings.”</li><li><b>Level 4</b> (clear understanding): “Clear explanation of writer’s methods with appropriate use of relevant subject terminology. Understanding of effects of writer’s methods to create meanings.”</li></ul>Naming “repetition” with no effect = Level 2. Quote + effect = Level 3. Quote + effect + So What, every time = heading for Level 4."
+   },
+   {
+    "h": "AQA’s indicative content for this question (June 2025)",
+    "html": "<b>AO1:</b> the Cratchits as an example of familial love and kindness; Tiny Tim embodying kindness and compassion to all; the Ghost of Christmas Present embodying the values of Christmas and generosity; Scrooge’s transformation from cold and heartless to kind and compassionate.<br><b>AO2:</b> the fire as a symbol of warmth and kindness; repetition of “God bless us”; emotive portrayal of Tiny Tim, for example ‘withered hand’, crutch; the echo of “surplus population” and the uncharitable, callous attitudes it shows; exploration of the metaphor of the insect on the leaf.<br><b>AO3:</b> ideas about the importance of kindness and compassion; ideas about Christian values and the meaning of Christmas; ideas about family values, of love, care and compassion; ideas about society and class."
+   }
+  ],
+  "footer": "Written for Ember. Question and extract: AQA English Literature 8702/1, June 2025, Q08 (extract-only version for practice). © AQA, used for private practice. Text of A Christmas Carol is in the public domain."
+ }
+}

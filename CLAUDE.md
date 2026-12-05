@@ -51,7 +51,7 @@ Owner account: lodehub (anonymous by design).
 - Mobile-first, big tap targets, works on iPad Safari. Add a web manifest and service worker per child folder so each can be installed as a PWA (scoped to that folder).
 - Before pushing: open each page locally, check for broken links, then commit with a clear message.
 
-# Part 2: What exists (state as of 21 Nov 2026)
+# Part 2: What exists (state as of 5 Dec 2026)
 
 ## What it is
 
@@ -78,7 +78,7 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 - **Subject pages** show up to three sections: **Explore** (first-principles journeys, `"strand": "explore"`), **Practise** (HTML tools) and **Print** (PDFs and worksheets attached to a tool via `"print"`).
 - **All printables** shelf on each child's page, grouped by subject.
 - **Archive** toggle: `"status": "archived"` hides finished work without moving files (URLs and saved progress keep working). Grouped by year, then `topic`. Older items were archived to keep the latest two per subject for ember, ninja and bingo.
-- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 6`).
+- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 7`).
 - **Back button** on every tool via `back.js` (needed when installed as an app).
 - **Offline and slow wifi** (`<slug>/sw.js`, one identical copy per child, cache `learn-v2`): pages and data wait at most 3 s for the network, then use the saved copy. After install, every current tool in the manifest (page, scripts, styles and the JSON its engine loads) is saved in the background, so it opens offline without being visited first. When changing it, edit one copy and copy it to the other three; bump `CACHE` only if old caches must be thrown away.
 - **Fonts are self-hosted** in `assets/fonts/` (latin + latin-ext woff2 and one CSS per font set). Never link fonts.googleapis.com: it slows the first paint, fails offline and leaks visits to Google. To add a font, download it the same way and link `assets/fonts/<name>.css`.
@@ -86,15 +86,18 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 
 ## Content by learner
 
-### Ember (secondary, weekly homework rhythm, currently Week 6)
-Current (Week 6, all on the Practice engine with a `?print` written paper):
-- English Week 6: Belle and the golden idol, Quote, effect, So What (AQA 8702/1 June 2023 Q08 *A Christmas Carol* extract, effects of greed; extract-only version) (`english/week6-belle/`)
-- Maths Week 6: gradient and y = mx + c (gradient from two points, sign, m and c, proportional graphs; AQA 8300/3H June 2025 Q11(b), 3H Nov 2019 Q2, 3H Nov 2022 Q9 on screen; 2H Nov 2020 Q12, 1H June 2017 Q17(a), 3H June 2019 Q12 on paper) (`maths/week6-gradient/`)
-- Science Week 6: pressure in liquids and hydraulics, the Because Chain (AQA 8463/2H June 2025 Q08.1, June 2018 Q04.1–Q04.2, June 2024 Q04.1, figures in `fig/`) (`science/week6-liquid-pressure/`)
-- Science: filling the test gaps (week 6): food tests and colour changes, digestive enzymes (where made, what they break down, products), alveoli adaptations, variables; each part opens with a "Learn it" box before the questions (AQA 8461/1H June 2022 Q02.5, Nov 2021 Q05.2–Q05.3, Nov 2020 Q04.1, June 2024 Q02.4; 8463/2H June 2025 Q02.1) (`science/test-gaps/`)
-- History Week 6: the Peasants' Revolt 1381, So What? (fact bank R1–R7 paraphrased from the World History Encyclopedia article on the Reading shelf; claim check) (`history/week6-peasants-revolt/`)
+### Ember (secondary, weekly homework rhythm, currently Week 7)
+Current (Week 7, all on the Practice engine with a `?print` written paper):
+- English Week 7: the Cratchits' Christmas, Quote, effect, So What (AQA 8702/1 June 2025 Q08 *A Christmas Carol* Chapter 3 extract, importance of kindness; extract-only version) (`english/week7-cratchits/`)
+- Maths Week 7: equations with x on both sides, answering her own "more practice" request (balance method, signs, brackets, fraction answers, checking in both sides; AQA 8300/3H June 2023 Q3, 2H Nov 2021 Q5, 1H June 2024 Q8 on screen; 2H June 2022 Q5 on paper) (`maths/week7-x-both-sides/`)
+- Science Week 7: elements and the periodic table, the Because Chain (teach-first "Learn it" boxes; original SVG of periods 1–4 coloured metal/non-metal; Groups 1, 7, 0; AQA 8462/1H June 2025 Q01.1–Q01.2, Nov 2021 Q04.1, June 2022 Q05.1 on screen; June 2024 Q02.2 on paper) (`science/week7-periodic-table/`)
+- History Week 7: the Aztecs and Cortés 1519–1521, So What? (fact bank A1–A8, a claim check on her own daily sentences) (`history/week7-aztecs/`)
 - Geography Week 5 (`geography/week5-curitiba/`) and French Week 5 (`french/week5-films/`) stay current (week 5 tag, outside the This-week box) until a new topic arrives.
 - **History reading shelf** (`history/reading/`, always current, also a "Read" row in her home links): Reading shelf engine. Peasants' Revolt (World History Encyclopedia, full text, CC BY-NC-SA, credited) plus reading guides with links for three History Today Black Death articles (Ziegler Parts I and II, Benedictow).
+
+Archived at the start of Week 7 (Autumn; Week 6 ran two weeks, 23 Nov–4 Dec):
+- English Week 6: Belle; Maths Week 6: gradient; Science Week 6: liquid pressure; History Week 6: Peasants' Revolt (all + PDFs)
+- Science: filling the test gaps (`science/test-gaps/`, + PDF), under "Autumn assessment"
 
 Archived at the start of Week 6 (Autumn):
 - English Week 5: the lonely school; Maths Week 5: straight lines; Science Week 5: volume and pressure; History Week 5: Black Death money and work (all + PDFs)

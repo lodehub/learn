@@ -1,0 +1,418 @@
+{
+ "kicker": "Ember · Science · Week 7",
+ "title": "Elements and the periodic table: the Because Chain",
+ "sub": "You wrote: “Elements: the periodic table.” This week: what an element is, how the table is laid out, metals and non-metals, and why elements in the same group behave alike. Every part starts with a <b>Learn it</b> box: read it before the questions. About 25 minutes on screen, then the written paper.",
+ "skill": "The Because Chain: fact → so → so → the thing the question asks about.",
+ "target": "In chemistry, “explain” marks come from linking a property to its group or its behaviour. Your fix from last week still applies: name the key word in the middle link (there it was <b>pressure</b>; here it is usually <b>reactive</b>) and finish with what the question asks about.",
+ "print": "week7-periodic-table-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "4 min",
+   "sub": "Last week, from memory: pressure in liquids, and the test gaps.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Which way does it push?",
+     "q": "Water presses on the side wall of a fish tank. Which way does the force from the water act on the wall?",
+     "o": [
+      "Along the wall, upwards",
+      "At right angles to the wall (outwards)",
+      "Straight down"
+     ],
+     "c": 1,
+     "why": "Pressure in a liquid pushes at right angles to every surface it touches. Last week you chose “along the walls”: this is the fix."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "What do proteins become?",
+     "q": "Protease breaks down protein into…",
+     "o": [
+      "sugars",
+      "amino acids",
+      "fatty acids and glycerol"
+     ],
+     "c": 1,
+     "why": "Starch → sugars; protein → amino acids; lipids → fatty acids + glycerol. Learn them as a set of three."
+    },
+    {
+     "type": "mc",
+     "id": "w3",
+     "h": "Which variable?",
+     "q": "A student times how long sugar takes to dissolve in water at 20, 40 and 60 °C. What is the independent variable?",
+     "o": [
+      "The time taken",
+      "The temperature of the water",
+      "The mass of sugar"
+     ],
+     "c": 1,
+     "why": "The independent variable is the one <b>you choose to change</b> (temperature). The time is what you measure (dependent). The mass of sugar is kept the same (control)."
+    },
+    {
+     "type": "order",
+     "id": "w4",
+     "h": "The jack chain, with the key word",
+     "q": "Why does a small force on a hydraulic jack make a big force? Tap the links in order.",
+     "items": [
+      "The small force on the small piston makes a pressure in the liquid.",
+      "Liquids can’t be squashed, so the same pressure reaches the big piston.",
+      "The big piston has a bigger area.",
+      "So the force on the big piston is bigger (force = pressure × area)."
+     ],
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "done": "Pressure is in the first two links. That word was missing from your written jack answer."
+    }
+   ]
+  },
+  {
+   "h": "2. Elements and the table",
+   "time": "6 min",
+   "sub": "Read the box first.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: elements</b><ul class=\"pr-facts\"><li>An <b>element</b> is a substance made of only <b>one type of atom</b>. It cannot be broken down into anything simpler. There are about 118.</li><li>Each element has a <b>symbol</b>: one or two letters, the first a capital (O = oxygen, Fe = iron, Na = sodium).</li><li>The <b>periodic table</b> lists every element. A <b>row</b> across is a <b>period</b>. A <b>column</b> down is a <b>group</b>.</li><li><b>Metals</b> are on the <b>left</b> and in the middle (most elements are metals). <b>Non-metals</b> are on the <b>right</b> and at the <b>top</b>, past the “staircase”. Hydrogen is the odd one: a non-metal at the top left.</li><li>Elements in the <b>same group</b> have <b>similar properties</b> (they react in similar ways), like members of one family.</li></ul><svg viewBox=\"0 0 476 166\" width=\"100%\" style=\"max-width:520px;font-family:inherit\" role=\"img\" aria-label=\"The first four rows of the periodic table: metals on the left and middle, non-metals on the right and top, a staircase between them.\"><text x=\"17.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">1</text><text x=\"43.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">2</text><text x=\"329.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">3</text><text x=\"355.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">4</text><text x=\"381.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">5</text><text x=\"407.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">6</text><text x=\"433.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">7</text><text x=\"459.0\" y=\"14\" font-size=\"10\" text-anchor=\"middle\" fill=\"#555\">0</text><rect x=\"4\" y=\"22\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"16.0\" y=\"38\" font-size=\"10\" text-anchor=\"middle\">H</text><rect x=\"446\" y=\"22\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"458.0\" y=\"38\" font-size=\"10\" text-anchor=\"middle\">He</text><rect x=\"4\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"16.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">Li</text><rect x=\"30\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"42.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">Be</text><rect x=\"316\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"328.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">B</text><rect x=\"342\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"354.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">C</text><rect x=\"368\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"380.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">N</text><rect x=\"394\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"406.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">O</text><rect x=\"420\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"432.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">F</text><rect x=\"446\" y=\"48\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"458.0\" y=\"64\" font-size=\"10\" text-anchor=\"middle\">Ne</text><rect x=\"4\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"16.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Na</text><rect x=\"30\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"42.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Mg</text><rect x=\"316\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"328.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Al</text><rect x=\"342\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"354.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Si</text><rect x=\"368\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"380.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">P</text><rect x=\"394\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"406.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">S</text><rect x=\"420\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"432.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Cl</text><rect x=\"446\" y=\"74\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"458.0\" y=\"90\" font-size=\"10\" text-anchor=\"middle\">Ar</text><rect x=\"4\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"16.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">K</text><rect x=\"30\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"42.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Ca</text><rect x=\"56\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"68.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Sc</text><rect x=\"82\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"94.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Ti</text><rect x=\"108\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"120.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">V</text><rect x=\"134\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"146.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Cr</text><rect x=\"160\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"172.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Mn</text><rect x=\"186\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"198.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Fe</text><rect x=\"212\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"224.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Co</text><rect x=\"238\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"250.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Ni</text><rect x=\"264\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"276.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Cu</text><rect x=\"290\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"302.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Zn</text><rect x=\"316\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#fbd9b8\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"328.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Ga</text><rect x=\"342\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"354.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Ge</text><rect x=\"368\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#e6e6e6\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"380.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">As</text><rect x=\"394\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"406.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Se</text><rect x=\"420\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"432.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Br</text><rect x=\"446\" y=\"100\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#cfe3f7\" stroke=\"#999\" stroke-width=\"0.6\"/><text x=\"458.0\" y=\"116\" font-size=\"10\" text-anchor=\"middle\">Kr</text><rect x=\"4\" y=\"131\" width=\"10\" height=\"10\" fill=\"#fbd9b8\"/><text x=\"18\" y=\"140\" font-size=\"10\">metal</text><rect x=\"64\" y=\"131\" width=\"10\" height=\"10\" fill=\"#cfe3f7\"/><text x=\"78\" y=\"140\" font-size=\"10\">non-metal</text><rect x=\"144\" y=\"131\" width=\"10\" height=\"10\" fill=\"#e6e6e6\"/><text x=\"158\" y=\"140\" font-size=\"10\">on the staircase (in between)</text><text x=\"4\" y=\"156\" font-size=\"10\" fill=\"#555\">Group numbers along the top. Rows are periods 1 to 4.</text></svg>"
+    },
+    {
+     "type": "mc",
+     "id": "p1",
+     "h": "What is an element?",
+     "q": "Which of these is an element?",
+     "o": [
+      "Water",
+      "Carbon dioxide",
+      "Oxygen",
+      "Salt"
+     ],
+     "c": 2,
+     "why": "Oxygen is made of only oxygen atoms. Water, carbon dioxide and salt each contain two different types of atom joined together (they are compounds)."
+    },
+    {
+     "type": "mc",
+     "id": "p2",
+     "h": "Rows and columns",
+     "q": "Lithium, sodium and potassium are in the same column of the periodic table. So they are…",
+     "o": [
+      "in the same period, so they have similar properties",
+      "in the same group, so they have similar properties",
+      "in the same group, so they have the same mass"
+     ],
+     "c": 1,
+     "why": "Column = group. Elements in a group behave alike (all three react with water). Their masses are different."
+    },
+    {
+     "type": "mc",
+     "id": "p3",
+     "h": "Symbols",
+     "q": "What is the symbol for sodium?",
+     "o": [
+      "S",
+      "So",
+      "Na",
+      "N"
+     ],
+     "c": 2,
+     "why": "Na comes from its Latin name, natrium. S is sulfur and N is nitrogen. Check the capital letter."
+    },
+    {
+     "type": "write",
+     "id": "p4",
+     "source": "AQA Chemistry 8462/1H, June 2025, Q01.1",
+     "marks": 1,
+     "rows": 2,
+     "h": "Real AQA question",
+     "stem": "This question is about elements in the periodic table.",
+     "q": "Describe where the non-metallic elements are found in the periodic table.",
+     "starters": [
+      "The non-metals are found…"
+     ],
+     "minWords": 4,
+     "mark": {
+      "points": [
+       {
+        "t": "towards the right and the top (allow a description of the position; allow in Groups (3) 4 to 0)",
+        "m": 1
+       }
+      ],
+      "note": "Point to the words: do you say <b>right</b>?"
+     }
+    }
+   ]
+  },
+  {
+   "h": "3. Metals and non-metals",
+   "time": "5 min",
+   "sub": "Read the box first.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: how to tell them apart</b><table class=\"pr-table\"><tr><th></th><th>Metals</th><th>Non-metals</th></tr><tr><td>Look</td><td>shiny</td><td>dull</td></tr><tr><td>Electricity and heat</td><td><b>good conductors</b></td><td>poor conductors (insulators). Graphite (carbon) is the odd one: it conducts.</td></tr><tr><td>Melting point</td><td>usually <b>high</b> (solids at room temperature). Mercury is the odd one: a liquid.</td><td>usually <b>low</b> (many are gases)</td></tr><tr><td>Hit or bend</td><td>malleable (hammer into shape), ductile (pull into wires), ring when hit (sonorous)</td><td>brittle when solid: they shatter</td></tr></table>"
+    },
+    {
+     "type": "mc",
+     "id": "n1",
+     "h": "Mystery element",
+     "q": "Element X is a dull yellow solid. It melts at 115 °C, does not conduct electricity and shatters when hit. X is…",
+     "o": [
+      "a metal",
+      "a non-metal"
+     ],
+     "c": 1,
+     "why": "Dull, low melting point, insulator, brittle: every clue says non-metal. (It is sulfur.)"
+    },
+    {
+     "type": "mc",
+     "id": "n2",
+     "source": "AQA Chemistry 8462/1H, June 2025, Q01.2",
+     "marks": 1,
+     "h": "Real AQA question",
+     "stem": "Gallium (Ga) is a metallic element in Group 3.",
+     "q": "Which of these properties of gallium is <b>not</b> typical of most metals?",
+     "o": [
+      "A boiling point above 1000 °C",
+      "A melting point below 100 °C",
+      "Conducts electricity when solid",
+      "Forms positive ions"
+     ],
+     "c": 1,
+     "why": "Most metals have <b>high</b> melting points. Gallium melts below 100 °C (it can melt in your hand), which is unusual for a metal.",
+     "ms": "a melting point below 100 °C <b>(1)</b>"
+    }
+   ]
+  },
+  {
+   "h": "4. Groups: same family, same behaviour",
+   "time": "10 min",
+   "sub": "Read the box first, then build the chain.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: three groups</b><ul class=\"pr-facts\"><li><b>Group 1, the alkali metals</b> (lithium, sodium, potassium…): soft metals you can cut with a knife. They react with water: the metal <b>floats, fizzes</b> (hydrogen gas), <b>moves around</b>, <b>melts</b> into a ball and gets smaller; potassium bursts into a <b>lilac flame</b>. The water becomes <b>alkaline</b>. They get <b>more reactive going down</b> the group (lithium < sodium < potassium). They also react with oxygen and water in the air, so they are <b>stored under oil</b>.</li><li><b>Group 7, the halogens</b> (fluorine, chlorine, bromine, iodine): reactive non-metals. Going down, they get <b>less reactive</b> and their melting points rise (chlorine is a gas, bromine a liquid, iodine a solid).</li><li><b>Group 0, the noble gases</b> (helium, neon, argon…): <b>unreactive</b>. They hardly react with anything, which makes them safe: helium in balloons, argon in light bulbs.</li></ul><b>A chemistry Because Chain:</b> property → so what it does → so the thing the question asks about. Example: “Potassium is in Group 1, <b>so</b> it is very reactive, <b>so</b> it reacts with oxygen and water vapour in the air, <b>so</b> it is stored under oil to keep the air out.”"
+    },
+    {
+     "type": "order",
+     "id": "g1",
+     "h": "Build the chain",
+     "q": "Why is helium used in party balloons instead of hydrogen? Tap the links in order.",
+     "items": [
+      "Helium is in Group 0 (a noble gas).",
+      "So it is unreactive.",
+      "So it will not burn or explode, even near a flame.",
+      "Hydrogen does burn, so helium is the safer gas for balloons."
+     ],
+     "labels": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "done": "Group → reactive or not → what that means → the answer to the question. That is the chain."
+    },
+    {
+     "type": "mc",
+     "id": "g2",
+     "h": "Predict",
+     "q": "Caesium is below potassium in Group 1. What happens when caesium is put in water?",
+     "o": [
+      "Nothing: it is too heavy",
+      "It reacts, but more slowly than potassium",
+      "It reacts even more violently than potassium"
+     ],
+     "c": 2,
+     "why": "Group 1 gets more reactive going down. Caesium is further down, so it reacts even faster (it explodes)."
+    },
+    {
+     "type": "mc",
+     "id": "g3",
+     "h": "Down Group 7",
+     "q": "Chlorine is above iodine in Group 7. Which is more reactive?",
+     "o": [
+      "Chlorine",
+      "Iodine",
+      "They are the same"
+     ],
+     "c": 0,
+     "why": "Halogens get <b>less</b> reactive going down, the opposite of Group 1. Chlorine is higher, so more reactive."
+    },
+    {
+     "type": "write",
+     "id": "g4",
+     "source": "AQA Chemistry 8462/1H, November 2021, Q04.1",
+     "marks": 2,
+     "rows": 2,
+     "h": "Real AQA question",
+     "stem": "This question is about Group 1 elements.",
+     "q": "Give <b>two</b> observations you could make when a small piece of potassium is added to water.",
+     "starters": [
+      "The potassium…",
+      "You would see…"
+     ],
+     "minWords": 5,
+     "mark": {
+      "points": [
+       {
+        "t": "first observation: any one of floats / melts / moves around / becomes smaller (allow disappears) / (lilac) flame / effervescence (allow fizzing)",
+        "m": 1
+       },
+       {
+        "t": "a second, different observation from the same list",
+        "m": 1
+       }
+      ],
+      "note": "An observation is something you can <b>see</b>. “Hydrogen is made” is not an observation; “fizzing” is."
+     }
+    },
+    {
+     "type": "write",
+     "id": "g5",
+     "source": "AQA Chemistry 8462/1H, June 2022, Q05.1",
+     "marks": 1,
+     "rows": 2,
+     "h": "Real AQA question",
+     "stem": "This question is about groups in the periodic table.<br>The elements in Group 1 become more reactive going down the group.<br>Rubidium is below potassium in Group 1.",
+     "q": "Rubidium and potassium are added to water.<br>Predict <b>one</b> observation you would see that shows that rubidium is more reactive than potassium.",
+     "starters": [
+      "The rubidium would…"
+     ],
+     "minWords": 5,
+     "mark": {
+      "points": [
+       {
+        "t": "any one, for rubidium: more vigorous bubbling / bigger or brighter flame / catches fire more quickly / moves around more quickly / explodes / disappears more quickly / melts more quickly",
+        "m": 1
+       }
+      ],
+      "note": "It must be a <b>comparison</b>: “more”, “faster”, “bigger”. “It fizzes” alone doesn’t show it is more reactive."
+     }
+    },
+    {
+     "type": "write",
+     "id": "g6",
+     "marks": 3,
+     "rows": 4,
+     "h": "Your own chain",
+     "q": "Sodium is always stored under oil. Explain why.",
+     "starters": [
+      "Sodium is in Group 1, so…",
+      "so…",
+      "so it is stored under oil to…"
+     ],
+     "minWords": 20,
+     "mark": {
+      "points": [
+       {
+        "t": "sodium is a Group 1 / alkali metal, so it is very reactive",
+        "m": 1
+       },
+       {
+        "t": "it would react with oxygen (and water vapour) in the air",
+        "m": 1
+       },
+       {
+        "t": "the oil keeps the air (and water) away from the sodium, so it does not react",
+        "m": 1
+       }
+      ],
+      "note": "Point to the words before each tick. The last link must answer the question: what does the <b>oil</b> do?"
+     }
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper and do it by hand. Every explain answer is a chain: use “so” at least twice, and finish with what the question asks about. Answers on the last page: mark it yourself, then tell Papa your score."
+    }
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I can say what an element is (one type of atom).",
+      "I know a row is a period and a column is a group.",
+      "I can tell a metal from a non-metal by at least three properties.",
+      "I know Group 1 gets more reactive going down and Group 7 gets less reactive.",
+      "My explain answers have two “so” links and end with what the question asks."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Why is argon put in light bulbs and not oxygen?”",
+     "note": "For the parent: listen for a chain: argon is a noble gas (Group 0), so it is unreactive, so the hot filament doesn’t react with it (doesn’t burn away). Oxygen would react with the hot metal. If she stops at “argon is unreactive”, ask “so what does that do for the bulb?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Science Week 7: elements and the periodic table (written)",
+  "sub": "Ember · about 20 minutes · 17 marks",
+  "intro": "<b>Skill: the Because Chain.</b> Use “so” to link each fact to the next, and finish with what the question asks about.",
+  "blocks": [
+   {
+    "marks": 4,
+    "q": "1. Complete the table. Write one property in each box.<br><br><table class=\"pr-table\"><tr><th></th><th>Metals</th><th>Non-metals</th></tr><tr><td>Conducting electricity</td><td style=\"height:13mm;min-width:55mm\"></td><td style=\"height:13mm;min-width:55mm\"></td></tr><tr><td>Melting point</td><td style=\"height:13mm\"></td><td style=\"height:13mm\"></td></tr></table>",
+    "lines": 0
+   },
+   {
+    "marks": 3,
+    "q": "2. (a) What is an element? <b>(1)</b><br>(b) Lithium and sodium are in the same <b>group</b>. What does this tell you about them? <b>(1)</b><br>(c) Sodium and chlorine are in the same <b>period</b>. What does this mean? <b>(1)</b>",
+    "lines": 5
+   },
+   {
+    "marks": 2,
+    "source": "AQA Chemistry 8462/1H, June 2024, Q02.2",
+    "stem": "3. This question is about the periodic table.<br>Sodium and potassium are in Group 1 of the periodic table.<br>Group 1 elements react with water.",
+    "q": "Give <b>two</b> observations made when potassium reacts with water.",
+    "lines": 3
+   },
+   {
+    "marks": 3,
+    "q": "4. Lithium, sodium and potassium are all stored under oil. Explain why.",
+    "lines": 5,
+    "pageBreak": true
+   },
+   {
+    "marks": 2,
+    "q": "5. Caesium is near the bottom of Group 1. Predict how caesium reacts with water compared with sodium, and give a reason.",
+    "lines": 4
+   },
+   {
+    "marks": 3,
+    "q": "6. Chlorine, bromine and iodine are all in Group 7.<br>(a) Give <b>one</b> way they are similar. <b>(1)</b><br>(b) Describe <b>two</b> ways the elements change going down Group 7. <b>(2)</b>",
+    "lines": 5
+   }
+  ],
+  "selfcheck": [
+   "Q1: did I use the words conductor / insulator, high / low?",
+   "Q2: did I say a group has <b>similar properties</b>?",
+   "Q3: are both answers things I could <b>see</b>?",
+   "Q4: does my chain end with what the <b>oil</b> does?",
+   "Q5: did I compare (“more … than sodium”) and give the reason (further down the group)?",
+   "Reflection: which link of a chain do I usually leave out?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1.</b> Metals: good conductors <b>(1)</b>; high melting points <b>(1)</b>. Non-metals: poor conductors / insulators <b>(1)</b>; low melting points <b>(1)</b>.</li><li><b>2.</b> (a) A substance made of only one type of atom (cannot be broken down into simpler substances) <b>(1)</b>. (b) They have similar properties / react in similar ways <b>(1)</b>. (c) They are in the same row of the table <b>(1)</b>.</li><li><b>3. (AQA June 2024 1H Q02.2), official mark scheme, any two from:</b> effervescence / bubbles / fizzing (ignore “gas produced”); floats; moves around; becomes smaller; melts (allow forms a ball); flame (ignore colour of flame); explosion <b>(2)</b>.</li><li><b>4.</b> They are Group 1 / alkali metals, so they are very reactive <b>(1)</b>; they would react with oxygen / water (vapour) in the air <b>(1)</b>; the oil keeps air and water away, so they do not react <b>(1)</b>.</li><li><b>5.</b> Caesium reacts more violently / faster (e.g. explodes) <b>(1)</b> because Group 1 elements get more reactive going down the group <b>(1)</b>.</li><li><b>6.</b> (a) e.g. all reactive non-metals / react in similar ways / react with metals / all have coloured vapours <b>(1)</b>. (b) Less reactive going down <b>(1)</b>; melting and boiling points increase (gas → liquid → solid) <b>(1)</b>.</li></ul>Score: ____ / 17"
+   }
+  ],
+  "footer": "Written for Ember in AQA style. Includes AQA Chemistry 8462/1H June 2024 Q02.2; on screen 8462/1H June 2025 Q01.1 and Q01.2, November 2021 Q04.1, June 2022 Q05.1. © AQA, used for private practice."
+ }
+}

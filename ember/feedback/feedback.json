@@ -711,6 +711,210 @@
         }
       ],
       "next": "Geography stays the same for now. When you do the written paper, end with “more/less important than … because …”."
+    },
+    {
+      "id": "2026-12-05-maths-week6",
+      "date": "2026-12-05",
+      "subject": "Maths",
+      "tool": "maths/week6-gradient/",
+      "title": "Gradient and y = mx + c",
+      "mark": "9 / 13",
+      "summary": "Every gradient from two points was right first time, including the downhill one (−2). Your midpoint with a negative and the x-axis crossing are fixed too. What still slips is <b>reading which number is which</b>: x = 6 vs y = 6, and m vs c.",
+      "items": [
+        {
+          "block": "w1",
+          "q": "Name the line",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "You chose y = 6 for points that all have <b>x</b> = 6. This is the third time, so make it a habit: circle the number that stays the same, then write the letter it belongs to.",
+          "model": "The points all have x = 6, so the line is x = 6 (a vertical line)."
+        },
+        {
+          "block": "g4",
+          "q": "A downhill line",
+          "mark": "1 / 1",
+          "good": "−2 first try: you took 1 − 9 = −8 with the sign. That is exactly the careful working AQA rewards.",
+          "fix": "",
+          "model": ""
+        },
+        {
+          "block": "m1",
+          "q": "Read m and c",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "You swapped them: m is the number <b>in front of x</b>, c is the number on its own. Same slip as last week with y = 3x − 6.",
+          "model": "y = 4x − 7: gradient 4 (in front of x), crosses the y-axis at (0, −7)."
+        },
+        {
+          "block": "m3",
+          "q": "AQA June 2025 Q11(b)",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "The gradient is 5, so only lines with 5x can be right. Then <b>check the point</b>: put x = 3 in and see if you get 7.",
+          "model": "y = 5x – 8: when x = 3, y = 15 – 8 = 7 ✓."
+        },
+        {
+          "block": "m4",
+          "q": "AQA Nov 2019 Q2",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "2y = 3x + 5 doesn’t start with “y =”. Divide everything by 2 first.",
+          "model": "y = 3⁄2x + 5⁄2, so the gradient is 3⁄2."
+        },
+        {
+          "block": "m6",
+          "q": "Explain it",
+          "mark": "2 / 2",
+          "good": "“the 3 is a gradient … as the y intercept is 2 it is not directly proportional”: both ideas are there. You ticked 0 but earned 2.",
+          "fix": "Make the first mark safe by saying what the gradient means: “up 3 for every 1 across”.",
+          "model": "The 3 is the gradient: the line goes up 3 for every 1 across. It is not proportional because it crosses the y-axis at (0, 2), not (0, 0)."
+        }
+      ],
+      "next": "Week 7 is the practice you asked for: equations with x on both sides. The warm-up checks m and c and x = a again."
+    },
+    {
+      "id": "2026-12-05-science-week6",
+      "date": "2026-12-05",
+      "subject": "Science",
+      "tool": "science/week6-liquid-pressure/",
+      "title": "Pressure in liquids: deeper, heavier, more pressure",
+      "mark": "6 / 10",
+      "summary": "Breathing is still right (the misconception stays fixed), you know why the bottom jet squirts furthest, and the hydraulics sum (80 N) was right first time. Your two written chains miss the word that carries the marks: <b>pressure</b>.",
+      "items": [
+        {
+          "block": "l1",
+          "q": "AQA June 2025 Q08.1",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "Pressure in a liquid pushes <b>at right angles</b> to any surface, so on the walls it pushes outwards, not along them.",
+          "model": "The force acts at right angles to the walls (outwards)."
+        },
+        {
+          "block": "c2",
+          "q": "AQA June 2018 Q04.2",
+          "mark": "1 / 2",
+          "good": "“the weight of water pushing down on them is greater”: that is the second mark. You ticked 0 but earned 1.",
+          "fix": "You wrote “a taller air column”: it is the column of <b>water</b> above the swimmer that gets taller. Start the chain from depth.",
+          "model": "Deeper down there is a taller column of water above the swimmer, so the weight of water pushing on them is greater, so the pressure is greater."
+        },
+        {
+          "block": "h3",
+          "q": "Hydraulic jack",
+          "mark": "1 / 3",
+          "good": "“the area in the big piston is larger so the force is larger”: the last link is right. “water can’t be compressed” is a good idea too.",
+          "fix": "Same gap as the test-revision jack: the chain never says <b>pressure</b>. The force makes a pressure; the same pressure reaches the big piston.",
+          "model": "The small force on the small piston makes a pressure in the liquid. Liquids can’t be squashed, so the same pressure is passed to the big piston. The big piston has a bigger area, so the force on it is bigger (force = pressure × area)."
+        }
+      ],
+      "next": "In every forces-and-liquids chain, use the word “pressure” in the middle link and finish with the quantity asked about."
+    },
+    {
+      "id": "2026-12-05-science-test-gaps",
+      "date": "2026-12-05",
+      "subject": "Science",
+      "tool": "science/test-gaps/",
+      "title": "Food tests, enzymes and alveoli",
+      "mark": "25 / 29",
+      "summary": "A big step: the alveoli question was 3/3, lipids → fatty acids + glycerol 2/2, and you named all three places that make amylase. You now know which reagent goes with which food. Three small things to fix below.",
+      "items": [
+        {
+          "block": "f4",
+          "q": "Biuret colour",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "Cloudy white is the lipid (ethanol) test. Biuret goes <b>purple</b> (from blue) if protein is there.",
+          "model": "Biuret: blue → purple means protein."
+        },
+        {
+          "block": "f6",
+          "q": "AQA June 2022 Q02.5",
+          "mark": "1 / 1",
+          "good": "“Biuret”: right. You ticked 0, but that is the mark.",
+          "fix": "Give yourself the mark when the word is there.",
+          "model": ""
+        },
+        {
+          "block": "e4",
+          "q": "AQA Nov 2021 Q05.3, lock and key",
+          "mark": "2 / 3",
+          "good": "“The starch binds to the amylase because the starch fits the active site”: binding and fit, two marks. You ticked 0 but earned 2.",
+          "fix": "Finish the chain with what is made: <b>smaller molecules</b> (maltose / sugars).",
+          "model": "Starch binds to the active site of amylase because their shapes are complementary, so bonds in the starch break and it is broken down into smaller sugar molecules (maltose)."
+        },
+        {
+          "block": "m3",
+          "q": "Proteins break down into…",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "Starch is a carbohydrate, not a product. Proteins → <b>amino acids</b>; starch → sugars; lipids → fatty acids + glycerol (that one you got).",
+          "model": "Protease breaks proteins down into amino acids."
+        },
+        {
+          "block": "a5",
+          "q": "AQA June 2024 Q02.4",
+          "mark": "3 / 3",
+          "good": "Surface area, capillaries and thin walls: all three marks, and you self-marked accurately.",
+          "fix": "",
+          "model": ""
+        },
+        {
+          "block": "v3",
+          "q": "Independent variable",
+          "mark": "0 / 1",
+          "good": "",
+          "fix": "The colour is what you <b>measure</b> (dependent). The independent variable is the one <b>you choose to change</b>: here the temperature (10, 30, 60, 90 °C).",
+          "model": "The independent variable is temperature, because the student chooses those values."
+        }
+      ],
+      "next": "Learn the three breakdown pairs as a set: starch → sugars, protein → amino acids, lipids → fatty acids + glycerol."
+    },
+    {
+      "id": "2026-12-05-history-week6",
+      "date": "2026-12-05",
+      "subject": "History",
+      "tool": "history/week6-peasants-revolt/",
+      "title": "The Peasants’ Revolt, 1381: So What?",
+      "mark": "12 / 13",
+      "summary": "All eight choosing and claim-check questions right, and <b>your first grounded So What about money</b>: you linked the poll tax to what poorer peasants wanted. You gave yourself 0 on both writes but earned 4 of 5.",
+      "items": [
+        {
+          "block": "e4",
+          "q": "Poll tax So What",
+          "mark": "2 / 2",
+          "good": "“They wanted the pay to be lowered as they were poorer and might not have been able to afford it”: it says what peasants wanted <b>and</b> points back at the tax. That is a real So What.",
+          "fix": "Say “tax”, not “pay” (pay is wages). Next step: reach for the belief underneath: was it fair that rich and poor paid the same?",
+          "model": "This suggests poorer peasants felt the tax was unjust, because the poor had to pay the same three groats as the rich."
+        },
+        {
+          "block": "e5",
+          "q": "Richard II, own words + So What",
+          "mark": "2 / 3",
+          "good": "Your own words, with the date (June 1381) and what Richard did.",
+          "fix": "“he didn’t believe in them stopping being peasants” repeats the evidence. Free men would still be peasants; the question is about being <b>villeins</b> (tied to a lord). Say what he believed about how society should be.",
+          "model": "This suggests Richard and the lords believed people were born into their place in society and should stay there, tied to their lord."
+        }
+      ],
+      "next": "Week 7 moves to your new topic, the Aztecs and Cortés. Same habit: after each fact, what did people want, fear or believe? And tick the marks you earn."
+    },
+    {
+      "id": "2026-12-05-english-week6",
+      "date": "2026-12-05",
+      "subject": "English",
+      "tool": "english/week6-belle/",
+      "title": "Belle and the golden idol",
+      "mark": "9 / 9",
+      "summary": "Every analysis question right, including last week’s “Not a sigh” (fixed). Your own paragraph picked a strong quote and saw the one-versus-two contrast. You ticked 0 but earned all three marks.",
+      "items": [
+        {
+          "block": "own",
+          "q": "Your quote, effect, So What",
+          "mark": "3 / 3",
+          "good": "“fraught with misery now that we are two … two hearts instead of one”: you noticed Dickens’ contrast between “one in heart” and “two”. That is analysing a method.",
+          "fix": "Check the meaning: Belle still cares for Scrooge (she speaks “gently” and wishes him happy); it is <b>he</b> who has changed. And cut the repeat: “fraught with misery shows how miserable she is” says the same thing twice.",
+          "model": "“now that we are two” shows that greed has split one shared life into two separate ones, which suggests money has pushed Scrooge away from the only person who loved him."
+        }
+      ],
+      "next": "Before you tick, find the words in your answer. You earned marks you didn’t give yourself."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "currentWeek": 6,
+  "currentWeek": 7,
   "checkin": "weekly/check-in/",
   "daily": {
     "path": "weekly/today/",
@@ -128,11 +128,23 @@
       "path": "english/week6-belle/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "print": "english/week6-belle/week6-belle-written.pdf",
       "printTitle": "Week 6 written: real GCSE question, extract only",
       "week": 6,
-      "topic": "Language analysis"
+      "topic": "Language analysis",
+      "term": "Autumn"
+    },
+    {
+      "title": "English Week 7: the Cratchits’ Christmas, Quote, effect, So What (A Christmas Carol)",
+      "path": "english/week7-cratchits/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Language analysis",
+      "print": "english/week7-cratchits/week7-cratchits-written.pdf",
+      "printTitle": "Week 7 written: real GCSE question, extract only",
+      "week": 7
     },
     {
       "title": "Algebra Quest",
@@ -255,11 +267,23 @@
       "path": "maths/week6-gradient/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Straight line graphs",
       "print": "maths/week6-gradient/week6-gradient-written.pdf",
       "printTitle": "Week 6 written: with three AQA questions",
-      "week": 6
+      "week": 6,
+      "term": "Autumn"
+    },
+    {
+      "title": "Maths Week 7: equations with x on both sides (you asked for more practice)",
+      "path": "maths/week7-x-both-sides/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Equations",
+      "print": "maths/week7-x-both-sides/week7-x-both-sides-written.pdf",
+      "printTitle": "Week 7 written: with an AQA question",
+      "week": 7
     },
     {
       "title": "Lungs and gas exchange",
@@ -454,20 +478,34 @@
       "path": "science/week6-liquid-pressure/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "print": "science/week6-liquid-pressure/week6-liquid-pressure-written.pdf",
       "printTitle": "Week 6 written: with two AQA questions",
-      "week": 6
+      "week": 6,
+      "term": "Autumn"
     },
     {
       "title": "Science: filling the test gaps (food tests, enzymes, alveoli)",
       "path": "science/test-gaps/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "week": 6,
       "print": "science/test-gaps/test-gaps-written.pdf",
-      "printTitle": "Test gaps: written paper"
+      "printTitle": "Test gaps: written paper",
+      "term": "Autumn",
+      "topic": "Autumn assessment"
+    },
+    {
+      "title": "Science Week 7: elements and the periodic table, the Because Chain",
+      "path": "science/week7-periodic-table/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Chemistry",
+      "print": "science/week7-periodic-table/week7-periodic-table-written.pdf",
+      "printTitle": "Week 7 written: with an AQA question",
+      "week": 7
     },
     {
       "title": "Rome: the 14-day revision road",
@@ -584,10 +622,22 @@
       "path": "history/week6-peasants-revolt/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "print": "history/week6-peasants-revolt/week6-peasants-revolt-written.pdf",
       "printTitle": "Week 6 written: one paragraph and a claim check",
-      "week": 6
+      "week": 6,
+      "term": "Autumn"
+    },
+    {
+      "title": "History Week 7: the Aztecs and Cortés, 1519–1521, So What?",
+      "path": "history/week7-aztecs/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Aztecs",
+      "print": "history/week7-aztecs/week7-aztecs-written.pdf",
+      "printTitle": "Week 7 written: one paragraph and a claim check",
+      "week": 7
     },
     {
       "title": "Geography Week 1: megacities and case-study evidence",

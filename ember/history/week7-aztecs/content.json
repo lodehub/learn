@@ -1,0 +1,312 @@
+{
+ "kicker": "Ember · History · Week 7",
+ "title": "The Aztecs and Cortés, 1519–1521: So What?",
+ "sub": "Your class has moved on to the Aztecs, so this week does too. Last week you wrote your first grounded So What about money (the poll tax, 2/2). Same habit, new story: after each Evidence sentence, what did people <b>want</b>, <b>fear</b> or <b>believe</b>? You also get to check three of your own sentences from your daily notes. About 15 minutes on screen, then one paragraph on paper.",
+ "skill": "So What? (one habit: after every Evidence sentence, one more sentence on what people wanted, feared or believed).",
+ "target": "AQA Level 3 needs developed explanation: the evidence, then what it shows. A grounded So What names a group, says what they wanted, feared or believed, and points back at the exact words of the evidence.",
+ "print": "week7-aztecs-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: the Peasants’ Revolt, from memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "The poll tax, one step deeper",
+     "q": "You wrote: “They wanted the pay to be lowered as they were poorer.” It earned 2/2. Which version goes one step deeper, to what peasants <b>believed</b>?",
+     "o": [
+      "This suggests peasants wanted to pay less tax.",
+      "This suggests poorer peasants felt the tax was unjust, because the poor had to pay the same three groats as the rich.",
+      "This suggests the tax was very high."
+     ],
+     "c": 1,
+     "why": "Wanting to pay less is true, but anyone wants that. “Unjust because rich and poor paid the same” is a belief about fairness, and it points back at “rich or poor alike”. Also: it was a <b>tax</b>, not pay (pay = wages)."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "What did the king believe?",
+     "q": "Richard II told the rebels in 1381: “villeins ye are, and villeins ye shall remain.” Which So What is about belief?",
+     "o": [
+      "This suggests Richard didn’t want them to stop being peasants.",
+      "This suggests Richard and the lords believed people were born into their place in society and should stay there, tied to their lord.",
+      "This suggests Richard was angry."
+     ],
+     "c": 1,
+     "why": "Free men would still be peasants: the point is being a <b>villein</b>, tied to a lord. The So What names the belief underneath: everyone has a fixed place."
+    }
+   ]
+  },
+  {
+   "h": "2. The facts you need",
+   "time": "4 min",
+   "sub": "Short facts, A1 to A8. Use them with your class notes.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p>Check each fact against your exercise book. If your book says something different, trust your book and tell Papa.</p><ul class=\"pr-facts\">\n<li><b>A1</b> <i>(1492–1504)</i> Christopher Columbus sailed west from Spain and reached islands in the Caribbean. On his four voyages he never reached Mexico and never met the Aztecs.</li>\n<li><b>A2</b> <i>(1400s–1519)</i> The Aztec capital, <b>Tenochtitlan</b>, was a huge city built on an island in a lake. Aztec farmers grew food on <b>chinampas</b>: raised fields built out into the lake from mud and plants.</li>\n<li><b>A3</b> <i>(1519)</i> <b>Hernán Cortés</b> landed on the coast of Mexico with about 500 Spanish soldiers, plus horses and guns.</li>\n<li><b>A4</b> <i>(1519)</i> The Aztecs made many conquered peoples pay them <b>tribute</b> (goods and people). The <b>Tlaxcalans</b> had fought the Aztecs for years. They joined Cortés, and thousands of them fought on the Spanish side.</li>\n<li><b>A5</b> <i>(November 1519)</i> The Aztec ruler <b>Moctezuma</b> welcomed Cortés into Tenochtitlan with gifts. Soon afterwards Cortés took him prisoner.</li>\n<li><b>A6</b> <i>(June 1520)</i> The Aztecs rose up and drove the Spanish out of the city. Many Spaniards were killed. The Spanish called it the “Sad Night”.</li>\n<li><b>A7</b> <i>(1520)</i> <b>Smallpox</b>, a disease brought from Europe, spread through Tenochtitlan and killed huge numbers of people, including the new Aztec ruler. The Aztecs had never met it before.</li>\n<li><b>A8</b> <i>(1521)</i> Cortés came back with tens of thousands of allies and boats built to sail on the lake. They surrounded the city and cut off its food and water. Tenochtitlan fell in <b>August 1521</b>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "h": "3. Check your own sentences",
+   "time": "4 min",
+   "sub": "From your daily notes. Good historians check their own claims first.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "k1",
+     "h": "Columbus",
+     "q": "On 17 Nov you wrote: “Christopher Columbus and America because he found aztecs.” What do A1 and A3 say?",
+     "o": [
+      "Supported",
+      "Not supported: Columbus reached the Caribbean islands and never met the Aztecs. Cortés reached them in 1519.",
+      "Source needed"
+     ],
+     "c": 1,
+     "why": "Two different people, 27 years apart. Columbus opened the way for Spain; Cortés met the Aztecs. Check <b>who</b> and <b>when</b>."
+    },
+    {
+     "type": "mc",
+     "id": "k2",
+     "h": "The best farmers?",
+     "q": "On 23 Nov you wrote: “they were the best farmers because they had farming.” What is wrong with this as evidence?",
+     "o": [
+      "Nothing: it is a good point.",
+      "The reason repeats the claim (farmers… because they had farming), and “the best” needs a comparison: best compared to whom? A specific detail like the chinampas (A2) would be real evidence.",
+      "It is too short."
+     ],
+     "c": 1,
+     "why": "A “because” must add new information. “They were skilled farmers because they built chinampas, fields in the lake, to feed a huge city” is evidence. “Best” is a judgement you can’t prove without comparing."
+    },
+    {
+     "type": "mc",
+     "id": "k3",
+     "h": "A few hundred Spaniards?",
+     "q": "Claim: “About 500 Spanish soldiers beat the whole Aztec empire on their own.” What do A4, A7 and A8 suggest?",
+     "o": [
+      "Supported",
+      "Not supported: tens of thousands of allies fought with the Spanish, and smallpox killed huge numbers of Aztecs.",
+      "Source needed"
+     ],
+     "c": 1,
+     "why": "Say exactly as much as the evidence shows. The Spanish did not win alone: allies and disease mattered hugely."
+    }
+   ]
+  },
+  {
+   "h": "4. So What? Wanted, feared, believed",
+   "time": "8 min",
+   "sub": "Pick the grounded So What, then write your own.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "e1",
+     "h": "The Tlaxcalans",
+     "q": "Evidence (A4): “The Tlaxcalans had fought the Aztecs for years. They joined Cortés, and thousands of them fought on the Spanish side.” Which So What is grounded?",
+     "o": [
+      "This shows the Tlaxcalans liked the Spanish.",
+      "This suggests the Tlaxcalans wanted to be free of the Aztecs, their old enemy, and saw the Spanish as a chance to beat them.",
+      "This shows the Spanish were very strong.",
+      "This led to the fall of Tenochtitlan."
+     ],
+     "c": 1,
+     "why": "It points back at “fought the Aztecs for years” and says what they <b>wanted</b>. “Led to the fall” is a consequence, not a So What (that’s a later habit, the Domino)."
+    },
+    {
+     "type": "mc",
+     "id": "e2",
+     "h": "Chinampas",
+     "q": "Evidence (A2): “Aztec farmers grew food on chinampas: raised fields built out into the lake.” Which So What is grounded?",
+     "o": [
+      "This suggests the Aztecs were the best farmers in the world.",
+      "This suggests the Aztecs needed to feed a huge island city with little dry land, and valued the skill and hard work to make new land.",
+      "This shows the lake was big."
+     ],
+     "c": 1,
+     "why": "Ask: why build fields in a lake? Because the city was on an island. “Best in the world” is a sweeping claim the evidence can’t support."
+    },
+    {
+     "type": "mc",
+     "id": "e3",
+     "h": "Moctezuma’s welcome",
+     "q": "Evidence (A5): “Moctezuma welcomed Cortés into Tenochtitlan with gifts.” Which So What stays close to the evidence?",
+     "o": [
+      "This proves Moctezuma was stupid.",
+      "This suggests Moctezuma hoped to avoid a war, or did not yet see the Spanish as a danger.",
+      "This shows Moctezuma wanted to be taken prisoner."
+     ],
+     "c": 1,
+     "why": "“Suggests” and “or” are honest: historians still argue about why. “Stupid” is hindsight: we know what happened next, he didn’t."
+    },
+    {
+     "type": "write",
+     "id": "e4",
+     "marks": 2,
+     "rows": 3,
+     "h": "Your So What: smallpox",
+     "q": "Evidence (A7): “In 1520 smallpox, a disease brought from Europe, killed huge numbers of people in Tenochtitlan, including the new Aztec ruler. The Aztecs had never met it before.” Write <b>one</b> So What: what might this have made the Aztecs feel, fear or believe?",
+     "starters": [
+      "This suggests the Aztecs…",
+      "Because they had never met this disease, …"
+     ],
+     "minWords": 15,
+     "mark": {
+      "points": [
+       {
+        "t": "it points back at the evidence: a new disease, huge numbers dying, or the ruler dying",
+        "m": 1
+       },
+       {
+        "t": "it says what the Aztecs felt, feared or believed (e.g. terror of something they could not explain or cure; fear that their gods had turned against them; feeling leaderless), using “suggests” or “might”",
+        "m": 1
+       }
+      ],
+      "note": "Point to the words before you tick. A So What says what <b>people</b> felt or believed, not just “it was bad”."
+     }
+    },
+    {
+     "type": "write",
+     "id": "e5",
+     "marks": 3,
+     "rows": 4,
+     "h": "Your own sentence, with dates",
+     "q": "On 1 Dec you wrote that Cortés “succeeded then failed then succeeded”. Rewrite it with <b>dates</b> from A5, A6 and A8, in your own words. Then add a So What about what the Tlaxcalans or the Aztecs wanted, feared or believed.",
+     "starters": [
+      "In November 1519 Cortés…, but in June 1520…",
+      "Then in 1521…",
+      "This suggests that…"
+     ],
+     "minWords": 30,
+     "mark": {
+      "points": [
+       {
+        "t": "all three steps have a date: 1519, 1520, 1521",
+        "m": 1
+       },
+       {
+        "t": "it is in your own words, not copied from A5–A8",
+        "m": 1
+       },
+       {
+        "t": "a So What about what a named group wanted, feared or believed, pointing back at one step",
+        "m": 1
+       }
+      ],
+      "note": "Find the three dates in your answer before you tick the first mark."
+     }
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper. Write one paragraph explaining why the Spanish were able to conquer the Aztecs: two Evidence sentences, each with a date and a So What. Then do the claim check table."
+    }
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "Every Evidence sentence has a date or a place.",
+      "Every Evidence sentence has a So What after it.",
+      "Each So What names a group and what they wanted, feared or believed.",
+      "No hindsight: I judged people by what they knew then.",
+      "I ticked every mark I could point to in my answer."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Why would the Tlaxcalans help the Spanish attack the Aztecs?”",
+     "note": "For the parent: listen for “they had been fighting the Aztecs for years (and paying tribute), so they wanted to be free of them and saw the Spanish as a way to win”. If she says “because they liked the Spanish”, ask “what had the Aztecs done to them?”. Ask without her answer in front of her (graduation rule)."
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "History Week 7: the Aztecs and Cortés, So What? (written)",
+  "sub": "Ember · One paragraph · about 20 minutes",
+  "intro": "<b>Skill: So What?</b> After every Evidence sentence, one more sentence: what did this show people <b>wanted</b>, <b>feared</b> or <b>believed</b>? Point back at the evidence. Use the facts A1–A8 (on screen) or your class notes.",
+  "blocks": [
+   {
+    "type": "table",
+    "h": "Plan (5 min)",
+    "cols": [
+     "",
+     "Evidence, with a date (fact number)",
+     "So what? What did they want, fear or believe?"
+    ],
+    "rows": [
+     [
+      "Evidence 1",
+      "",
+      ""
+     ],
+     [
+      "Evidence 2",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "marks": 6,
+    "q": "Explain why the Spanish were able to conquer the Aztecs by 1521.<br><br>Write one paragraph: a Point (one clear reason), two Evidence sentences with dates, a So What after each, and a last sentence back to the question.",
+    "lines": 16
+   },
+   {
+    "type": "table",
+    "h": "Claim check: is each claim in the facts?",
+    "cols": [
+     "Claim",
+     "Fact number, or “source needed”",
+     "Supported / check / source needed"
+    ],
+    "rows": [
+     [
+      "“The Spanish won because they had guns.”",
+      "",
+      ""
+     ],
+     [
+      "“Moctezuma gave Cortés gifts.”",
+      "",
+      ""
+     ],
+     [
+      "“Columbus conquered Mexico.”",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "selfcheck": [
+   "Point: one clear reason, in one sentence.",
+   "Evidence 1 and Evidence 2 each have a date.",
+   "Each So What says what a group wanted, feared or believed, and points back.",
+   "The last sentence goes back to the question.",
+   "Capital letters for Spain, Mexico, Cortés, Moctezuma, Tenochtitlan and the Aztecs.",
+   "Reflection: which So What was easiest to add? Which claim was hardest to check?"
+  ],
+  "marking": [
+   {
+    "h": "What a strong paragraph does (AQA Level 3: developed explanation)",
+    "html": "<ul><li><b>Point:</b> e.g. “One reason the Spanish were able to conquer the Aztecs was that many peoples the Aztecs ruled were ready to fight against them.”</li><li><b>Evidence 1 + So What:</b> A4 with “1519”: the Tlaxcalans, old enemies of the Aztecs, joined Cortés in their thousands; then what they <i>wanted</i> (to be free of the Aztecs and their tribute).</li><li><b>Evidence 2 + So What:</b> A7 with “1520”: smallpox killed huge numbers, including the ruler; then what the Aztecs <i>feared or believed</i> (terror of a disease they had never seen; losing their leader as they faced the Spanish).</li><li><b>Link:</b> back to the question: so the Spanish were not fighting alone.</li></ul><b>Claim check answers:</b> “because they had guns”: check / not the whole story (A3 says they had guns, but A4, A7, A8 show allies and disease mattered too). “Moctezuma gave Cortés gifts”: supported (A5, November 1519). “Columbus conquered Mexico”: not supported (A1: he never reached Mexico; A3, A8: Cortés, 1519–1521)."
+   }
+  ],
+  "footer": "Written for Ember. Facts summarised for this sheet; check them against your class notes. Question in AQA format (Explain why, developed explanation)."
+ }
+}

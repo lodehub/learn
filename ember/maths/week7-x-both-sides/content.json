@@ -1,0 +1,244 @@
+{
+ "kicker": "Ember · Maths · Week 7",
+ "title": "Equations with x on both sides",
+ "sub": "You asked for more practice on <b>linear equations with x on both sides</b>, so here it is: one method, lots of practice, then four real AQA GCSE questions. About 20 minutes on screen, then the written paper.",
+ "skill": "Written method and checking.",
+ "target": "AQA gives a mark for collecting the x terms on one side and the numbers on the other (M1), and the last mark for the answer (A1). Write one line per step, and check your answer by putting it back into <b>both</b> sides.",
+ "print": "week7-x-both-sides-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: gradient and y = mx + c. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Which letter?",
+     "q": "The points (−2, 5), (0, 5) and (7, 5) are on a straight line. What is its equation?",
+     "o": ["x = 5", "y = 5", "y = 5x"],
+     "c": 1,
+     "why": "Circle the number that stays the same: every <b>y</b>-coordinate is 5, so the line is y = 5 (flat). Last week you chose y for an x-line: always name the letter that stays the same."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "m and c",
+     "q": "The line y = 2x − 9 has…",
+     "o": ["gradient −9, crossing the y-axis at (0, 2)", "gradient 2, crossing the y-axis at (0, −9)", "gradient 2, crossing the y-axis at (−9, 0)"],
+     "c": 1,
+     "why": "m is the number <b>in front of x</b> (2). c is the number on its own (−9), so the line crosses the y-axis at (0, −9)."
+    },
+    {
+     "type": "num",
+     "id": "w3",
+     "h": "Make it start y =",
+     "q": "What is the gradient of the line 3y = 6x + 4?",
+     "answer": "2",
+     "traps": [{"value": "6", "msg": "Divide everything by 3 first, so it starts “y = ”."}],
+     "why": "Divide every term by 3: y = 2x + [[4/3]]. The number in front of x is 2."
+    }
+   ]
+  },
+  {
+   "h": "2. The method",
+   "time": "8 min",
+   "sub": "An equation is a balance: whatever you do to one side, do to the other.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Four steps</b> for an equation like <b>5x + 3 = 2x + 18</b>:<br><br><b>1. Collect the x terms</b> on the side with <b>more</b> x. Take away 2x from both sides: 3x + 3 = 18.<br><b>2. Collect the numbers</b> on the other side. Take away 3 from both sides: 3x = 15.<br><b>3. Divide</b> by the number in front of x: x = 5.<br><b>4. Check</b> in <b>both</b> sides of the first equation: 5 × 5 + 3 = 28 and 2 × 5 + 18 = 28 ✓.<br><br><b>Signs:</b> the sign belongs to the term <b>after</b> it. In 7x − 4, the term is −4, so to move it you <b>add</b> 4.<br><b>Brackets first:</b> 4(x + 3) means 4x + 12.<br><b>Answers can be negative or fractions.</b> 4x = 7 gives x = [[7/4]] (or 1.75)."
+    },
+    {
+     "type": "num",
+     "id": "a1",
+     "h": "Start here",
+     "q": "Solve 5x + 3 = 2x + 18",
+     "answer": "5",
+     "why": "5x − 2x = 3x; 18 − 3 = 15; 3x = 15, so x = 5. Check: 28 = 28 ✓."
+    },
+    {
+     "type": "num",
+     "id": "a2",
+     "h": "A minus number",
+     "q": "Solve 7x − 4 = 3x + 20",
+     "answer": "6",
+     "traps": [{"value": "4", "msg": "−4 moves across as <b>+4</b>: 20 + 4 = 24, not 20 − 4."}],
+     "why": "7x − 3x = 4x. Add 4 to both sides: 4x = 24, so x = 6. Check: 42 − 4 = 38 and 18 + 20 = 38 ✓."
+    },
+    {
+     "type": "num",
+     "id": "a3",
+     "h": "A negative answer",
+     "q": "Solve 6x + 1 = 2x − 11",
+     "answer": "-3",
+     "traps": [{"value": "3", "msg": "−11 − 1 = −12, so 4x = −12. Keep the minus sign."}],
+     "why": "6x − 2x = 4x; −11 − 1 = −12; 4x = −12, so x = −3. Check: −18 + 1 = −17 and −6 − 11 = −17 ✓."
+    },
+    {
+     "type": "num",
+     "id": "a4",
+     "h": "More x on the right",
+     "q": "Solve 3x + 7 = 5x − 9",
+     "answer": "8",
+     "traps": [{"value": "-8", "msg": "Collect on the side with more x (the right): 7 + 9 = 5x − 3x, so 16 = 2x."}],
+     "why": "There are more x on the right, so take 3x from both sides: 7 = 2x − 9. Add 9: 16 = 2x, so x = 8. Check: 31 = 31 ✓."
+    },
+    {
+     "type": "num",
+     "id": "a5",
+     "h": "Minus x",
+     "q": "Solve 9 − x = 2x + 3",
+     "answer": "2",
+     "traps": [{"value": "6", "msg": "Add x to both sides: 9 = 3x + 3, then 6 = 3x. Divide by 3."}],
+     "why": "Add x to both sides: 9 = 3x + 3. Take 3: 6 = 3x, so x = 2. Check: 9 − 2 = 7 and 4 + 3 = 7 ✓."
+    },
+    {
+     "type": "num",
+     "id": "a6",
+     "h": "A fraction answer",
+     "q": "Solve 5x + 2 = x + 9 (give your answer as a fraction or a decimal)",
+     "answer": ["7/4", "1.75", "1 3/4"],
+     "traps": [{"value": "4/7", "msg": "Upside down: 4x = 7, so x = 7 ÷ 4."}],
+     "why": "5x − x = 4x; 9 − 2 = 7; 4x = 7, so x = [[7/4]] = 1.75. Check: 8.75 + 2 = 10.75 and 1.75 + 9 = 10.75 ✓."
+    },
+    {
+     "type": "steps",
+     "id": "a7",
+     "h": "Brackets first",
+     "q": "Solve 4(x + 3) = x + 27",
+     "steps": [
+      {"p": "Expand the bracket: 4(x + 3) = 4x + <b>?</b>", "answer": "12", "hint": "4 × 3"},
+      {"p": "Collect: 4x − x = 27 − 12, so 3x = <b>?</b>", "answer": "15", "hint": "27 − 12"},
+      {"p": "So x = ?", "answer": "5", "hint": "15 ÷ 3"}
+     ],
+     "why": "Check: 4(5 + 3) = 32 and 5 + 27 = 32 ✓."
+    }
+   ]
+  },
+  {
+   "h": "3. Real AQA questions",
+   "time": "8 min",
+   "sub": "GCSE Higher questions. You have every step you need.",
+   "blocks": [
+    {
+     "type": "num",
+     "id": "q1",
+     "h": "Two marks",
+     "source": "AQA Maths 8300/3H, June 2023, Q3",
+     "marks": 2,
+     "q": "Solve 5x + 11 = 3x + 19",
+     "answer": "4",
+     "traps": [{"value": "15", "msg": "Check the numbers: 19 − 11 = 8, so 2x = 8."}],
+     "why": "5x − 3x = 2x; 19 − 11 = 8; 2x = 8, so x = 4. Check: 31 = 31 ✓.",
+     "ms": "5x – 3x or 2x, or 19 – 11 or 8 <b>M1</b><br>4 <b>A1</b><br><i>Embedded answer (5 × 4 + 11 = 3 × 4 + 19 with no answer) scores M1 A0: write x = 4.</i>"
+    },
+    {
+     "type": "num",
+     "id": "q2",
+     "h": "Decimals",
+     "source": "AQA Maths 8300/2H, November 2021, Q5",
+     "marks": 2,
+     "q": "Solve 10x = 62.4 – 3x",
+     "answer": ["4.8", "24/5", "4 4/5"],
+     "traps": [{"value": "8.914285714", "msg": "−3x moves across as +3x: 10x + 3x = 13x."}],
+     "why": "Add 3x to both sides: 13x = 62.4, so x = 62.4 ÷ 13 = 4.8. Check: 48 and 62.4 − 14.4 = 48 ✓.",
+     "ms": "10x + 3x or 13x (may be implied, e.g. 62.4 ÷ 13) <b>M1</b><br>4.8 or 4[[4/5]] or [[24/5]] <b>A1</b>"
+    },
+    {
+     "type": "steps",
+     "id": "q3",
+     "h": "Three marks",
+     "source": "AQA Maths 8300/1H, June 2024, Q8",
+     "marks": 3,
+     "q": "Solve 7x – 22 = 4x + 29",
+     "steps": [
+      {"p": "Collect the x terms: 7x − 4x = ?x (type the number)", "answer": "3", "mark": "M1", "marks": 1, "hint": "7 − 4"},
+      {"p": "Collect the numbers: 29 + 22 = ?", "answer": "51", "mark": "A1", "marks": 1, "hint": "−22 moves across as +22", "traps": [{"value": "7", "msg": "−22 moves across as <b>+22</b>: 29 + 22."}]},
+      {"p": "So 3x = 51 and x = ?", "answer": "17", "mark": "A1", "marks": 1, "hint": "51 ÷ 3"}
+     ],
+     "why": "Check: 7 × 17 − 22 = 97 and 4 × 17 + 29 = 97 ✓.",
+     "ms": "7x – 4x or 3x, or –22 – 29 or 22 + 29 or 51 <b>M1</b><br>3x = 51 or –3x = –51 <b>A1</b><br>17 <b>A1ft</b><br><i>Trial and improvement scores 0 or 3. Embedded answer M1 A1 A0.</i>"
+    },
+    {
+     "type": "write",
+     "id": "x1",
+     "marks": 2,
+     "rows": 3,
+     "h": "Explain your check",
+     "q": "Sam solved 6x − 5 = 2x + 7 and got x = 0.5. Show how a check proves Sam is wrong, and find the right answer.",
+     "starters": ["If x = 0.5, the left side is…", "The right answer is…"],
+     "minWords": 15,
+     "mark": {
+      "points": [
+       {"t": "puts x = 0.5 into both sides and shows they are different (left −2, right 8)", "m": 1},
+       {"t": "correct answer x = 3, with 4x = 12 or a check (13 = 13)", "m": 1}
+      ],
+      "note": "Point to the numbers in your answer before you tick. Sam’s slip: 7 − 5 = 2 (he should have added 5)."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {"type": "info", "tone": "big", "html": "Print the written paper and do it by hand. One line per step, and finish every question with a check in both sides. Answers on the last page: mark it yourself, then tell Papa your score."}
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I collected the x terms on the side with more x.",
+      "I moved a minus number across by adding it (and a plus number by taking it away).",
+      "I expanded brackets before collecting.",
+      "I wrote x = … at the end, not just a check.",
+      "I checked my answer in both sides of the first equation."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Solve 4x + 1 = x + 13 out loud, then tell me how you know you’re right.”",
+     "note": "For the parent: listen for “take x from both sides: 3x + 1 = 13, take 1: 3x = 12, x = 4”, then a check in <b>both</b> sides (17 = 17). If she checks only one side, ask “what about the other side?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Maths Week 7: equations with x on both sides (written)",
+  "sub": "Ember · Calculator allowed for Q6 only · about 20 minutes · 20 marks",
+  "intro": "<b>Skill: written method and checking.</b> One line per step. Finish every question with “Check:” and both sides worked out.",
+  "blocks": [
+   {"marks": 2, "q": "1. Solve 8x + 5 = 3x + 30", "workBox": 30, "answerLine": "x = ____________"},
+   {"marks": 2, "q": "2. Solve 6x − 7 = 2x + 9", "workBox": 30, "answerLine": "x = ____________"},
+   {"marks": 2, "q": "3. Solve 4x + 15 = 9x − 5", "workBox": 30, "answerLine": "x = ____________"},
+   {"marks": 2, "q": "4. Solve 2x + 13 = 5x + 4", "workBox": 30, "answerLine": "x = ____________"},
+   {"marks": 2, "q": "5. Solve 7x + 3 = 3x − 9", "workBox": 30, "answerLine": "x = ____________", "pageBreak": true},
+   {"marks": 3, "source": "AQA Maths 8300/2H, June 2022, Q5", "q": "6. Solve 5(2x – 1) = 6x + 9", "workBox": 40, "answerLine": "x = ____________"},
+   {"marks": 3, "q": "7. Solve 3(x − 2) = 2(x + 5)", "workBox": 40, "answerLine": "x = ____________"},
+   {"marks": 2, "q": "8. Ali solved 9x − 4 = 5x + 8 like this:<br>&nbsp;&nbsp;9x − 5x = 8 − 4<br>&nbsp;&nbsp;4x = 4<br>&nbsp;&nbsp;x = 1<br>(a) Use a check to show Ali is wrong. (b) Find the mistake and write the correct answer.", "lines": 5},
+   {"marks": 2, "q": "9. I think of a number, multiply it by 4 and add 7. I get the same answer if I multiply it by 6 and take away 5. Write an equation and solve it to find the number.", "workBox": 35}
+  ],
+  "selfcheck": [
+   "I wrote one line per step, with the = signs lined up.",
+   "I collected x on the side with more x.",
+   "Q3, Q4: I spotted that there were more x on the right.",
+   "Q6, Q7: I expanded the brackets first.",
+   "Every answer has a check in both sides.",
+   "Reflection: which slip do I make most, a sign or the dividing?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1.</b> 5x = 25 <b>(M1)</b>, x = 5 <b>(A1)</b>. Check: 45 = 45.</li><li><b>2.</b> 4x = 16 <b>(M1)</b>, x = 4 <b>(A1)</b>. Check: 17 = 17.</li><li><b>3.</b> 20 = 5x <b>(M1)</b>, x = 4 <b>(A1)</b>. Check: 31 = 31.</li><li><b>4.</b> 9 = 3x <b>(M1)</b>, x = 3 <b>(A1)</b>. Check: 19 = 19.</li><li><b>5.</b> 4x = −12 <b>(M1)</b>, x = −3 <b>(A1)</b>. Check: −18 = −18.</li><li><b>6. (AQA June 2022 2H Q5), official mark scheme:</b> 10x – 5 <b>M1</b>; their 10x – 6x = 9 + their 5, or 4x = 14 <b>M1</b> (two x terms and two numbers collected correctly); 3.5 or [[7/2]] or 3[[1/2]] or [[14/4]] <b>A1ft</b>. <i>Embedded 3.5 with no answer: M1 M1 A0.</i></li><li><b>7.</b> 3x − 6 = 2x + 10 <b>(M1)</b>; x = 16 <b>(A1)</b>; check 42 = 42 <b>(A1 for the check shown)</b>.</li><li><b>8.</b> (a) x = 1: left 9 − 4 = 5, right 5 + 8 = 13, not equal <b>(1)</b>. (b) −4 moves across as +4: 4x = 12, x = 3 <b>(1)</b>.</li><li><b>9.</b> 4n + 7 = 6n − 5 <b>(1)</b>; 12 = 2n, n = 6 <b>(1)</b>. Check: 31 = 31.</li></ul>Score: ____ / 20"
+   }
+  ],
+  "footer": "Written for Ember in AQA style. Includes AQA Mathematics 8300/2H June 2022 Q5; on screen 8300/3H June 2023 Q3, 8300/2H November 2021 Q5, 8300/1H June 2024 Q8. © AQA, used for private practice."
+ }
+}
