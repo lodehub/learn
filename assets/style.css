@@ -226,6 +226,7 @@ h1 {
 .pair .row:first-child { flex: 1; min-width: 0; }
 .row.print { flex: none; justify-content: center; width: 72px; padding: 0; color: var(--accent); }
 .row.print .icon { width: 30px; height: 30px; }
+.row.checkin .icon { flex: none; width: 28px; height: 28px; color: var(--accent); }
 
 /* "All printables" link under the subject tiles */
 .row.shelf { margin-top: var(--gap); }
