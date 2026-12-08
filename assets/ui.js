@@ -191,6 +191,8 @@
             (it.print ? '<a class="row print" href="' + esc(it.print) + '" target="_blank" rel="noopener" aria-label="Print the worksheet for ' + esc(it.title) + '">' + icon('print') + '</a>' : '') +
             '</li>';
         }).join('') + '</ul>';
+        var sheets = list.filter(function (it) { return it.print || it.type === 'pdf'; }).length;
+        if (sheets > 1) html += '<a class="row checkin" href="../assets/print-week/?child=' + encodeURIComponent(slug) + '"><span class="badge">Print</span><span class="title">Print all ' + sheets + ' worksheets in one go</span>' + icon('print') + '</a>';
         if (manifest.checkin) html += '<a class="row checkin" href="' + esc(manifest.checkin) + '"><span class="badge">Check-in</span><span class="title">How is each subject going? Half-term check-in</span></a>';
         (manifest.links || []).forEach(function (l) { html += '<a class="row checkin" href="' + esc(l.path) + '"><span class="badge">' + esc(l.badge || 'Link') + '</span><span class="title">' + esc(l.title) + '</span>' + (l.feed ? '<span class="week-count" data-feed="' + esc(l.feed) + '" data-slug="' + esc(slug) + '"></span>' : '') + '</a>'; });
         return html + '</section>';

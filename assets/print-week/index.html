@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Print this week</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .pick { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+    .pick input { width: 28px; height: 28px; flex: none; accent-color: var(--accent); }
+    .pick .pages { font-size: 15px; font-weight: 500; color: var(--muted); }
+    .opt { display: flex; align-items: center; gap: 12px; margin: 16px 4px; font-size: 17px; cursor: pointer; }
+    .opt input { width: 24px; height: 24px; accent-color: var(--accent); }
+    .go { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .go button, .go a { flex: 1; min-width: 220px; justify-content: center; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+    .go .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .go [disabled] { opacity: .5; cursor: default; }
+    #status { min-height: 1.5em; margin: 14px 4px 0; }
+  </style>
+</head>
+<body>
+  <!-- Print every worksheet tagged with the child's currentWeek as one PDF.
+       Open as /assets/print-week/?child=<slug>. Reads <slug>/manifest.json, so it never needs editing week to week.
+       The sheets are joined in the browser with pdf-lib (MIT, vendored here). -->
+  <main class="page">
+    <div class="bar"><a class="back" id="back" href="../../" aria-label="Back">←</a><h1 id="head">Print this week</h1></div>
+    <p class="note" id="lede">Loading…</p>
+    <ul class="list" id="sheets"></ul>
+    <label class="opt"><input type="checkbox" id="duplex"> Printing double-sided: start each subject on a new sheet of paper</label>
+    <div class="go">
+      <button type="button" class="row primary" id="make" disabled>Make one PDF</button>
+      <a class="row" id="open" hidden target="_blank" rel="noopener">Open and print</a>
+    </div>
+    <p class="muted" id="status" aria-live="polite"></p>
+  </main>
+  <script src="pdf-lib.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var slug = (new URLSearchParams(location.search).get('child') || '').toLowerCase();
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    if (!/^[a-z0-9-]+$/.test(slug)) { $('lede').textContent = 'Open this from a This-week box.'; return; }
+    var base = new URL('../../' + slug + '/', location.href);
+    $('back').href = base.href;
+    var sheets = [], url = null;
+
+    fetch(new URL('manifest.json', base), { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+      var week = m.currentWeek;
+      var order = (m.subjects || []).map(function (s) { return s.slug || s; });
+      var label = {}; (m.subjects || []).forEach(function (s) { if (s.slug) label[s.slug] = s.label; });
+      sheets = (m.items || []).filter(function (it) {
+        return week && it.week === week && it.status !== 'archived' && (it.print || it.type === 'pdf');
+      }).map(function (it) {
+        var subject = String(it.path).replace(/^\.\//, '').split('/')[0];
+        return { subject: subject, title: it.printTitle || it.title, task: it.title, file: new URL(it.print || it.path, base).href };
+      }).sort(function (a, b) { return order.indexOf(a.subject) - order.indexOf(b.subject); });
+      $('head').textContent = 'Print Week ' + week;
+      if (!sheets.length) { $('lede').textContent = 'Nothing to print this week.'; return; }
+      $('lede').textContent = 'Every worksheet for Week ' + week + ' in one PDF, so it prints in one go. Untick any you have already printed.';
+      $('sheets').innerHTML = sheets.map(function (s, i) {
+        return '<li><label class="row pick"><input type="checkbox" data-i="' + i + '" checked>' +
+          '<span class="badge">' + esc(s.subject) + '</span><span class="title">' + esc(s.task) + '</span>' +
+          '<span class="pages" id="p' + i + '"></span></label></li>';
+      }).join('');
+      $('make').disabled = false;
+    }).catch(function () { $('lede').textContent = 'Could not load this week’s list. Check the connection and try again.'; });
+
+    document.addEventListener('change', function () { $('open').hidden = true; $('status').textContent = ''; });
+
+    $('make').addEventListener('click', function () {
+      var chosen = Array.prototype.filter.call(document.querySelectorAll('[data-i]'), function (b) { return b.checked; })
+        .map(function (b) { return +b.getAttribute('data-i'); });
+      if (!chosen.length) { $('status').textContent = 'Tick at least one sheet.'; return; }
+      var duplex = $('duplex').checked, PDF = PDFLib.PDFDocument;
+      $('make').disabled = true; $('open').hidden = true;
+      $('status').textContent = 'Joining ' + chosen.length + ' sheets…';
+      Promise.all(chosen.map(function (i) {
+        return fetch(sheets[i].file).then(function (r) { if (!r.ok) throw sheets[i].task; return r.arrayBuffer(); })
+          .then(function (b) { return PDF.load(b); }).then(function (d) { return { i: i, doc: d }; });
+      })).then(function (docs) {
+        return PDF.create().then(function (out) {
+          return docs.reduce(function (chain, d) {
+            return chain.then(function () {
+              var n = d.doc.getPageCount();
+              $('p' + d.i).textContent = n + (n === 1 ? ' page' : ' pages');
+              return out.copyPages(d.doc, d.doc.getPageIndices()).then(function (pages) {
+                pages.forEach(function (p) { out.addPage(p); });
+                if (duplex && n % 2) { var last = pages[pages.length - 1].getSize(); out.addPage([last.width, last.height]); }
+              });
+            });
+          }, Promise.resolve()).then(function () { return out; });
+        });
+      }).then(function (out) {
+        out.setTitle($('head').textContent);
+        return out.save().then(function (bytes) {
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          var a = $('open');
+          a.href = url; a.hidden = false;
+          $('status').textContent = 'Ready: ' + out.getPageCount() + ' pages. Open it, then print.';
+        });
+      }).catch(function (e) {
+        $('status').textContent = 'Could not get ' + (typeof e === 'string' ? '“' + e + '”' : 'one of the sheets') + '. Check the connection and try again.';
+      }).then(function () { $('make').disabled = false; });
+    });
+  })();
+  </script>
+</body>
+</html>
