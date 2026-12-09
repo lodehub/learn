@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: transposition</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 6 of 10 · Transposition</p>
+  <h1>Instruments that read one note and play another</h1>
+  <p class="lede">Clarinets, trumpets, horns and the cor anglais are <b>transposing instruments</b>. Learn how far each one shifts, then move notes and key signatures up or down to match.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="What is transposing?">
+  <p class="kick"></p>
+  <h2>Read C, hear B♭</h2>
+  <p>When a trumpet player reads a C, the note you hear is a <b>B♭</b>. That's why it's called a "trumpet in B♭": <i>the instrument's name is the note that sounds when the player reads C</i>.</p>
+  <div class="card">
+    <div class="ex">
+      <p class="small center">Trumpet in B♭ reads:</p>
+      <div data-staff='{"clef":"treble","items":[{"p":"C5","d":"q"},{"p":"D5","d":"q"},{"p":"E5","d":"q"},{"p":"C5","d":"q"}],"minWidth":220}'></div>
+      <p class="small center">You hear (a major 2nd lower):</p>
+      <div data-staff='{"clef":"treble","items":[{"p":"Bb4","d":"q"},{"p":"C5","d":"q"},{"p":"D5","d":"q"},{"p":"Bb4","d":"q"}],"minWidth":220}'></div>
+      <div class="btns"><button class="btn ghost" type="button" data-play="Bb4 C5 D5 Bb4:2">▶ Hear what sounds</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>The ones you need</h3>
+    <table class="t">
+      <tr><th>Instrument</th><th>Sounds…</th></tr>
+      <tr><td>Clarinet in B♭, trumpet in B♭</td><td>a <b>major 2nd</b> lower than written</td></tr>
+      <tr><td>Clarinet in A</td><td>a <b>minor 3rd</b> lower</td></tr>
+      <tr><td>Horn in F, cor anglais</td><td>a <b>perfect 5th</b> lower</td></tr>
+      <tr><td>Double bass</td><td>an <b>octave</b> lower</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>A horn in F reads C. Which note sounds?</p>
+    <div class="opts" data-answer="0" data-why="The name says it: a horn <b>in F</b> sounds <b>F</b> when it reads C. F is a perfect 5th below C.">
+      <button class="opt" type="button">F</button>
+      <button class="opt" type="button">G</button>
+      <button class="opt" type="button">C</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="big"><b>Big idea.</b> "Concert pitch" is the sound. "Written pitch" is what the player reads. To get the sound, go <b>down</b>. To write for the player, go <b>up</b>.</div>
+</section>
+
+<section class="room" data-title="Moving each note">
+  <p class="kick"></p>
+  <h2>Moving each note</h2>
+  <p>Two steps for every note: first the <b>letter</b>, then the <b>sharp or flat</b>.</p>
+  <div class="card">
+    <p><b>Major 2nd down</b> (clarinet/trumpet in B♭ → concert): the letter before. Line notes become space notes. G♯ → F♯ (not G♭: that's the wrong letter).</p>
+    <p><b>Minor 3rd down</b> (clarinet in A → concert): two letters down, 3 semitones. Lines stay lines. B♭ → G.</p>
+    <p><b>Perfect 5th down</b> (horn, cor anglais → concert): four letters down, 7 semitones. D → G, F♯ → B.</p>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>A clarinet in A reads <b>F♯</b>. What sounds?</p>
+    <div class="opts" data-answer="1" data-why="Down two letters: F → E → <b>D</b>. F♯ down 3 semitones is <b>D♯</b>. (E♭ sounds the same but is the wrong letter.)">
+      <button class="opt" type="button">E♭</button>
+      <button class="opt" type="button">D♯</button>
+      <button class="opt" type="button">D</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Key signatures">
+  <p class="kick"></p>
+  <h2>Transposing the key signature</h2>
+  <p>Treat the key signature as a <b>major</b> key (even if the music is minor, it works). Move its keynote by the interval. Then write the new key's signature.</p>
+  <div class="card">
+    <p>Concert pitch in <b>E♭ major</b> (3 flats). For a clarinet in B♭, write it a major 2nd <b>higher</b>: E♭ → <b>F major</b>, 1 flat.</p>
+    <p>Horn in F music in <b>D major</b> (2 sharps) sounds a perfect 5th <b>lower</b>: D → <b>G major</b>, 1 sharp.</p>
+  </div>
+  <div class="tip"><b>Check:</b> going up a major 2nd adds 2 sharps (or takes away 2 flats). Up a perfect 5th adds 1 sharp. Up a minor 3rd takes away 3 sharps (or adds 3 flats). Going down does the opposite.</div>
+</section>
+
+<section class="room" data-title="Spot the mistakes">
+  <p class="kick"></p>
+  <h2>Spotting mistakes</h2>
+  <p>The exam shows a bar and a transposed version, and asks which notes are right. Transpose each note yourself and compare. Most mistakes are:</p>
+  <div class="card">
+    <p>• the <b>wrong letter</b> (sounds right, but it's G♭ where it should be F♯),<br>
+    • a <b>missing or wrong accidental</b>,<br>
+    • forgetting the <b>key signature</b> changes some notes.</p>
+  </div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Pick a type, or Mix for exam practice.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> B♭ instruments: major 2nd. A clarinet: minor 3rd. Horn and cor anglais: perfect 5th. They all <i>sound lower</i> than written. Letter first, then accidental.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Make up a sentence to remember which instruments sound a 2nd, 3rd and 5th lower.</p><textarea data-note="r1" placeholder="B♭ for…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/transposition.js"></script>
+<script>Page.init("ninja:music:g5-transposition:");Page.drill(document.getElementById("drill"),{id:"transposition",modes:G5.transposition.modes});</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

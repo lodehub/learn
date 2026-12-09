@@ -51,7 +51,7 @@ Owner account: lodehub (anonymous by design).
 - Mobile-first, big tap targets, works on iPad Safari. Add a web manifest and service worker per child folder so each can be installed as a PWA (scoped to that folder).
 - Before pushing: open each page locally, check for broken links, then commit with a clear message.
 
-# Part 2: What exists (state as of 5 Dec 2026)
+# Part 2: What exists (state as of 9 Dec 2026)
 
 ## What it is
 
@@ -135,6 +135,7 @@ Archived: English Weeks 1–2 (language analysis); Maths Algebra Quest, Sign Squ
 - Explore: "Letters that stand for numbers", algebra from scratch; "Detective and Machine", logic and pattern puzzles; "How much space?", volume from scratch (builds on perimeter and area: counting cubes, area of the floor × height, cm³ and litres, same volume vs surface area, the doubling trap, prisms).
 - English: **Reading Detective** (`english/reading-moves/`, KS2 reading moves: question words decoder, impressions = trait + proof with a be-the-marker step, "give two ways" sorting, tap-the-sentence find-it-first; all passages original; `?print` 2-page paper with answers PDF); Answer it the way the question asks; Grammar Workshop (Year 5 and 6); **Spelling test: the tricky ones** (`english/spelling-test/`, 26 Year 5/6 statutory words in three patterns: double letters, hidden vowels, rule-breakers).
 - Music: **Explore: "Key signatures from scratch"** (`music/explore-key-signatures/`, subject icon `music` in ui.js): ten rooms, why key signatures exist, order of sharps (the family sentence *Flies Cannot Go Down An Empty Bottle*), last sharp + up one, order of flats (same sentence backwards), second-to-last flat and one flat = F, the circle of fifths (clockwise, +1 sharp, the sentence lit up on the circle) and fourths (anticlockwise, +1 flat), enharmonic keys at the bottom, a Key spotter (treble/bass, read the staff or how many, missed keys return 3 questions later, gold after 3 clean rights), look back. Staves drawn in SVG, scales played with Web Audio.
+- Music: **Grade 5 theory** (topic "Grade 5 theory", ABRSM-style syllabus, 10 pages + mock, all wording and exercises original): `music/g5-clefs/` (alto and tenor clefs), `g5-rhythm/` (simple, compound and irregular time, tuplets, rests, grouping, converting simple and compound), `g5-scales/` (major, harmonic, melodic and natural minor, degrees), `g5-keys/` (up to 6 sharps/flats in 4 clefs, relatives, finding the key of a melody), `g5-intervals/` (incl. compound), `g5-transposition/` (B♭/A clarinet, B♭ trumpet, F horn, cor anglais; key signatures; spot the mistakes), `g5-chords/` (I, II, IV, V with a/b/c), `g5-cadences/` (perfect, plagal, imperfect; choosing chords for a melody), `g5-instruments/`, `g5-terms/` (Italian, French, German terms and drawn signs), `g5-mock/` (about 50 fresh questions in 8 sections from every topic's `exam` generators plus an original piano piece "in context"; answers only at the end, per-section score, history saved). Each topic page has rooms with predict-first questions and a drill (mode chips, missed questions return 3 later, "right first time of last 20").
 - French Lab, French Role-play, Mandarin Lab, Mandarin Role-play.
 
 ### Bingo (lower primary, Year 3)
@@ -158,6 +159,11 @@ One engine for any language: a language-neutral `blueprint.json` (10 stages, ~11
 - `roleplay.js` + `french-roleplay.json` / `mandarin-roleplay.json`: **Role-play**, speaking practice with a partner. 34 scenes per language over levels 1–3 (shops, café or noodle bar, market, train or taxi, party, zoo, doctor, family, town, routine, weather, festivals, directions, school, hotel, holidays, healthy living, technology, environment, future plans...): an English prompt, say it aloud, reveal the answer (Mandarin as characters with pinyin), self-mark. Printable scripts at `#/print`. On ember, ninja and bingo's French and Mandarin pages and the Languages hub. A wrapper can pick its own scenes file with `data-content` (Heeler's work-in-Madagascar set).
 
 **Languages hub** at `/languages/` (driven by `languages/languages.json`): every language tool in level order, pick a person, same saved progress as their own page.
+
+## Music engine (`assets/music/`)
+- `notation.js` (`window.Music`): pitches (`parse("F#4")`, `name`, `midi`), keys (`sigMap`, `keyTonic`, `keyLabel`, `keys(n)`), `scale`, `interval`, `transpose`; pure-SVG drawing `staff({clef: treble|bass|alto|tenor|perc, key, time, items})` and `grand({key, time, treble, bass, labels, above})` (columns aligned by item index); items take `p, d (w h q e s), dot, rest, b (beam id), tie, tup, bar, cls, id (tappable), txt, above`. Web Audio `play(seq)` and `chord(ps)`.
+- `page.js` (`window.Page`): rooms nav, predict-first `.opts[data-answer]`, notebook `textarea[data-note]`, `data-play`/`data-chord`/`data-chords` buttons, `[data-staff]`/`[data-grand]` JSON, and `drill(el, {id, modes})` where each generator returns `{id, html, opts, ans | tap:{ans}, why, hint, play?, one?}`.
+- `music.css`, plus `g5/` (one generator file per Grade 5 topic; `chords.js` holds chords and cadences). Each exposes `G5.<topic>.modes` and `.exam`.
 
 ## Practice engine (`assets/practice/`, see its README.md)
 Real exam questions (exact wording, source label, cropped figures) with instant marking, step-by-step methods, tap-in-order chains and level ladders, and on-screen writing the learner marks against the real mark scheme. One `content.json` per tool drives both the page and the printable paper (open with `?print`, print to A4 PDF). First used for Ember's Week 3 plus.

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: instruments and voices</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 9 of 10 · Instruments</p>
+  <h1>The orchestra and the voice</h1>
+  <p class="lede">The four families, who's high and who's low, which clef each reads, which ones transpose, and the six voice types.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="Four families">
+  <p class="kick"></p>
+  <h2>Four families</h2>
+  <p>A family is decided by <b>how the sound is made</b>.</p>
+  <div class="card">
+    <table class="t">
+      <tr><th>Family</th><th>How</th></tr>
+      <tr><td><b>Strings</b></td><td>bowed or plucked strings</td></tr>
+      <tr><td><b>Woodwind</b></td><td>blown, can be made of wood (the flute counts, even though it's metal now)</td></tr>
+      <tr><td><b>Brass</b></td><td>blown through a cup- or funnel-shaped metal mouthpiece</td></tr>
+      <tr><td><b>Percussion</b></td><td>hit or shaken</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>The standard orchestra, highest to lowest</h3>
+    <table class="t" id="fam"></table>
+    <p class="small">Smaller instrument = higher sound. Extras like the piccolo, cor anglais, harp and saxophone aren't "standard".</p>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>The flute is made of metal. Which family is it in?</p>
+    <div class="opts" data-answer="0" data-why="<b>Woodwind</b>. Flutes used to be wooden, and the sound isn't made with a brass-style cup mouthpiece. (Saxophones are woodwind too.)">
+      <button class="opt" type="button">Woodwind</button>
+      <button class="opt" type="button">Brass</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Reeds and percussion">
+  <p class="kick"></p>
+  <h2>Reeds, and percussion with or without notes</h2>
+  <div class="card">
+    <h3>Reeds (woodwind)</h3>
+    <p><b>Double reed</b> (two reeds tied together): <b>oboe</b>, <b>bassoon</b> (and the cor anglais).<br><b>Single reed</b>: <b>clarinet</b> (and saxophone).<br><b>No reed</b>: flute.</p>
+  </div>
+  <div class="card">
+    <h3>Percussion</h3>
+    <p><b>Definite pitch</b> (can play written notes): timpani, xylophone (wooden bars), glockenspiel (metal bars).<br>
+    <b>Indefinite pitch</b> (a sound, not a note): triangle, cymbals, snare drum, bass drum, gong, castanets, tambourine.</p>
+    <p class="small">Timpani are tuned to just a few notes (often the tonic and dominant), so they can never play a whole melody.</p>
+  </div>
+</section>
+
+<section class="room" data-title="Clefs and transposing">
+  <p class="kick"></p>
+  <h2>Who reads what?</h2>
+  <div class="card">
+    <table class="t" id="clefs"></table>
+  </div>
+  <div class="card">
+    <h3>Instruments that can swap music at the same pitch</h3>
+    <p>The exam asks which instrument could play some music <b>so it sounds the same</b>. It must read the same clef <i>and</i> transpose the same way.</p>
+    <table class="t">
+      <tr><td>Treble clef, not transposing</td><td><b>flute, oboe, violin</b></td></tr>
+      <tr><td>Bass clef, not transposing</td><td><b>bassoon, cello, trombone, tuba</b></td></tr>
+      <tr><td>Treble clef, in B♭</td><td><b>clarinet in B♭, trumpet</b></td></tr>
+      <tr><td>Treble clef, in F</td><td><b>French horn, cor anglais</b></td></tr>
+      <tr><td>Alto clef</td><td><b>viola</b></td></tr>
+      <tr><td>Bass clef, an octave lower</td><td><b>double bass</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="room" data-title="Voices">
+  <p class="kick"></p>
+  <h2>Voices</h2>
+  <div class="card">
+    <p class="center" style="font-size:20px"><b>soprano</b> → mezzo-soprano → <b>alto</b> → <b>tenor</b> → baritone → <b>bass</b></p>
+    <p class="small center">highest → lowest. The four main ones are bold; mezzo-soprano and baritone sit in between.</p>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Which voice is between tenor and bass?</p>
+    <div class="opts" data-answer="1" data-why="<b>Baritone</b>. (Mezzo-soprano is between soprano and alto.)">
+      <button class="opt" type="button">Mezzo-soprano</button>
+      <button class="opt" type="button">Baritone</button>
+      <button class="opt" type="button">Alto</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="card note-card"><h3>Notebook</h3><p>Draw the orchestra families as four columns, highest at the top. Mark which ones transpose and which clef each reads.</p><textarea data-note="r1" placeholder="Strings: violin…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/instruments.js"></script>
+<script>
+(function(){
+  var I=G5.instruments.I,fams=["strings","woodwind","brass"],h="<tr><th></th>"+fams.map(function(f){return"<th>"+f+"</th>"}).join("")+"</tr>";
+  for(var r=1;r<=4;r++){h+="<tr><td class='small'>"+(r===1?"highest":r===4?"lowest":"")+"</td>"+fams.map(function(f){var x=I.filter(function(i){return i.f===f&&i.rank===r})[0];return"<td><b>"+x.n+"</b></td>"}).join("")+"</tr>"}
+  document.getElementById("fam").innerHTML=h;
+  document.getElementById("clefs").innerHTML="<tr><th>Instrument</th><th>Clef</th><th>Transposing?</th></tr>"+I.map(function(x){return"<tr><td><b>"+x.n+"</b></td><td>"+x.c+"</td><td>"+x.t+"</td></tr>"}).join("");
+})();
+Page.init("ninja:music:g5-instruments:");Page.drill(document.getElementById("drill"),{id:"instruments",modes:G5.instruments.modes});
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

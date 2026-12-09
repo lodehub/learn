@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: mock paper</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+<style>
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--accent,#7b4fc4);width:0}
+.sec{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7b4fc4}
+.opt.sel,.mx-tap.picked{outline:3px solid #7b4fc4}
+.res td:last-child{text-align:right;font-weight:700}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev .yours{color:#b3261e}.rev .right{color:#1b7a3a}
+.big-score{font-size:44px;font-weight:800;text-align:center;margin:8px 0}
+.hist{font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · Mock paper</p>
+  <h1>Mock paper</h1>
+  <p class="lede">A full paper made fresh each time, in exam order, with answers only at the end, like the real thing. The pass mark is 66%.</p>
+</header>
+
+<div class="card" id="start">
+  <h3>Before you start</h3>
+  <p>• About 50 questions in 8 sections, ending with a short piano piece to study.<br>
+  • You won't see if you're right until the end. Take your time: the real exam is 2 hours, so use about <b>90 minutes</b>.<br>
+  • For "tap the notes" questions, tap every note you choose (tap again to undo), then press Next.<br>
+  • Have scrap paper ready for working out.</p>
+  <div class="btns"><button class="btn" type="button" id="go">Start the paper</button></div>
+  <div class="hist" id="hist"></div>
+</div>
+
+<div class="card" id="paper" hidden>
+  <p class="sec" id="sec"></p>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="q"></div>
+  <div class="opts" id="ob"></div>
+  <div class="btns"><button class="btn" type="button" id="nxt">Next →</button></div>
+  <p class="small center" id="count"></p>
+</div>
+
+<div id="results" hidden></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/clefs.js"></script>
+<script src="../../../assets/music/g5/rhythm.js"></script>
+<script src="../../../assets/music/g5/scales.js"></script>
+<script src="../../../assets/music/g5/keys.js"></script>
+<script src="../../../assets/music/g5/intervals.js"></script>
+<script src="../../../assets/music/g5/transposition.js"></script>
+<script src="../../../assets/music/g5/chords.js"></script>
+<script src="../../../assets/music/g5/instruments.js"></script>
+<script src="../../../assets/music/g5/terms.js"></script>
+<script>
+(function(){
+  "use strict";
+  var P=Page,M=Music,KEY="ninja:music:g5-mock:",$=function(i){return document.getElementById(i)};
+  function load(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+
+  /* ---- Section 8: an original short piano piece (D major, 3/4) ---- */
+  var T=[{p:"F#5",d:"q"},{p:"E5",d:"q"},{p:"D5",d:"q"},{bar:true},{p:"G5",d:"q"},{p:"F#5",d:"q"},{p:"E5",d:"q"},{bar:true},{p:"E5",d:"q"},{p:"C#5",d:"q"},{p:"A4",d:"q"},{bar:true},{p:"D5",d:"h",dot:true},{bar:"end"}];
+  var B=[{p:"D3",d:"q"},{p:"A3",d:"q"},{p:"F#3",d:"q"},{bar:true},{p:"G2",d:"q"},{p:"B2",d:"q"},{p:"D3",d:"q"},{bar:true},{p:"A2",d:"q"},{p:"C#3",d:"q"},{p:"E3",d:"q"},{bar:true},{p:"D3",d:"h",dot:true},{bar:"end"}];
+  function piece(){return '<p class="small center"><i><b>Andantino</b>, dolce</i></p>'+M.grand({key:{t:"sharp",n:2},time:"3/4",treble:T,bass:B,above:[{i:8,t:"tr"}],labels:[{i:0,t:"X"},{i:8,t:"Y"},{i:12,t:"Z"}]})}
+  var CTX=[
+    ["What key is this piece in?","D major",["B minor","A major","G major"],"Two sharps = D major or B minor. There's no A♯ (the raised 7th of B minor), and the music starts and ends on D chords: <b>D major</b>."],
+    ["What does the time signature 3/4 mean?","three crotchet beats in a bar",["three minim beats in a bar","four crotchet beats in a bar","two dotted crotchet beats in a bar"],"Top number 3 = three beats; bottom number 4 = crotchets."],
+    ["Name the interval between the first and last bass notes of bar 3 (A up to E).","perfect 5th",["major 5th","perfect 4th","augmented 5th"],"A, B, C, D, E: five letters, and E is in A major, so a <b>perfect 5th</b>. (5ths are never major or minor.)"],
+    ["Name the chord at <b>X</b> (the whole of bar 1).","Ia",["Ib","Va","IVa"],"D, F♯ and A with D in the bass: chord I in root position, <b>Ia</b>."],
+    ["Name the chord in bar 3 (marked <b>Y</b>).","Va",["Vb","IIa","Ic"],"A, C♯ and E with A in the bass: chord V of D major, root position, <b>Va</b>."],
+    ["Bars 3–4 (<b>Y</b> to <b>Z</b>) end the piece. Which cadence is it?","perfect",["imperfect","plagal","none: it doesn't end on I or V"],"V – I: a <b>perfect</b> cadence."],
+    ["What does <i>Andantino</i> mean?","a gentle walking pace, a little different from andante",["very slow and solemn","fast and lively","getting gradually slower"],"<b>Andantino</b>: a little faster (or slower) than andante, a gentle walking pace."],
+    ["What does <i>dolce</i> mean?","sweet, soft",["sad","heavy","with determination"],"<i>dolce</i> = <b>sweet</b>."],
+    ["What does the sign above the note at <b>Y</b> mean?","trill: alternate quickly with the note above",["turn","play an octave higher","hold the note longer"],"<b>tr</b> = a trill."],
+    ["Which instrument could play the treble part so that it sounds at the same pitch?","flute",["clarinet in B♭","French horn","viola"],"The flute reads treble clef and doesn't transpose. (Viola reads alto clef; clarinet and horn transpose.)"],
+    ["In bar 2, the bass plays G, B, D. What chord is this?","IVa",["IIa","IVb","Vc"],"G–B–D is chord <b>IV</b> of D major, with G (the root) lowest."],
+    ["Which note in bar 3 of the treble is the leading note of the key?","C♯",["A","E","D"],"The 7th note of D major is <b>C♯</b>."]
+  ];
+  function ctxGens(){return CTX.map(function(c,i){return function(){return{id:"ctx"+i,html:(i===0?piece():"")+'<p class="q">'+c[0]+'</p>',opts:P.opts(c[1],c[2]),ans:c[1],why:c[3],one:true,ctx:true}}})}
+
+  var SECTIONS=[
+    ["1. Rhythm",G5.rhythm.exam,6],
+    ["2. Clefs, scales and keys",G5.clefs.exam.concat(G5.scales.exam,G5.keys.exam),9],
+    ["3. Intervals",G5.intervals.exam,5],
+    ["4. Transposition",G5.transposition.exam,4],
+    ["5. Chords and cadences",G5.chords.exam.concat(G5.cadences.exam),6],
+    ["6. Terms and signs",G5.terms.exam,6],
+    ["7. Instruments and voices",G5.instruments.exam,5],
+    ["8. Music in context",null,8]
+  ];
+  var paper,qi,sel;
+  function build(){
+    paper=[];
+    SECTIONS.forEach(function(s,si){
+      if(!s[1]){var g=ctxGens();var first=g[0],rest=P.shuffle(g.slice(1)).slice(0,s[2]-1);[first].concat(rest).forEach(function(f){paper.push({s:si,q:f()})});return}
+      var ids={},gens=P.shuffle(s[1]),n=0,tries=0;
+      while(n<s[2]&&tries<80){var q=gens[(n+tries)%gens.length]();tries++;if(ids[q.id])continue;ids[q.id]=1;paper.push({s:si,q:q});n++}
+    });
+  }
+  function show(){
+    var it=paper[qi],q=it.q;sel=[];
+    $("sec").textContent=SECTIONS[it.s][0];$("prog").style.width=(100*qi/paper.length)+"%";$("count").textContent="Question "+(qi+1)+" of "+paper.length;
+    // keep the piece on screen for every context question
+    $("q").innerHTML=(q.ctx&&q.id!=="ctx0"?piece():"")+q.html;
+    var ob=$("ob");ob.innerHTML="";ob.className="opts"+(q.one?" one":"");
+    if(q.tap){
+      [].forEach.call($("q").querySelectorAll(".mx-tap"),function(t){t.addEventListener("click",function(){var id=t.getAttribute("data-id"),k=sel.indexOf(id);if(k<0)sel.push(id);else sel.splice(k,1);t.classList.toggle("picked",k<0);if(nb)nb.classList.remove("sel")})});
+      var nb=null;if(q.tap.none){nb=document.createElement("button");nb.type="button";nb.className="opt";nb.innerHTML=q.tap.none;nb.onclick=function(){sel=["__none"];nb.classList.add("sel");[].forEach.call($("q").querySelectorAll(".mx-tap.picked"),function(t){t.classList.remove("picked")})};ob.appendChild(nb)}
+    }else q.opts.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=o;b.onclick=function(){sel=[o];[].forEach.call(ob.children,function(x){x.classList.remove("sel")});b.classList.add("sel")};ob.appendChild(b)});
+    window.scrollTo(0,0);
+  }
+  function judge(q,s){
+    if(q.tap){if(!q.tap.ans.length)return s.length===1&&s[0]==="__none";return s.length===q.tap.ans.length&&q.tap.ans.every(function(a){return s.indexOf(a)>=0})}
+    return s[0]===q.ans;
+  }
+  $("go").onclick=function(){build();qi=0;$("start").hidden=true;$("results").hidden=true;$("paper").hidden=false;show()};
+  $("nxt").onclick=function(){
+    var it=paper[qi];it.sel=sel.slice();it.ok=judge(it.q,it.sel);
+    if(++qi<paper.length)show();else finish();
+  };
+  function finish(){
+    $("paper").hidden=true;var r=$("results");r.hidden=false;
+    var tot=0,per=SECTIONS.map(function(){return[0,0]});
+    paper.forEach(function(it){per[it.s][1]++;if(it.ok){per[it.s][0]++;tot++}});
+    var pc=Math.round(100*tot/paper.length),band=pc>=87?"Distinction level":pc>=80?"Merit level":pc>=66?"Pass level":"Not a pass yet";
+    var h=load("hist",[]);h.unshift({d:new Date().toISOString().slice(0,10),pc:pc});save("hist",h.slice(0,20));
+    var html='<div class="card"><h3>Your result</h3><p class="big-score">'+pc+'%</p><p class="center"><b>'+band+'</b> ('+tot+' of '+paper.length+')</p><table class="t res">'+SECTIONS.map(function(s,i){return"<tr><td>"+s[0]+"</td><td>"+per[i][0]+" / "+per[i][1]+"</td></tr>"}).join("")+'</table><p class="small">The lowest sections are where to practise next: each topic page has its own drill.</p><div class="btns"><button class="btn" type="button" onclick="location.reload()">Try a new paper</button></div></div>';
+    var wrong=paper.filter(function(it){return!it.ok});
+    if(wrong.length){html+='<div class="card"><h3>Look again ('+wrong.length+')</h3>'+wrong.map(function(it){var q=it.q,you=q.tap?(it.sel.length?(it.sel[0]==="__none"?q.tap.none:"you tapped "+it.sel.length+" note(s)"):"nothing chosen"):(it.sel[0]||"nothing chosen");
+      return'<div class="rev"><p class="sec">'+SECTIONS[it.s][0]+'</p>'+(q.ctx&&q.id!=="ctx0"?piece():"")+q.html+'<p class="yours">Your answer: '+you+'</p>'+(q.tap?"":'<p class="right">Right answer: <b>'+q.ans+'</b></p>')+'<p>'+q.why+'</p></div>'}).join("")+'</div>'}
+    r.innerHTML=html;
+    [].forEach.call(r.querySelectorAll(".mx-tap"),function(t){t.style.pointerEvents="none"});
+    var revs=r.querySelectorAll(".rev");
+    wrong.forEach(function(it,k){if(it.q.tap)it.q.tap.ans.forEach(function(id){var t=revs[k].querySelector('.mx-tap[data-id="'+id+'"]');if(t)t.classList.add("found")})});
+    window.scrollTo(0,0);
+  }
+  var h=load("hist",[]);if(h.length)$("hist").innerHTML='<h3 style="margin-top:14px">Past papers</h3>'+h.slice(0,8).map(function(x){return x.d+": <b>"+x.pc+"%</b>"}).join("<br>");
+})();
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

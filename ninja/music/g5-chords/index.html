@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: chords</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 7 of 10 · Chords</p>
+  <h1>Chords I, II, IV and V</h1>
+  <p class="lede">Build the four chords in any key up to six sharps or flats, then name them in a piece of piano music, including which <b>inversion</b> they're in.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="Building a triad">
+  <p class="kick"></p>
+  <h2>A triad: three notes, a 3rd apart</h2>
+  <p>Take a note of the scale (the <b>root</b>), skip one, take one, skip one, take one. All on lines or all in spaces.</p>
+  <div class="card">
+    <div data-staff='{"clef":"treble","key":{"t":"sharp","n":1},"items":[{"p":["G4","B4","D5"],"d":"w","txt":"I"},{"bar":true},{"p":["A4","C5","E5"],"d":"w","txt":"II"},{"bar":true},{"p":["C5","E5","G5"],"d":"w","txt":"IV"},{"bar":true},{"p":["D5","F#5","A5"],"d":"w","txt":"V"}]}'></div>
+    <p class="small center">G major: chords on notes 1, 2, 4 and 5 of the scale.</p>
+    <div class="btns"><button class="btn ghost" type="button" data-chords="G3 B3 D4|A3 C4 E4|C4 E4 G4|D4 F#4 A4">▶ Hear I, II, IV, V</button></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>In a <b>major</b> key, chords I, IV and V are major. What kind of chord is II?</p>
+    <div class="opts" data-answer="1" data-why="In G major chord II is A–C–E: A to C is a minor 3rd, so it's <b>minor</b>. In a <b>minor</b> key, chord II is <b>diminished</b> (e.g. B–D–F in A minor: a minor 3rd and a diminished 5th).">
+      <button class="opt" type="button">Major</button>
+      <button class="opt" type="button">Minor</button>
+      <button class="opt" type="button">Diminished</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="tip"><b>Minor keys</b> use the <b>harmonic minor</b>, so chord V gets the raised 7th and is <b>major</b>. In A minor, chord V is E–G♯–B.</div>
+</section>
+
+<section class="room" data-title="Inversions">
+  <p class="kick"></p>
+  <h2>Root position and inversions</h2>
+  <p>Only the <b>lowest note</b> (the bass note) decides the inversion. The order of the upper notes doesn't matter.</p>
+  <div class="card">
+    <div data-grand='{"treble":[{"p":["E4","G4","C5"],"d":"w"},{"bar":true},{"p":["G4","C5","E5"],"d":"w"},{"bar":true},{"p":["C5","E5","G5"],"d":"w"}],"bass":[{"p":"C3","d":"w"},{"bar":true},{"p":"E3","d":"w"},{"bar":true},{"p":"G2","d":"w"}],"labels":[{"i":0,"t":"Ia"},{"i":2,"t":"Ib"},{"i":4,"t":"Ic"}]}'></div>
+    <table class="t">
+      <tr><th>Lowest note</th><th>Name</th><th>Letter</th></tr>
+      <tr><td>the root</td><td>root position</td><td><b>a</b></td></tr>
+      <tr><td>the 3rd</td><td>first inversion</td><td><b>b</b></td></tr>
+      <tr><td>the 5th</td><td>second inversion</td><td><b>c</b></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>In D major, a chord has the notes A, C♯ and E, with <b>C♯</b> in the bass. What is it?</p>
+    <div class="opts" data-answer="2" data-why="A–C♯–E is chord <b>V</b> of D major. C♯ is its 3rd, so first inversion: <b>Vb</b>.">
+      <button class="opt" type="button">Va</button>
+      <button class="opt" type="button">Vc</button>
+      <button class="opt" type="button">Vb</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="big"><b>Big idea.</b> Bass note = root → a. Bass note = 3rd → b. Bass note = 5th → c.</div>
+</section>
+
+<section class="room" data-title="Naming chords in music">
+  <p class="kick"></p>
+  <h2>Naming chords in a piece</h2>
+  <div class="card">
+    <h3>The method</h3>
+    <p><b>1.</b> On scrap paper, write chords I, II, IV and V of the key.<br>
+    <b>2.</b> Collect the notes of the chord in the music (across both staves). Ignore repeats.<br>
+    <b>3.</b> Match them to one of your four chords.<br>
+    <b>4.</b> Find the <b>lowest</b> note and give the letter a, b or c.</p>
+  </div>
+  <div class="card">
+    <h3>Try it: key E♭ major</h3>
+    <div data-grand='{"key":{"t":"flat","n":3},"treble":[{"p":["Ab4","C5","Eb5"],"d":"w"}],"bass":[{"p":"C3","d":"w"}],"minWidth":200}'></div>
+    <div class="opts" data-answer="1" data-why="A♭–C–E♭ is chord <b>IV</b> of E♭ major. The bass is C, the 3rd of the chord: <b>IVb</b>.">
+      <button class="opt" type="button">IIa</button>
+      <button class="opt" type="button">IVb</button>
+      <button class="opt" type="button">IVa</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="tip"><b>Watch out:</b> in a score with several instruments, the bass note is the lowest-<i>sounding</i> note of any part (a cello below the piano counts).</div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Pick a type, or Mix for exam practice. "▶ Hear it" plays the chord.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> Chords on notes 1, 2, 4, 5. Minor keys: harmonic minor (V is major, II is diminished). The lowest note gives a, b or c.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write chords I, II, IV and V for B♭ major and for E minor.</p><textarea data-note="r1" placeholder="B♭ major: I = B♭ D F…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/chords.js"></script>
+<script>Page.init("ninja:music:g5-chords:");Page.drill(document.getElementById("drill"),{id:"chords",modes:G5.chords.modes});</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

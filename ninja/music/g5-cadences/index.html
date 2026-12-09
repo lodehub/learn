@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: cadences</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 8 of 10 · Chord progressions</p>
+  <h1>Cadences: how phrases end</h1>
+  <p class="lede">A cadence is two chords that end a phrase, like punctuation. Grade 5 needs three of them, and which chords can come just before.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="Three cadences">
+  <p class="kick"></p>
+  <h2>Full stop or comma?</h2>
+  <div class="card">
+    <table class="t">
+      <tr><th>Cadence</th><th>Chords</th><th>Sounds like</th></tr>
+      <tr><td><b>Perfect</b></td><td>V – I</td><td>a full stop: finished</td></tr>
+      <tr><td><b>Plagal</b></td><td>IV – I</td><td>a soft "Amen" ending</td></tr>
+      <tr><td><b>Imperfect</b></td><td>I, II or IV – V</td><td>a comma: more to come</td></tr>
+    </table>
+    <div class="btns">
+      <button class="btn ghost" type="button" data-chords="G2 D4 G4 B4|C3 C4 E4 G4">▶ Perfect (C major)</button>
+      <button class="btn ghost" type="button" data-chords="F2 C4 F4 A4|C3 C4 E4 G4">▶ Plagal</button>
+      <button class="btn ghost" type="button" data-chords="D3 D4 F4 A4|G2 D4 G4 B4">▶ Imperfect (II–V)</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Every cadence ends on one of two chords. Which?</p>
+    <div class="opts" data-answer="0" data-why="Perfect and plagal end on <b>I</b>, imperfect ends on <b>V</b>. If the last chord isn't I or V, it isn't one of these cadences.">
+      <button class="opt" type="button">I or V</button>
+      <button class="opt" type="button">I or IV</button>
+      <button class="opt" type="button">IV or V</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Naming a cadence">
+  <p class="kick"></p>
+  <h2>Naming a cadence: look at the bass</h2>
+  <p>In the exam the key is given and the two chords are bracketed. Just find the <b>two bass notes</b> and their scale numbers.</p>
+  <div class="card">
+    <div data-grand='{"key":{"t":"sharp","n":2},"treble":[{"p":["E4","A4","C#5"],"d":"h"},{"p":["D4","F#4","D5"],"d":"h"},{"bar":"end"}],"bass":[{"p":"A2","d":"h"},{"p":"D3","d":"h"},{"bar":"end"}],"minWidth":230}'></div>
+    <p class="small center">D major. Bass A then D: notes 5 and 1 → V – I → <b>perfect</b>.</p>
+  </div>
+</section>
+
+<section class="room" data-title="What can come before">
+  <p class="kick"></p>
+  <h2>Which chords lead where</h2>
+  <div class="card">
+    <p>• <b>I</b> can go to any chord.<br>
+    • <b>V</b> normally only goes to <b>I</b>.<br>
+    • <b>IV</b> can go to any chord (rarely II).<br>
+    • <b>II</b> can go to any chord <b>except I</b>.</p>
+    <p class="small">Avoid: <b>II – I</b>, <b>V – IV</b>, <b>V – II</b>, and the same chord twice.</p>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Which three-chord ending is <b>not</b> allowed?</p>
+    <div class="opts" data-answer="2" data-why="V – IV is a progression to avoid (V wants to go to I). The others are all fine: IV–V–I and II–V–I lead into a perfect cadence, I–IV–I into a plagal one.">
+      <button class="opt" type="button">II – V – I</button>
+      <button class="opt" type="button">I – IV – I</button>
+      <button class="opt" type="button">V – IV – I</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Choosing chords for a melody">
+  <p class="kick"></p>
+  <h2>Choosing chords for a melody</h2>
+  <p>The exam shows a melody (major key) with places marked for chords. Work <b>backwards</b>.</p>
+  <div class="card">
+    <p><b>1.</b> Write I, II, IV and V of the key on scrap paper.<br>
+    <b>2.</b> The <b>last</b> chord of a cadence must be I or V: which one has the melody note?<br>
+    <b>3.</b> The chord before: which chords contain that melody note, <i>and</i> make a good progression into the last one?<br>
+    <b>4.</b> Off-beat notes that move by step are <b>decoration</b>: you can ignore them.</p>
+  </div>
+  <div class="card">
+    <h3>Try it: G major</h3>
+    <div data-staff='{"clef":"treble","key":{"t":"sharp","n":1},"time":"4/4","items":[{"p":"B4","d":"q"},{"p":"C5","d":"q"},{"p":"A4","d":"q","above":"A"},{"p":"F#4","d":"q"},{"bar":true},{"p":"G4","d":"w","above":"B"},{"bar":"end"}]}'></div>
+    <div class="opts" data-answer="1" data-why="B is G: only chord I (G–B–D) has a G among I and V. Before it, A and F♯ are both in chord <b>V</b> (D–F♯–A). <b>V – I</b>: a perfect cadence.">
+      <button class="opt" type="button">IV – I</button>
+      <button class="opt" type="button">V – I</button>
+      <button class="opt" type="button">II – V</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Pick a type, or Mix for exam practice.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> Perfect V–I. Plagal IV–I. Imperfect I/II/IV–V. Look at the bass notes. Work backwards. Never II–I, V–IV or V–II.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Play or sing the three cadences. Describe how each one feels in your own words.</p><textarea data-note="r1" placeholder="Perfect feels…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/chords.js"></script>
+<script>Page.init("ninja:music:g5-cadences:");Page.drill(document.getElementById("drill"),{id:"cadences",modes:G5.cadences.modes});</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

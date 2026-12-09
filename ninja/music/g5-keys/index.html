@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: keys</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 4 of 10 · Keys</p>
+  <h1>Keys: major, minor, and the key of a tune</h1>
+  <p class="lede">Every key signature up to six sharps or flats, in all four clefs, its <b>relative minor</b>, and how to find the key of a melody that has no key signature at all.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="Quick recap">
+  <p class="kick"></p>
+  <h2>Quick recap</h2>
+  <p>From the key signatures journey: sharps arrive <b>F C G D A E B</b> (Flies Cannot Go Down An Empty Bottle), flats arrive in the same order backwards.</p>
+  <div class="card">
+    <table class="t">
+      <tr><th></th><th>Major key</th></tr>
+      <tr><td>Sharps</td><td>last sharp, up a semitone</td></tr>
+      <tr><td>Flats</td><td>second-to-last flat (one flat = F major)</td></tr>
+    </table>
+    <p class="small" style="margin-top:8px">Grade 5 uses keys up to <b>six</b> sharps or flats. <a href="../explore-key-signatures/">Go back to the key signatures journey</a> if you need a refresher.</p>
+  </div>
+</section>
+
+<section class="room" data-title="Relative minor">
+  <p class="kick"></p>
+  <h2>Every key signature has two keys</h2>
+  <p>Each key signature belongs to one major key <i>and</i> one minor key. They're <b>relative</b> keys: they share almost all their notes.</p>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>C major and A minor share "no sharps or flats". Where is A compared with C?</p>
+    <div class="opts" data-answer="1" data-why="A is <b>a minor 3rd below</b> C: three letter names (C, B, A) and three semitones. That works for every key: <b>the relative minor is a minor 3rd below the major</b>.">
+      <button class="opt" type="button">A 5th above</button>
+      <button class="opt" type="button">A minor 3rd (3 semitones) below</button>
+      <button class="opt" type="button">A tone below</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>All the pairs</h3>
+    <table class="t" id="pairs"></table>
+  </div>
+  <div class="tip"><b>Check the spelling.</b> Count down three <i>letters</i> (E♭, D, C → C minor), then check it's three semitones. The relative minor of A major is F<b>♯</b> minor, because F is sharp in A major.</div>
+</section>
+
+<section class="room" data-title="Four clefs">
+  <p class="kick"></p>
+  <h2>Key signatures in all four clefs</h2>
+  <p>Same order, same up-and-down zigzag, just moved to suit the clef. Sharps and flats in a key signature are never written on ledger lines.</p>
+  <div class="card">
+    <div class="modes" id="sigTabs">
+      <button class="opt" type="button" data-t="sharp" aria-pressed="true">Six sharps</button>
+      <button class="opt" type="button" data-t="flat">Six flats</button>
+    </div>
+    <div id="sigShow"></div>
+  </div>
+  <div class="tip"><b>The odd one out.</b> In the <b>tenor clef</b> the sharps start <i>low</i>: F♯ is on the 2nd line from the bottom, not near the top. Everything else follows the usual pattern.</div>
+</section>
+
+<section class="room" data-title="Key of a melody">
+  <p class="kick"></p>
+  <h2>What key is this tune in?</h2>
+  <p>The exam gives you a melody with <b>no key signature</b> and four keys to choose from. Use the accidentals as clues.</p>
+  <div class="card">
+    <h3>The method</h3>
+    <p><b>Major options:</b> list the key's sharps or flats. Every accidental in the tune should be on that list, and nothing else.<br>
+    <b>Minor options:</b> find two notes: the <b>3rd</b> of the scale, and the <b>raised 7th</b> (the note a semitone below the tonic). A minor-key tune almost always shows its raised 7th.</p>
+  </div>
+  <div class="card">
+    <h3>Try it</h3>
+    <div data-staff='{"clef":"treble","time":"4/4","items":[{"p":"E4","d":"q"},{"p":"G4","d":"q"},{"p":"F#4","d":"q"},{"p":"D#4","d":"q"},{"bar":true},{"p":"E4","d":"q"},{"p":"B4","d":"q"},{"p":"G4","d":"q"},{"p":"E4","d":"q"},{"bar":"end"}]}'></div>
+    <div class="btns"><button class="btn ghost" type="button" data-play="E4 G4 F#4 D#4 E4 B4 G4 E4:2">▶ Hear it</button></div>
+    <div class="opts" data-answer="2" data-why="F♯ alone could be G major or E minor. But <b>D♯</b> is the raised 7th of E minor (a semitone below E), and G (the 3rd) is there. It's <b>E minor</b>. G major would never have D♯.">
+      <button class="opt" type="button">G major</button>
+      <button class="opt" type="button">B minor</button>
+      <button class="opt" type="button">E minor</button>
+      <button class="opt" type="button">D major</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="big"><b>Big idea.</b> A sharpened note just below the first or last note of a tune is usually the <b>raised 7th</b>, and it shouts "minor key!"</div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Pick a type, or Mix for exam practice.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> Relative minor = a minor 3rd below (3 letters, 3 semitones). Tenor clef sharps start low. Key of a melody: majors by their sharps or flats, minors by their 3rd and raised 7th.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write all 13 key signatures (0 to 6 sharps and flats) with both keys for each.</p><textarea data-note="r1" placeholder="0: C major / A minor…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/keys.js"></script>
+<script>
+(function(){
+  var M=Music,rows="<tr><th>Key signature</th><th>Major</th><th>Minor</th></tr>";
+  M.keys(6).sort(function(a,b){return (a.t==="flat"?-a.n:a.n)-(b.t==="flat"?-b.n:b.n)}).forEach(function(k){rows+="<tr><td>"+M.sigText(k)+"</td><td><b>"+M.keyLabel(k,"major")+"</b></td><td><b>"+M.keyLabel(k,"minor")+"</b></td></tr>"});
+  document.getElementById("pairs").innerHTML=rows;
+  function show(t){document.getElementById("sigShow").innerHTML=["treble","bass","alto","tenor"].map(function(c){return '<p class="small center" style="margin:6px 0 0"><b>'+c+'</b></p>'+M.staff({clef:c,key:{t:t,n:6},items:[],minWidth:230})}).join("");
+    [].forEach.call(document.querySelectorAll("#sigTabs .opt"),function(b){b.setAttribute("aria-pressed",b.getAttribute("data-t")===t?"true":"false")})}
+  [].forEach.call(document.querySelectorAll("#sigTabs .opt"),function(b){b.onclick=function(){show(b.getAttribute("data-t"))}});
+  show("sharp");
+})();
+Page.init("ninja:music:g5-keys:");Page.drill(document.getElementById("drill"),{id:"keys",modes:G5.keys.modes});
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

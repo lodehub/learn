@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: scales</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 3 of 10 · Scales</p>
+  <h1>Scales up to six sharps and flats</h1>
+  <p class="lede">Major, harmonic minor and melodic minor, in all four clefs. New at Grade 5: F♯ and G♭ major, D♯ and E♭ minor.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="The major pattern">
+  <p class="kick"></p>
+  <h2>Tones and semitones</h2>
+  <p>A <b>semitone</b> is the smallest step (one key to the very next key on a piano). A <b>tone</b> is two semitones. Every major scale has the same pattern:</p>
+  <p class="center" style="font-size:24px;font-weight:700;letter-spacing:.1em">T T <span style="color:var(--two)">S</span> T T T <span style="color:var(--two)">S</span></p>
+  <div class="card">
+    <div data-staff='{"clef":"treble","items":[{"p":"D4","d":"w","txt":"1"},{"p":"E4","d":"w","txt":"2"},{"p":"F#4","d":"w","txt":"3","cls":"hot"},{"p":"G4","d":"w","txt":"4","cls":"hot"},{"p":"A4","d":"w","txt":"5"},{"p":"B4","d":"w","txt":"6"},{"p":"C#5","d":"w","txt":"7","cls":"hot"},{"p":"D5","d":"w","txt":"8","cls":"hot"}],"spacing":0.8}'></div>
+    <p class="small center">D major: semitones between 3–4 and 7–8 (orange).</p>
+    <div class="btns"><button class="btn ghost" type="button" data-play="D4 E4 F#4 G4 A4 B4 C#5 D5" data-bpm="140">▶ Hear D major</button></div>
+  </div>
+  <div class="big"><b>Big idea.</b> A scale uses <b>each letter once</b> (plus the top note again). The sharps or flats are whatever it takes to keep the T T S T T T S pattern.</div>
+</section>
+
+<section class="room" data-title="F♯ and G♭ major">
+  <p class="kick"></p>
+  <h2>The two new major scales</h2>
+  <p><b>F♯ major</b> has six sharps. <b>G♭ major</b> has six flats. On a piano they're the same keys, spelled differently.</p>
+  <div class="card">
+    <h3>F♯ major</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"F#4","d":"w"},{"p":"G#4","d":"w"},{"p":"A#4","d":"w"},{"p":"B4","d":"w"},{"p":"C#5","d":"w"},{"p":"D#5","d":"w"},{"p":"E#5","d":"w","cls":"hot"},{"p":"F#5","d":"w"}],"spacing":0.75}'></div>
+    <h3>G♭ major</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"Gb4","d":"w"},{"p":"Ab4","d":"w"},{"p":"Bb4","d":"w"},{"p":"Cb5","d":"w","cls":"hot"},{"p":"Db5","d":"w"},{"p":"Eb5","d":"w"},{"p":"F5","d":"w"},{"p":"Gb5","d":"w"}],"spacing":0.75}'></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>The 7th note of F♯ major sounds the same as F. Why must it be written <b>E♯</b>, not F?</p>
+    <div class="opts" data-answer="0" data-why="A scale uses each letter once. F♯ is already the 1st note, so the 7th must be some kind of <b>E</b>: E♯. Same idea in G♭ major: the 4th note is <b>C♭</b> (not B), because B♭ is already the 3rd.">
+      <button class="opt" type="button">Each letter is used once, and F is already taken</button>
+      <button class="opt" type="button">E♯ is higher than F</button>
+      <button class="opt" type="button">Because the key signature has no F</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="tip"><b>Memory hook.</b> G major is all naturals except a sharp 7th (F♯). G♭ major is all flats except a natural 7th (F).</div>
+</section>
+
+<section class="room" data-title="Minor scales">
+  <p class="kick"></p>
+  <h2>Harmonic and melodic minor</h2>
+  <p>A minor scale starts from its <b>key signature</b> (the same one as its relative major), then raises some notes.</p>
+  <div class="card">
+    <h3>Harmonic minor: raise the 7th, up and down</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"A4","d":"w"},{"p":"B4","d":"w"},{"p":"C5","d":"w"},{"p":"D5","d":"w"},{"p":"E5","d":"w"},{"p":"F5","d":"w"},{"p":"G#5","d":"w","cls":"hot"},{"p":"A5","d":"w"}],"spacing":0.75}'></div>
+    <p class="small">F to G♯ is a big gap: an <b>augmented 2nd</b>. That's the harmonic minor's special sound.</p>
+    <div class="btns"><button class="btn ghost" type="button" data-play="A4 B4 C5 D5 E5 F5 G#5 A5" data-bpm="140">▶ Hear A harmonic minor</button></div>
+  </div>
+  <div class="card">
+    <h3>Melodic minor: raise the 6th and 7th going up, put them back coming down</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"A4","d":"w"},{"p":"B4","d":"w"},{"p":"C5","d":"w"},{"p":"D5","d":"w"},{"p":"E5","d":"w"},{"p":"F#5","d":"w","cls":"hot"},{"p":"G#5","d":"w","cls":"hot"},{"p":"A5","d":"w"},{"bar":true},{"p":"Gn5","d":"w","cls":"acc"},{"p":"Fn5","d":"w","cls":"acc"},{"p":"E5","d":"w"},{"p":"D5","d":"w"},{"p":"C5","d":"w"},{"p":"B4","d":"w"},{"p":"A4","d":"w"}],"spacing":0.6}'></div>
+    <div class="btns"><button class="btn ghost" type="button" data-play="A4 B4 C5 D5 E5 F#5 G#5 A5 G5 F5 E5 D5 C5 B4 A4" data-bpm="160">▶ Hear A melodic minor</button></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>D minor has one flat (B♭). What are the 6th and 7th notes of D <b>melodic minor ascending</b>?</p>
+    <div class="opts" data-answer="1" data-why="Raise both: B♭ goes up to <b>B♮</b>, C goes up to <b>C♯</b>. Coming down they go back to C and B♭.">
+      <button class="opt" type="button">B♭ and C</button>
+      <button class="opt" type="button">B♮ and C♯</button>
+      <button class="opt" type="button">B♭ and C♯</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="big"><b>Big idea.</b> Harmonic: raised 7th both ways. Melodic: raised 6th and 7th going up; plain key signature coming down.</div>
+</section>
+
+<section class="room" data-title="D♯ and E♭ minor">
+  <p class="kick"></p>
+  <h2>The two new minor scales</h2>
+  <p><b>D♯ minor</b> shares six sharps with F♯ major. Its raised 7th is C♯ raised again: <b>C double sharp</b> (C𝄪, written with an ×). <b>E♭ minor</b> shares six flats with G♭ major; its raised 7th is plain <b>D♮</b>.</p>
+  <div class="card">
+    <h3>D♯ harmonic minor</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"D#4","d":"w"},{"p":"E#4","d":"w"},{"p":"F#4","d":"w"},{"p":"G#4","d":"w"},{"p":"A#4","d":"w"},{"p":"B4","d":"w"},{"p":"C##5","d":"w","cls":"hot"},{"p":"D#5","d":"w"}],"spacing":0.75}'></div>
+    <h3>E♭ harmonic minor</h3>
+    <div data-staff='{"clef":"treble","items":[{"p":"Eb4","d":"w"},{"p":"F4","d":"w"},{"p":"Gb4","d":"w"},{"p":"Ab4","d":"w"},{"p":"Bb4","d":"w"},{"p":"Cb5","d":"w"},{"p":"D5","d":"w","cls":"hot"},{"p":"Eb5","d":"w"}],"spacing":0.75}'></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>The 7th of D♯ harmonic minor sounds like D. Why not write D?</p>
+    <div class="opts" data-answer="2" data-why="D is the tonic's letter, already used. The 7th must be some kind of <b>C</b>, and C♯ raised a semitone is <b>C𝄪</b>. The exam checks this spelling.">
+      <button class="opt" type="button">D would be too high</button>
+      <button class="opt" type="button">Double sharps are easier to read</button>
+      <button class="opt" type="button">The 7th must be some kind of C</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Which clef?">
+  <p class="kick"></p>
+  <h2>"Which clef makes this a scale?"</h2>
+  <p>The exam may hide the clef and ask which of treble, bass, alto or tenor makes the notes into a named scale. Try each clef, using these facts:</p>
+  <div class="card">
+    <p>• The tonic is never E♯, F♭, A♯, B♯ or C♭ at this grade.<br>
+    • Every scale has a <b>major 2nd</b>, <b>perfect 4th</b> and <b>perfect 5th</b> above the tonic.<br>
+    • Major scales have a <b>major 3rd</b>; minor scales a <b>minor 3rd</b>.<br>
+    • Only <b>D minor</b> and <b>G minor</b> (harmonic, and melodic going up) mix sharps and flats. No major scale ever does.</p>
+  </div>
+  <div class="tip"><b>Method.</b> For each clef, name the tonic. Not a real key? Cross it out. Then check the 3rd, 4th and 5th above it.</div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>"Spot the mistake": tap the wrong note. Pick a type, or Mix for exam practice.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> One of each letter. Major: T T S T T T S. Harmonic: raised 7th. Melodic: raised 6th and 7th up, key signature down. E♯ in F♯ major, C♭ in G♭ major, C𝄪 in D♯ minor.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write out D♯ melodic minor up and down, then E♭ harmonic minor. Check them with the practice.</p><textarea data-note="r1" placeholder="D♯ E♯ F♯…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/scales.js"></script>
+<script>Page.init("ninja:music:g5-scales:");Page.drill(document.getElementById("drill"),{id:"scales",modes:G5.scales.modes});</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

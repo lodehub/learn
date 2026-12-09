@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: intervals</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 5 of 10 · Intervals</p>
+  <h1>Intervals: number, then quality</h1>
+  <p class="lede">Every interval has two parts: a <b>number</b> (count the letters) and a <b>quality</b> (perfect, major, minor, augmented, diminished). Grade 5 adds intervals bigger than an octave.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="The number">
+  <p class="kick"></p>
+  <h2>Part 1: the number</h2>
+  <p>Count the <b>letter names</b> from the lower note to the higher one, counting both ends. Sharps and flats don't change the number.</p>
+  <div class="card">
+    <div data-staff='{"clef":"treble","items":[{"p":"A4","d":"w","txt":"1"},{"p":"B4","d":"w","txt":"2"},{"p":"C5","d":"w","txt":"3"},{"p":"D5","d":"w","txt":"4"},{"p":"E5","d":"w","txt":"5"},{"p":"F5","d":"w","txt":"6","cls":"hot"}],"spacing":0.8}'></div>
+    <p class="small center">A up to F is a <b>6th</b>. So is A up to F♯, and A♭ up to F.</p>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>What number is G up to the C above it?</p>
+    <div class="opts" data-answer="1" data-why="G, A, B, C: four letters, so it's a <b>4th</b>.">
+      <button class="opt" type="button">3rd</button>
+      <button class="opt" type="button">4th</button>
+      <button class="opt" type="button">5th</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Major and perfect">
+  <p class="kick"></p>
+  <h2>Part 2: the quality, using the major scale</h2>
+  <p>Imagine the <b>major scale of the bottom note</b>. If the top note is in that scale, the interval is:</p>
+  <div class="card">
+    <table class="t">
+      <tr><th>Number</th><th>In the major scale it's…</th></tr>
+      <tr><td>unison, 4th, 5th, octave</td><td><b>perfect</b></td></tr>
+      <tr><td>2nd, 3rd, 6th, 7th</td><td><b>major</b></td></tr>
+    </table>
+    <div data-staff='{"clef":"treble","items":[{"p":"E4","d":"w"},{"p":"F#4","d":"w","txt":"M2"},{"p":"G#4","d":"w","txt":"M3"},{"p":"A4","d":"w","txt":"P4"},{"p":"B4","d":"w","txt":"P5"},{"p":"C#5","d":"w","txt":"M6"},{"p":"D#5","d":"w","txt":"M7"},{"p":"E5","d":"w","txt":"P8"}],"spacing":0.75}'></div>
+    <p class="small center">Every note of E major, measured up from E.</p>
+  </div>
+  <div class="big"><b>Big idea.</b> Know your major scales and you know every major and perfect interval.</div>
+</section>
+
+<section class="room" data-title="Minor, augmented, diminished">
+  <p class="kick"></p>
+  <h2>When the top note isn't in the scale</h2>
+  <p>Move the top note by a semitone and the quality changes. Two ladders:</p>
+  <div class="card">
+    <p class="center" style="font-size:18px"><b>2nds, 3rds, 6ths, 7ths</b><br>diminished ← <b>minor</b> ← <b>major</b> → augmented</p>
+    <p class="center" style="font-size:18px;margin-top:10px"><b>unisons, 4ths, 5ths, octaves</b><br>diminished ← <b>perfect</b> → augmented</p>
+    <p class="small">Each arrow is one semitone. "Perfect" intervals have no major or minor.</p>
+    <div data-staff='{"clef":"treble","items":[{"p":["C4","E4"],"d":"w","txt":"M3"},{"bar":true},{"p":["C4","Eb4"],"d":"w","txt":"m3"},{"bar":true},{"p":["C4","Ebb4"],"d":"w","txt":"dim 3"},{"bar":true},{"p":["C4","G4"],"d":"w","txt":"P5"},{"bar":true},{"p":["C4","G#4"],"d":"w","txt":"aug 5"},{"bar":true},{"p":["C4","Gb4"],"d":"w","txt":"dim 5"}]}'></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>F up to B (natural). In F major the 4th is B♭. So F–B is...</p>
+    <div class="opts" data-answer="2" data-why="F to B♭ is a perfect 4th. B is a semitone wider, so <b>augmented 4th</b>. (Its famous nickname is the tritone.)">
+      <button class="opt" type="button">a major 4th</button>
+      <button class="opt" type="button">a perfect 4th</button>
+      <button class="opt" type="button">an augmented 4th</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Tricky bottom notes">
+  <p class="kick"></p>
+  <h2>Tricky bottom notes</h2>
+  <p>What's C♯ up to A♯? You'd need C♯ major (7 sharps). Or G𝄪 up to D♯: G𝄪 major doesn't exist!</p>
+  <div class="card">
+    <h3>The trick: move both notes the same way</h3>
+    <p>Shift <b>both</b> notes by the same amount, in the same direction, <b>without changing the letters</b>. The interval stays the same.</p>
+    <p>C♯–A♯ → drop both a semitone → C–A: a major 6th. So C♯–A♯ is a <b>major 6th</b>.</p>
+    <p>G𝄪–D♯ → drop both a tone → G–D♭. G–D would be perfect; D♭ is a semitone less: a <b>diminished 5th</b>.</p>
+  </div>
+</section>
+
+<section class="room" data-title="Compound intervals">
+  <p class="kick"></p>
+  <h2>Bigger than an octave</h2>
+  <p>Intervals wider than an octave are <b>compound</b>. You can name them two ways: count all the letters (a 9th, 10th...) or say "compound" plus the interval an octave smaller.</p>
+  <div class="card">
+    <div data-staff='{"clef":"bass","items":[{"p":["E3","F4"],"d":"w","txt":"minor 9th"}],"minWidth":260}'></div>
+    <p class="small center">E up to the F more than an octave higher: 9 letters = a <b>minor 9th</b>, or a <b>compound minor 2nd</b>.</p>
+    <table class="t">
+      <tr><td>9th</td><td>= compound 2nd</td></tr><tr><td>10th</td><td>= compound 3rd</td></tr><tr><td>11th</td><td>= compound 4th</td></tr>
+      <tr><td>12th</td><td>= compound 5th</td></tr><tr><td>13th</td><td>= compound 6th</td></tr>
+    </table>
+  </div>
+  <div class="tip"><b>Shortcut.</b> Take 7 away: a 10th is a 3rd + an octave (10 − 7 = 3). The quality stays the same.</div>
+  <div class="tip"><b>In a real score:</b> check which clef each note is in (piano music can switch clef halfway), and look back along the bar for an earlier accidental that still counts.</div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Pick a type, or Mix for exam practice. "▶ Hear it" plays the interval.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="big"><b>Remember.</b> Number: count letters. Quality: compare with the major scale of the bottom note. Major − 1 semitone = minor. Perfect or major + 1 = augmented. Perfect or minor − 1 = diminished. Over an octave: take 7 away.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write one example of each: minor 3rd, augmented 4th, diminished 5th, major 6th, minor 7th, major 10th.</p><textarea data-note="r1" placeholder="minor 3rd: A–C…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/intervals.js"></script>
+<script>Page.init("ninja:music:g5-intervals:");Page.drill(document.getElementById("drill"),{id:"intervals",modes:G5.intervals.modes});</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

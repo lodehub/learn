@@ -165,6 +165,94 @@
       "year": 2026,
       "status": "current",
       "strand": "explore"
+    },
+    {
+      "title": "1 Clefs: alto and tenor",
+      "path": "music/g5-clefs/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "2 Rhythm: time signatures, tuplets and grouping",
+      "path": "music/g5-rhythm/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "3 Scales: major and all three minors",
+      "path": "music/g5-scales/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "4 Keys: up to six sharps and flats",
+      "path": "music/g5-keys/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "5 Intervals, including compound",
+      "path": "music/g5-intervals/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "6 Transposition and transposing instruments",
+      "path": "music/g5-transposition/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "7 Chords I, II, IV and V",
+      "path": "music/g5-chords/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "8 Cadences: perfect, imperfect, plagal",
+      "path": "music/g5-cadences/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "9 Instruments and voices",
+      "path": "music/g5-instruments/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "10 Terms and signs",
+      "path": "music/g5-terms/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
+    },
+    {
+      "title": "Mock paper",
+      "path": "music/g5-mock/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Grade 5 theory"
     }
   ]
 }

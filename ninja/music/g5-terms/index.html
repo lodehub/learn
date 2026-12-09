@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Grade 5 theory: terms and signs</title>
+<link rel="stylesheet" href="../../../assets/music/music.css">
+<style>.wrap table.t td:first-child{width:42%}.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.signs div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:14px}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Grade 5 theory · 10 of 10 · Terms and signs</p>
+  <h1>Words and signs on the page</h1>
+  <p class="lede">All the Italian, French and German terms from Grades 1 to 5, and the signs for articulation and ornaments. Learn them a group at a time.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<section class="room" data-title="Word endings">
+  <p class="kick"></p>
+  <h2>Clues hidden in the endings</h2>
+  <div class="card">
+    <table class="t">
+      <tr><td><b>-ando, -endo</b></td><td>"-ing": a gradual change</td><td>crescendo, rallentando, accelerando</td></tr>
+      <tr><td><b>-issimo</b></td><td>very</td><td>pianissimo, prestissimo</td></tr>
+      <tr><td><b>-ino, -etto</b></td><td>a little</td><td>andantino, allegretto, larghetto</td></tr>
+      <tr><td><b>-mente</b></td><td>"-ly"</td><td>teneramente, largamente, nobilmente</td></tr>
+      <tr><td><b>-oso</b></td><td>"full of"</td><td>maestoso, doloroso, giocoso</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Use the ending: what does <i>calando</i> describe?</p>
+    <div class="opts" data-answer="1" data-why="-ando means a gradual change: <i>calando</i> is <b>getting softer and slower</b>.">
+      <button class="opt" type="button">A sudden stop</button>
+      <button class="opt" type="button">Gradually getting softer and slower</button>
+      <button class="opt" type="button">Very loud</button>
+    </div>
+    <div class="why"></div>
+  </div>
+</section>
+
+<section class="room" data-title="Italian">
+  <p class="kick"></p>
+  <h2>Italian terms</h2>
+  <p>Most terms are Italian. They're grouped here: speed, dynamics, character, how to play, and the small linking words.</p>
+  <div class="card"><div id="it"></div></div>
+</section>
+
+<section class="room" data-title="French and German">
+  <p class="kick"></p>
+  <h2>French and German terms</h2>
+  <div class="card"><h3>French</h3><div id="fr"></div></div>
+  <div class="card"><h3>German</h3><div id="de"></div></div>
+  <div class="tip"><b>Look-alikes.</b> French <i>lent</i> = slow (like <i>lento</i>). German <i>langsam</i> = slow. French <i>vif</i>, German <i>lebhaft</i> = lively. French <i>sans</i>, German <i>ohne</i>, Italian <i>senza</i> = without.</div>
+</section>
+
+<section class="room" data-title="Signs">
+  <p class="kick"></p>
+  <h2>Signs</h2>
+  <div class="card"><div class="signs" id="signs"></div></div>
+</section>
+
+<section class="room" data-title="Practice">
+  <p class="kick"></p>
+  <h2>Practice</h2>
+  <p>Terms are pure memory: little and often. Wrong answers come back a few questions later.</p>
+  <div class="card"><div id="drill"></div></div>
+</section>
+
+<section class="room" data-title="Look back">
+  <p class="kick"></p>
+  <h2>Look back</h2>
+  <div class="card note-card"><h3>Notebook</h3><p>Write the 10 terms you keep forgetting, with a picture or a silly sentence for each.</p><textarea data-note="r1" placeholder="pesante = heavy (a pesante elephant)…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+<script src="../../../assets/music/notation.js"></script>
+<script src="../../../assets/music/page.js"></script>
+<script src="../../../assets/music/g5/common.js"></script>
+<script src="../../../assets/music/g5/terms.js"></script>
+<script>
+(function(){
+  var T=G5.terms,G={tempo:"Speed",dyn:"Dynamics",expr:"Character",art:"How to play and finding your way",other:"Little words"};
+  function table(list){var out="";Object.keys(G).forEach(function(g){var rows=list.filter(function(x){return x[2]===g});if(!rows.length)return;out+='<h3 style="margin-top:12px">'+G[g]+'</h3><table class="t">'+rows.map(function(x){return"<tr><td><i><b>"+x[0]+"</b></i></td><td>"+x[1]+"</td></tr>"}).join("")+"</table>"});return out}
+  document.getElementById("it").innerHTML=table(T.IT);document.getElementById("fr").innerHTML=table(T.FR);document.getElementById("de").innerHTML=table(T.DE);
+  document.getElementById("signs").innerHTML=T.SIGNS.map(function(s){return"<div>"+T.signSvg(s[0])+s[1]+"</div>"}).join("");
+})();
+Page.init("ninja:music:g5-terms:");Page.drill(document.getElementById("drill"),{id:"terms",modes:G5.terms.modes});
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>
