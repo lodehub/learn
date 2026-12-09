@@ -15,6 +15,11 @@
     {
       "slug": "mandarin",
       "label": "Mandarin"
+    },
+    {
+      "slug": "music",
+      "label": "Music",
+      "icon": "music"
     }
   ],
   "items": [
@@ -152,6 +157,14 @@
       "type": "html",
       "year": 2026,
       "status": "current"
+    },
+    {
+      "title": "Key signatures from scratch: sharps, flats and the circle of fifths",
+      "path": "music/explore-key-signatures/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "strand": "explore"
     }
   ]
 }

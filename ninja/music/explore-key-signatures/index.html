@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<title>Key signatures from scratch</title>
+<style>
+:root{--bg:#f7f4fc;--card:#ffffff;--ink:#2b2a28;--mute:#6f6b64;--acc:#7a4fc2;--accsoft:#f1ebfa;--two:#d9682a;--twosoft:#fdeee4;--ok:#1b7f4b;--oksoft:#e2f4ea;--bad:#b3261e;--badsoft:#fbe7e5;--line:#e2dcec;--gold:#b8860b;--goldsoft:#fbf1d6;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1b1e;--card:#27252b;--ink:#f1eee9;--mute:#aaa49b;--acc:#b597ea;--accsoft:#2e2638;--two:#f0935a;--twosoft:#3a2a20;--ok:#6fd49b;--oksoft:#16352a;--bad:#ff8a80;--badsoft:#3b1f1d;--line:#3a3740;--gold:#e8c15a;--goldsoft:#3a3220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1b1e;--card:#27252b;--ink:#f1eee9;--mute:#aaa49b;--acc:#b597ea;--accsoft:#2e2638;--two:#f0935a;--twosoft:#3a2a20;--ok:#6fd49b;--oksoft:#16352a;--bad:#ff8a80;--badsoft:#3b1f1d;--line:#3a3740;--gold:#e8c15a;--goldsoft:#3a3220;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(90px,env(safe-area-inset-bottom))}
+header{padding-left:56px;min-height:48px}
+@media (max-width:699px){header{padding-left:0}}
+.kick{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:0}
+h1{font-size:clamp(26px,6vw,34px);margin:2px 0 6px;line-height:1.2}
+.lede{color:var(--mute);margin:0 0 14px}
+.rooms{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;margin:0 0 6px;scrollbar-width:none}
+.rooms::-webkit-scrollbar{display:none}
+.rooms button{flex:none;min-width:48px;height:48px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.rooms button.done{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.rooms button[aria-current="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+section.room{display:none}section.room.on{display:block}
+h2{font-size:clamp(23px,5.5vw,29px);margin:6px 0 10px;line-height:1.25}
+p{margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.card h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.big{background:var(--accsoft);border-left:5px solid var(--acc);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.big b:first-child{color:var(--acc)}
+.aside{font-size:16px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;min-height:52px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px 14px;border-radius:12px;font:inherit;font-size:17px;cursor:pointer}
+.opt.right{background:var(--oksoft);border-color:var(--ok)}
+.opt.wrong{background:var(--badsoft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:10px}
+.why.show{display:block}
+.g{color:var(--ok)}.r{color:var(--bad)}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+svg text{font-family:inherit;fill:var(--ink)}
+.btn{min-height:52px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:10px 18px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn:disabled{opacity:.4;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns .btn{flex:1 1 160px}
+textarea{width:100%;min-height:96px;font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.saved{font-size:13px;color:var(--mute);margin-top:4px;min-height:18px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.nav .btn{flex:1;min-width:140px}
+.msg{text-align:center;min-height:28px;font-weight:600}
+.end{text-align:center;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips .opt{flex:0 1 auto;min-height:46px;text-align:center;font-size:16px;padding:8px 12px}
+.chips .opt[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.grid2 .opt{text-align:center;font-size:19px;font-weight:600}
+/* staff */
+.staff{max-width:560px;margin:0 auto}
+.staff .ln{stroke:var(--ink);stroke-width:1.3}
+.staff .acc{fill:var(--ink);stroke:var(--ink)}
+.staff .acc.hot{fill:var(--two);stroke:var(--two)}
+.staff .clef{font-family:"Apple Symbols","Noto Music","Segoe UI Symbol","Bravura Text",serif}
+/* the sentence */
+.sent{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 10px}
+.sent span{padding:6px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:18px;transition:background .2s}
+.sent span b{font-size:22px;color:var(--acc)}
+.sent span.on{background:var(--accsoft);border-color:var(--acc)}
+.sent span.hot{background:var(--twosoft);border-color:var(--two)}
+.sent span.hot b{color:var(--two)}
+.say{font-size:20px;text-align:center;min-height:62px;margin:6px 0}
+.say b{color:var(--acc)}
+/* circle */
+.circ{max-width:440px;margin:0 auto}
+.circ .seg{fill:var(--bg);stroke:var(--line);stroke-width:1.5;cursor:pointer}
+.circ .seg.on{fill:var(--acc)}
+.circ .seg.trail{fill:var(--accsoft)}
+.circ .k{font-size:17px;font-weight:700;pointer-events:none}
+.circ .k.on{fill:#fff}
+.circ .n{font-size:11px;fill:var(--mute);pointer-events:none}
+.circ .n.on{fill:#fff}
+.circ .arc{fill:none;stroke-width:3;stroke-linecap:round}
+.circ .lab{font-size:13px;font-weight:700}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:15px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.count{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.count span{min-width:44px;padding:6px 8px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700}
+.count span.end{background:var(--acc);color:#fff;border-color:var(--acc);padding:6px 8px}
+.count small{display:block;font-size:11px;font-weight:400;opacity:.8}
+table.t{width:100%;border-collapse:collapse;font-size:16px;margin-top:10px;font-variant-numeric:tabular-nums}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+table.t td b{color:var(--acc)}
+/* practice */
+.settings{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.settings .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.settings .row > span{font-size:15px;color:var(--mute);min-width:84px}
+.q{font-size:20px;text-align:center;margin:6px 0 10px;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin-top:8px}
+.facts div{border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;font-weight:700;font-size:15px;background:var(--bg)}
+.facts div small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.facts div.s1{border-color:var(--acc)}
+.facts div.s2{background:var(--accsoft);border-color:var(--acc)}
+.facts div.gold{background:var(--goldsoft);border-color:var(--gold);color:var(--gold)}
+@media print{
+  .rooms,.nav,.btn,svg,.opts,.btns,.chips,.sent,.say,.settings,.facts,.grid2{display:none!important}
+  section.room{display:block!important;page-break-inside:avoid}
+  section.room > *:not(h2):not(.kick):not(.note-card){display:none!important}
+  textarea{border:none;min-height:0}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="kick">Explore · Music · from first principles</p>
+  <h1>Key signatures</h1>
+  <p class="lede">The little sharps and flats at the start of every line. Why they're there, how to read them in one second, and the circle that holds them all.</p>
+</header>
+<nav class="rooms" id="rooms" aria-label="Rooms"></nav>
+
+<!-- ROOM 1 -->
+<section class="room" id="r0" data-title="Why have a key signature?">
+  <p class="kick">Room 1 of 10</p>
+  <h2>Why have a key signature?</h2>
+  <p>A major scale always has the same pattern of steps. Starting on <b>C</b> it uses only white notes. Start on any other note and you need some black notes to keep the pattern: <b>sharps</b> (♯, a little higher) or <b>flats</b> (♭, a little lower).</p>
+  <div class="card">
+    <h3>G major, written the long way</h3>
+    <p>G major needs F♯ instead of F. In a long piece, that's a ♯ in front of every single F.</p>
+    <svg class="staff" id="longWay" viewBox="0 6 420 96" role="img" aria-label="The G major scale with a sharp written in front of the F"></svg>
+    <div class="btns"><button class="btn ghost" type="button" data-play="G">▶ Hear G major</button></div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Composers got tired of writing the same ♯ again and again. What do you think they did?</p>
+    <div class="opts" data-answer="1" data-why="They write the sharp <b>once</b>, at the start of every line, right after the clef. That's the <b>key signature</b>. It means: <i>every F in this piece is F♯, in every octave, until I say otherwise.</i>">
+      <button class="opt" type="button">Only used keys with no sharps or flats</button>
+      <button class="opt" type="button">Wrote the sharp once at the start of each line, to count for the whole piece</button>
+      <button class="opt" type="button">Coloured the F notes red</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>The short way</h3>
+    <svg class="staff" id="shortWay" viewBox="0 6 420 96" role="img" aria-label="Treble clef with one sharp on the F line: the key signature of G major"></svg>
+    <p class="aside">One sharp, on the top line (F). Every F is now F♯. This is the key signature of <b>G major</b>.</p>
+  </div>
+  <div class="big"><b>Big idea.</b> A key signature tells you which notes are sharp or flat for the <i>whole piece</i>, and that tells you the <b>key</b>: the home note the music keeps coming back to.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Before you learn the tricks: if you saw <b>three sharps</b> at the start of a piece, how do you think you could work out its key?</p><textarea data-note="r0" placeholder="I think I would…"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 2 -->
+<section class="room" id="r1" data-title="The order of sharps">
+  <p class="kick">Room 2 of 10</p>
+  <h2>The order of sharps</h2>
+  <p>Sharps are never put in any old order. They always arrive in the same order, one more each time. You already have the sentence for it:</p>
+  <div class="sent" id="sharpSent"></div>
+  <div class="card">
+    <h3>Try it: add the sharps one at a time</h3>
+    <svg class="staff" id="sharpStaff" viewBox="0 6 420 96" role="img" aria-label="Key signature with sharps"></svg>
+    <p class="say" id="sharpSay"></p>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="sharpLess">− Take one away</button>
+      <button class="btn" type="button" id="sharpMore">+ Add a sharp</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>A piece has <b>four</b> sharps. Which notes are sharp?</p>
+    <div class="opts" data-answer="2" data-why="Say the sentence and stop after four words: <b>F</b>lies <b>C</b>annot <b>G</b>o <b>D</b>own. So F♯, C♯, G♯ and D♯. The first sharps are always the same ones: you never get D♯ without F♯, C♯ and G♯ before it.">
+      <button class="opt" type="button">F♯, G♯, A♯, B♯</button>
+      <button class="opt" type="button">Any four, the composer chooses</button>
+      <button class="opt" type="button">F♯, C♯, G♯, D♯</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="big"><b>Big idea.</b> <b>Flies Cannot Go Down An Empty Bottle</b>: F C G D A E B. Two sharps means the first two words, five sharps means the first five. Always from the start.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write out the sentence and the sharps under it. Then say it with your eyes shut.</p><textarea data-note="r1" placeholder="Flies = F♯ …"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 3 -->
+<section class="room" id="r2" data-title="Name a sharp key">
+  <p class="kick">Room 3 of 10</p>
+  <h2>Name a sharp key in one second</h2>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Look at these three. Can you spot how the <span style="color:var(--two);font-weight:700">last sharp</span> is linked to the key's name?</p>
+    <table class="t" id="sharpPattern"></table>
+    <div class="opts" data-answer="0" style="margin-top:12px" data-why="The key is <b>one step up from the last sharp</b> (a half step: the very next note). Last sharp F♯ → G. Last sharp C♯ → D. Last sharp G♯ → A. Why? The last sharp added is always the 7th note of the scale, the one that leans right up into home.">
+      <button class="opt" type="button">The key is the next note up from the last sharp</button>
+      <button class="opt" type="button">The key is the same letter as the last sharp</button>
+      <button class="opt" type="button">The key is the first sharp</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>Try it</h3>
+    <svg class="staff" id="s3staff" viewBox="0 6 420 96" role="img" aria-label="A sharp key signature"></svg>
+    <p class="q">Last sharp: <span id="s3last" style="color:var(--two)"></span>. What major key is this?</p>
+    <div class="grid2" id="s3opts"></div>
+    <p class="msg" id="s3msg"></p>
+    <div class="btns"><button class="btn ghost" type="button" id="s3next">Another one →</button></div>
+  </div>
+  <div class="big"><b>Big idea.</b> <b>Sharp keys: last sharp, go up one.</b> Watch out for the last two: E♯ goes up to <b>F♯ major</b> (6 sharps) and B♯ goes up to <b>C♯ major</b> (7 sharps). Keep the sharp in the name, because F is already sharp in that key.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Explain the "last sharp" trick in your own words, as if to a friend who's never heard it.</p><textarea data-note="r2" placeholder="Find the last sharp, then…"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 4 -->
+<section class="room" id="r3" data-title="The order of flats">
+  <p class="kick">Room 4 of 10</p>
+  <h2>The order of flats</h2>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Flats also arrive in a fixed order. Here's a clue: the order of flats is the order of sharps... done somehow differently. What's your guess?</p>
+    <div class="opts" id="flatPredict" data-answer="1" data-why="It's the sharps sentence <b>read backwards</b>: B E A D G C F. You don't need a new sentence, just say yours from the end: <b>Bottle Empty An Down Go Cannot Flies</b>. (Bonus: the first four flats spell <b>BEAD</b>.)">
+      <button class="opt" type="button">Alphabetical: A B C D E F G</button>
+      <button class="opt" type="button">The same sentence, backwards</button>
+      <button class="opt" type="button">The same sentence, starting from G</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="sent" id="flatSent" style="visibility:hidden"></div>
+  <div class="card">
+    <h3>Try it: add the flats one at a time</h3>
+    <svg class="staff" id="flatStaff" viewBox="0 6 420 96" role="img" aria-label="Key signature with flats"></svg>
+    <p class="say" id="flatSay"></p>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="flatLess">− Take one away</button>
+      <button class="btn" type="button" id="flatMore">+ Add a flat</button>
+    </div>
+  </div>
+  <div class="big"><b>Big idea.</b> Flats: <b>B E A D G C F</b>, the sharps sentence backwards. Three flats are always B♭, E♭, A♭. Never any others.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Write both orders, one above the other. What do you notice?</p><textarea data-note="r3" placeholder="Sharps: F C G D A E B&#10;Flats:  B E A D G C F"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 5 -->
+<section class="room" id="r4" data-title="Name a flat key">
+  <p class="kick">Room 5 of 10</p>
+  <h2>Name a flat key in one second</h2>
+  <table class="t" id="flatPattern"></table>
+  <div class="card" style="margin-top:14px">
+    <h3>Predict first</h3>
+    <p>Look at the table. Which flat gives you the key's name?</p>
+    <div class="opts" data-answer="2" data-why="The key is the <b>second-to-last flat</b>. Three flats: B♭ <b>E♭</b> A♭. The second-to-last is E♭, so it's <b>E♭ major</b>. The one key this can't work for is <b>one flat</b> (there's no second-to-last!). Just remember it: <b>one flat = F major</b>.">
+      <button class="opt" type="button">The last flat</button>
+      <button class="opt" type="button">The first flat</button>
+      <button class="opt" type="button">The second-to-last flat</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>Try it</h3>
+    <svg class="staff" id="s5staff" viewBox="0 6 420 96" role="img" aria-label="A flat key signature"></svg>
+    <p class="q">What major key is this?</p>
+    <div class="grid2" id="s5opts"></div>
+    <p class="msg" id="s5msg"></p>
+    <div class="btns"><button class="btn ghost" type="button" id="s5next">Another one →</button></div>
+  </div>
+  <div class="big"><b>Big idea.</b> <b>Flat keys: second-to-last flat is the key.</b> One flat is the odd one out: <b>F major</b>. And keep the flat in the name: B♭ major, E♭ major, A♭ major.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Make up your own way to remember "one flat = F major".</p><textarea data-note="r4" placeholder="One flat is F because…"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 6 -->
+<section class="room" id="r5" data-title="The circle of fifths">
+  <p class="kick">Room 6 of 10</p>
+  <h2>The circle of fifths</h2>
+  <p>Put every key on a clock. C (no sharps or flats) sits at the top. Going <b>clockwise</b>, each key is <b>five notes up</b> from the one before: a <b>fifth</b>.</p>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>C has 0 sharps. G has 1. D has 2. What do you predict happens each step clockwise?</p>
+    <div class="opts" data-answer="0" data-why="Every step clockwise <b>adds one sharp</b>. C 0, G 1, D 2, A 3, E 4, B 5, F♯ 6, C♯ 7. That's why sharp keys go in that order.">
+      <button class="opt" type="button">One more sharp each time</button>
+      <button class="opt" type="button">It goes up by two each time</button>
+      <button class="opt" type="button">There's no pattern</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>Try it: walk round the circle</h3>
+    <svg class="circ" id="circ5" viewBox="0 0 400 400" role="img" aria-label="The circle of fifths. Tap a key."></svg>
+    <div class="count" id="c5count"></div>
+    <p class="say" id="c5say"></p>
+    <svg class="staff" id="c5staff" viewBox="0 6 420 96" role="img" aria-label="Key signature of the chosen key"></svg>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="c5back">↺ Back</button>
+      <button class="btn" type="button" id="c5step">Clockwise: up a fifth ↻</button>
+      <button class="btn ghost" type="button" data-play-cur="5">▶ Hear the scale</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Spot it: your sentence is on the circle</h3>
+    <p>Tap to light up <b>F C G D A E B</b> on the circle.</p>
+    <div class="btns"><button class="btn ghost" type="button" id="showSharps">Light up the sharps sentence</button></div>
+    <p class="aside" id="sharpsSpot">Can you see it? Start at F (left of C) and go clockwise: F, C, G, D, A, E, B. <b>Flies Cannot Go Down An Empty Bottle is the circle of fifths.</b> Each sharp is a fifth above the one before.</p>
+  </div>
+  <div class="big"><b>Big idea.</b> Clockwise = <b>up a fifth</b> = <b>one more sharp</b>. Count five letter names, counting the one you start on: <b>C</b> D E F <b>G</b>. The new sharp is always the 7th note of the new key: the "last sharp, go up one" trick comes from here.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Count up a fifth from D, then from A. Which keys do you land on? How many sharps do they have?</p><textarea data-note="r5" placeholder="D E F G A → …"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 7 -->
+<section class="room" id="r6" data-title="The circle of fourths">
+  <p class="kick">Room 7 of 10</p>
+  <h2>The other way round: fourths</h2>
+  <p>Now go <b>anticlockwise</b> from C. Each step is <b>four notes up</b>: a <b>fourth</b>. People call this direction the <b>circle of fourths</b>. It's the same circle, walked the other way.</p>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>Going clockwise added sharps. What happens going anticlockwise?</p>
+    <div class="opts" data-answer="1" data-why="Every step anticlockwise <b>adds one flat</b>. C 0, F 1, B♭ 2, E♭ 3, A♭ 4, D♭ 5, G♭ 6, C♭ 7.">
+      <button class="opt" type="button">It takes sharps away, then stops at C</button>
+      <button class="opt" type="button">It adds one flat each step</button>
+      <button class="opt" type="button">It adds two sharps each step</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>Try it: walk the other way</h3>
+    <svg class="circ" id="circ4" viewBox="0 0 400 400" role="img" aria-label="The circle of fourths. Tap a key."></svg>
+    <div class="count" id="c4count"></div>
+    <p class="say" id="c4say"></p>
+    <svg class="staff" id="c4staff" viewBox="0 6 420 96" role="img" aria-label="Key signature of the chosen key"></svg>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="c4back">↻ Back</button>
+      <button class="btn" type="button" id="c4step">Anticlockwise: up a fourth ↺</button>
+      <button class="btn ghost" type="button" data-play-cur="4">▶ Hear the scale</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Spot it: the backwards sentence is on the circle too</h3>
+    <div class="btns"><button class="btn ghost" type="button" id="showFlats">Light up the flats sentence</button></div>
+    <p class="aside">Start at B♭ and go anticlockwise: B, E, A, D, G, C, F. The flats arrive in fourths. (The 7th flat, F♭, lands on the E spot, because F♭ and E are the same key on the piano.) And look what you add each step: going from B♭ major to E♭ major you add... E♭. <b>The next key is named after the flat you just added</b>, so the key is always the <i>second-to-last</i> flat.</p>
+  </div>
+  <div class="big"><b>Big idea.</b> Anticlockwise = <b>up a fourth</b> = <b>one more flat</b>. Count four letters: <b>C</b> D E <b>F</b>. Fifths one way, fourths the other: go up a fifth then up a fourth and you're back on the same letter, an octave higher.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Why does the "second-to-last flat" trick work? Use the circle to explain.</p><textarea data-note="r6" placeholder="Each step anticlockwise adds a flat, and…"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 8 -->
+<section class="room" id="r7" data-title="The bottom of the circle">
+  <p class="kick">Room 8 of 10</p>
+  <h2>Where the two ends meet</h2>
+  <p>Walk far enough clockwise (sharps) and far enough anticlockwise (flats) and you meet at the bottom of the circle.</p>
+  <div class="card">
+    <h3>Predict first</h3>
+    <p>F♯ major has 6 sharps. G♭ major has 6 flats. Play them on a piano and...</p>
+    <div class="opts" data-answer="2" data-why="They're the <b>same keys on the piano</b>, just spelled two ways. F♯ = G♭ (the same black key). Musicians call these <b>enharmonic</b> keys. At the bottom of the circle three pairs overlap: <b>B / C♭</b>, <b>F♯ / G♭</b>, <b>C♯ / D♭</b>. That's why there are 15 key signatures but only 12 places on the clock.">
+      <button class="opt" type="button">They sound completely different</button>
+      <button class="opt" type="button">G♭ major is lower than all other keys</button>
+      <button class="opt" type="button">They sound exactly the same</button>
+    </div>
+    <div class="why"></div>
+  </div>
+  <div class="card">
+    <h3>All 15 key signatures</h3>
+    <table class="t" id="allKeys"></table>
+  </div>
+  <div class="big"><b>Big idea.</b> 7 sharp keys + 7 flat keys + C = <b>15 key signatures</b>. The circle has 12 spots because three pairs sound the same.</div>
+  <div class="card note-card"><h3>Notebook</h3><p>Which key at the bottom of the circle would you rather read, 7 sharps or 5 flats? Why?</p><textarea data-note="r7" placeholder="I'd rather…"></textarea><div class="saved"></div></div>
+</section>
+
+<!-- ROOM 9 -->
+<section class="room" id="r8" data-title="Key spotter">
+  <p class="kick">Room 9 of 10</p>
+  <h2>Key spotter</h2>
+  <p>Practise until every key turns gold. A key turns gold after you get it right three times. Keys you miss come back a few questions later.</p>
+  <div class="card">
+    <div class="settings">
+      <div class="row"><span>Keys</span><div class="chips" data-set="range">
+        <button class="opt" type="button" data-v="3">Up to 3 ♯/♭</button>
+        <button class="opt" type="button" data-v="5">Up to 5</button>
+        <button class="opt" type="button" data-v="7">All 15</button></div></div>
+      <div class="row"><span>Clef</span><div class="chips" data-set="clef">
+        <button class="opt" type="button" data-v="treble">Treble</button>
+        <button class="opt" type="button" data-v="bass">Bass</button>
+        <button class="opt" type="button" data-v="both">Both</button></div></div>
+      <div class="row"><span>Questions</span><div class="chips" data-set="mode">
+        <button class="opt" type="button" data-v="read">Read the staff</button>
+        <button class="opt" type="button" data-v="count">How many?</button>
+        <button class="opt" type="button" data-v="mix">Mix</button></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <svg class="staff" id="pStaff" viewBox="0 6 420 96" role="img" aria-label="Key signature to name"></svg>
+    <p class="q" id="pQ"></p>
+    <div class="grid2" id="pOpts"></div>
+    <p class="msg" id="pMsg"></p>
+    <div class="btns"><button class="btn" type="button" id="pNext">Next →</button></div>
+  </div>
+  <div class="card">
+    <h3>My keys</h3>
+    <div class="facts" id="facts"></div>
+    <div class="btns"><button class="btn ghost" type="button" id="resetFacts">Start my keys again</button></div>
+  </div>
+</section>
+
+<!-- ROOM 10 -->
+<section class="room" id="r9" data-title="Look back">
+  <p class="kick">Room 10 of 10</p>
+  <h2>Look back</h2>
+  <p>The whole story: <b>a key signature saves writing the same sharps or flats again and again → sharps come in the order F C G D A E B → flats come in the same order backwards → last sharp, go up one; second-to-last flat is the key; one flat is F → it all sits on one circle: clockwise up a fifth adds a sharp, anticlockwise up a fourth adds a flat.</b></p>
+  <div class="card">
+    <h3>Your first idea about three sharps</h3>
+    <p id="firstGuess" class="aside" style="border:0;padding:0">You didn't write an idea in Room 1. That's fine.</p>
+    <p style="margin:8px 0 0">Three sharps: F♯ C♯ G♯. Last sharp G♯, go up one: <b>A major</b>. Were you close?</p>
+  </div>
+  <div class="card note-card"><h3>Notebook</h3><p>Draw the circle of fifths from memory on paper. Then write here which keys you found hardest to remember.</p><textarea data-note="r9a" placeholder="The tricky ones were…"></textarea><div class="saved"></div></div>
+  <div class="card note-card"><h3>Notebook</h3><p>Find a piece you're learning. What's its key signature, and what key is it in?</p><textarea data-note="r9b" placeholder="My piece has…"></textarea><div class="saved"></div></div>
+  <div class="end"><button class="btn ghost" type="button" onclick="window.print()">Print my notebook</button></div>
+</section>
+
+<div class="nav"><button class="btn ghost" type="button" id="prev">← Back</button><button class="btn" type="button" id="next">Next room →</button></div>
+</div>
+
+<script>
+"use strict";
+(function(){
+var KEY="ninja:music:explore-key-signatures:";
+function load(k,d){try{var v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickR(a){return a[Math.floor(Math.random()*a.length)]}
+
+/* ---------- music facts ---------- */
+var SHARPS=["F","C","G","D","A","E","B"],FLATS=["B","E","A","D","G","C","F"];
+var SWORDS=["Flies","Cannot","Go","Down","An","Empty","Bottle"];
+var SHARP_KEYS=["C","G","D","A","E","B","F♯","C♯"],FLAT_KEYS=["C","F","B♭","E♭","A♭","D♭","G♭","C♭"];
+// staff steps from the top line (down = +). Treble; bass is the same shape 2 steps lower.
+var SHARP_POS=[0,3,-1,2,5,1,4],FLAT_POS=[4,1,5,2,6,3,7];
+// keys as {type,n}; name
+function keyName(type,n){return type==="sharp"?SHARP_KEYS[n]:FLAT_KEYS[n]}
+function sigText(type,n){if(n===0)return "no sharps or flats";return n+" "+(type==="sharp"?(n===1?"sharp":"sharps"):(n===1?"flat":"flats"))}
+function accList(type,n){var L=type==="sharp"?SHARPS:FLATS,s=type==="sharp"?"♯":"♭";return L.slice(0,n).map(function(x){return x+s})}
+
+/* ---------- drawing a staff ---------- */
+var SP=12,TOP=30,X0=16,X1=404,CT=88,TY=4,CB=60;
+function stepY(k){return TOP+k*SP/2}
+function sharpPath(x,y,cls){
+  return '<g class="acc '+(cls||"")+'"><path d="M'+(x-2.6)+' '+(y-12)+'V'+(y+13)+'M'+(x+2.6)+' '+(y-14)+'V'+(y+11)+'" stroke-width="1.5" fill="none"/>'+
+    '<path d="M'+(x-6)+' '+(y-2.2)+'L'+(x+6)+' '+(y-5.8)+'L'+(x+6)+' '+(y-2.6)+'L'+(x-6)+' '+(y+1)+'Z M'+(x-6)+' '+(y+5.2)+'L'+(x+6)+' '+(y+1.6)+'L'+(x+6)+' '+(y+4.8)+'L'+(x-6)+' '+(y+8.4)+'Z" stroke="none"/></g>';
+}
+function flatPath(x,y,cls){
+  return '<g class="acc '+(cls||"")+'"><path d="M'+(x-4)+' '+(y-17)+'V'+(y+6)+'" stroke-width="1.6" fill="none"/>'+
+    '<path d="M'+(x-4)+' '+(y+6)+'C'+(x+3)+' '+(y+2)+' '+(x+8)+' '+(y-2)+' '+(x+5)+' '+(y-5)+'C'+(x+3)+' '+(y-7)+' '+(x-1)+' '+(y-5)+' '+(x-4)+' '+(y-2)+'L'+(x-4)+' '+(y)+'C'+(x-1)+' '+(y-3)+' '+(x+2)+' '+(y-4.5)+' '+(x+3)+' '+(y-3)+'C'+(x+4)+' '+(y-1)+' '+(x+1)+' '+(y+2)+' '+(x-4)+' '+(y+4)+'Z" stroke-width=".6"/></g>';
+}
+function lines(){var s="";for(var i=0;i<5;i++)s+='<line class="ln" x1="'+X0+'" x2="'+X1+'" y1="'+stepY(i*2)+'" y2="'+stepY(i*2)+'"/>';return s}
+function clef(c){
+  return c==="bass"
+    ? '<text class="clef" x="18" y="'+(stepY(6)+3)+'" font-size="'+CB+'">𝄢</text>'
+    : '<text class="clef" x="16" y="'+(stepY(6)+TY)+'" font-size="'+CT+'">𝄞</text>';
+}
+function staffSVG(o){ // o: {type,n,clef,hot:true to highlight last, hotIdx:[...], label}
+  var c=o.clef||"treble",off=c==="bass"?2:0,s=lines()+clef(c);
+  var P=o.type==="sharp"?SHARP_POS:FLAT_POS,x=74;
+  for(var i=0;i<o.n;i++){
+    var hot=(o.hot==="last"&&i===o.n-1)||(o.hot==="second"&&i===o.n-2&&o.n>1)||(o.hotIdx&&o.hotIdx.indexOf(i)>=0);
+    s+=(o.type==="sharp"?sharpPath:flatPath)(x+i*15,stepY(P[i]+off),hot?"hot":"");
+  }
+  s+='<line class="ln" x1="'+X1+'" x2="'+X1+'" y1="'+stepY(0)+'" y2="'+stepY(8)+'"/>';
+  if(o.n===0&&o.label!==false)s+='<text x="230" y="'+(stepY(8)+20)+'" text-anchor="middle" font-size="13" style="fill:var(--mute)">no sharps or flats</text>';
+  return s;
+}
+function note(x,step,acc){ // whole note in treble
+  var y=stepY(step),s="";
+  if(step>=10)for(var k=10;k<=step;k+=2)s+='<line class="ln" x1="'+(x-11)+'" x2="'+(x+11)+'" y1="'+stepY(k)+'" y2="'+stepY(k)+'"/>';
+  s+='<ellipse cx="'+x+'" cy="'+y+'" rx="7.5" ry="5.2" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-20 '+x+' '+y+')" style="stroke:var(--ink)"/>';
+  if(acc)s+=sharpPath(x-17,y,"hot");
+  return s;
+}
+// G major scale G4..G5: steps G4=6,A4=5,B4=4,C5=3,D5=2,E5=1,F5=0,G5=-1
+$("longWay").innerHTML=lines()+clef("treble")+[6,5,4,3,2,1,0,-1].map(function(st,i){return note(90+i*42,st,st===0)}).join("")+'<line class="ln" x1="'+X1+'" x2="'+X1+'" y1="'+stepY(0)+'" y2="'+stepY(8)+'"/>';
+$("shortWay").innerHTML=(function(){var s=staffSVG({type:"sharp",n:1,hot:"last"});s=s.replace(/<line class="ln" x1="404"[^>]*\/>$/,"");return s+[6,5,4,3,2,1,0,-1].map(function(st,i){return note(118+i*36,st,false)}).join("")+'<line class="ln" x1="'+X1+'" x2="'+X1+'" y1="'+stepY(0)+'" y2="'+stepY(8)+'"/>'})();
+
+/* ---------- sound ---------- */
+var AC=null;
+var SEMI={"C":0,"D":2,"E":4,"F":5,"G":7,"A":9,"B":11};
+function tonic(name){var v=SEMI[name[0]];if(name.indexOf("♯")>0)v++;if(name.indexOf("♭")>0)v--;return (v+12)%12}
+function playScale(name){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  if(AC.state==="suspended")AC.resume();
+  var base=261.63*Math.pow(2,tonic(name)/12),steps=[0,2,4,5,7,9,11,12],t=AC.currentTime+.05;
+  steps.forEach(function(s,i){
+    var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=base*Math.pow(2,s/12);
+    g.gain.setValueAtTime(0,t+i*.32);g.gain.linearRampToValueAtTime(.25,t+i*.32+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.32+.4);
+    o.connect(g);g.connect(AC.destination);o.start(t+i*.32);o.stop(t+i*.32+.42);
+  });
+}
+[].forEach.call(document.querySelectorAll("[data-play]"),function(b){b.onclick=function(){playScale(b.getAttribute("data-play"))}});
+
+/* ---------- rooms + navigation ---------- */
+var rooms=[].slice.call(document.querySelectorAll("section.room"));
+var done=load("done",{}),nav=$("rooms"),cur=0;
+rooms.forEach(function(r,i){
+  var b=document.createElement("button");b.type="button";b.textContent=i+1;
+  b.setAttribute("aria-label","Room "+(i+1)+": "+r.getAttribute("data-title"));
+  b.onclick=function(){go(i)};nav.appendChild(b);
+});
+function paint(){[].forEach.call(nav.children,function(b,i){b.setAttribute("aria-current",i===cur?"true":"false");b.classList.toggle("done",!!done[i])})}
+function go(i){
+  cur=Math.max(0,Math.min(rooms.length-1,i));
+  rooms.forEach(function(r,k){r.classList.toggle("on",k===cur)});
+  $("prev").style.visibility=cur===0?"hidden":"visible";
+  $("next").textContent=cur===rooms.length-1?"Finished ✓":"Next room →";
+  if(cur===rooms.length-1){var g=load("note:r0","");if(g)$("firstGuess").textContent="“"+g+"”"}
+  save("room",cur);paint();
+  nav.children[cur].scrollIntoView({block:"nearest",inline:"center"});
+  window.scrollTo(0,0);
+}
+$("prev").onclick=function(){go(cur-1)};
+$("next").onclick=function(){done[cur]=true;save("done",done);if(cur<rooms.length-1)go(cur+1);else paint()};
+
+/* ---------- predict-first ---------- */
+[].forEach.call(document.querySelectorAll(".opts[data-answer]"),function(o){
+  var ans=+o.getAttribute("data-answer"),why=o.nextElementSibling;
+  [].forEach.call(o.children,function(b,i){
+    b.onclick=function(){
+      [].forEach.call(o.children,function(x,k){x.disabled=true;if(k===ans)x.classList.add("right")});
+      if(i!==ans)b.classList.add("wrong");
+      why.innerHTML=(i===ans?"<b class='g'>Yes!</b> ":"<b class='r'>Good guess, but no.</b> ")+o.getAttribute("data-why");
+      why.classList.add("show");
+    };
+  });
+});
+
+/* ---------- notebook ---------- */
+[].forEach.call(document.querySelectorAll("textarea[data-note]"),function(t){
+  var k="note:"+t.getAttribute("data-note"),s=t.parentNode.querySelector(".saved"),timer;
+  t.value=load(k,"");
+  t.addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(function(){save(k,t.value);s.textContent="Saved on this device"},400)});
+});
+
+/* ---------- room 2 + 4: build the order ---------- */
+function builder(type){
+  var words=type==="sharp"?SWORDS:SWORDS.slice().reverse(),L=type==="sharp"?SHARPS:FLATS,sym=type==="sharp"?"♯":"♭";
+  var sent=$(type+"Sent"),svg=$(type+"Staff"),say=$(type+"Say"),n=0;
+  sent.innerHTML=words.map(function(w){return "<span><b>"+w[0]+"</b>"+w.slice(1)+"</span>"}).join("");
+  function draw(){
+    svg.innerHTML=staffSVG({type:type,n:n,hot:"last"});
+    [].forEach.call(sent.children,function(s,i){s.className=i<n-1?"on":i===n-1?"hot":""});
+    if(n===0)say.innerHTML="No "+type+"s: <b>C major</b>.";
+    else{
+      var k=keyName(type,n),rule;
+      if(type==="sharp")rule="last sharp "+L[n-1]+"♯, up one → ";
+      else rule=n===1?"one flat is the odd one: ":"second-to-last flat "+L[n-2]+"♭ → ";
+      say.innerHTML="<b>"+words[n-1]+"</b>: "+L[n-1]+sym+" · "+sigText(type,n)+"<br><span style='font-size:16px;color:var(--mute)'>"+rule+"</span><b>"+k+" major</b>";
+    }
+    $(type+"Less").disabled=n===0;$(type+"More").disabled=n===7;
+  }
+  $(type+"More").onclick=function(){n=Math.min(7,n+1);draw()};
+  $(type+"Less").onclick=function(){n=Math.max(0,n-1);draw()};
+  draw();
+}
+builder("sharp");builder("flat");
+[].forEach.call($("flatPredict").children,function(b){b.addEventListener("click",function(){$("flatSent").style.visibility="visible"})});
+$("flatMore").addEventListener("click",function(){$("flatSent").style.visibility="visible"});
+
+/* tables */
+$("sharpPattern").innerHTML="<tr><th>Sharps</th><th>Last sharp</th><th>Key</th></tr>"+[1,2,3].map(function(n){
+  return "<tr><td>"+accList("sharp",n).join(" ")+"</td><td style='color:var(--two);font-weight:700'>"+SHARPS[n-1]+"♯</td><td><b>?</b></td></tr>"}).join("");
+$("flatPattern").innerHTML="<tr><th>Flats</th><th>Key</th></tr>"+[2,3,4,5].map(function(n){
+  return "<tr><td>"+accList("flat",n).join(" ")+"</td><td><b>"+FLAT_KEYS[n]+" major</b></td></tr>"}).join("");
+$("allKeys").innerHTML="<tr><th>Sharps</th><th>Major key</th><th>Flats</th><th>Major key</th></tr>"+
+  "<tr><td>0</td><td><b>C</b></td><td>0</td><td><b>C</b></td></tr>"+
+  [1,2,3,4,5,6,7].map(function(n){return "<tr><td>"+n+"</td><td><b>"+SHARP_KEYS[n]+"</b></td><td>"+n+"</td><td><b>"+FLAT_KEYS[n]+"</b></td></tr>"}).join("")+
+  "<tr><td colspan='4' class='aside' style='font-size:14px'>Same sound: B = C♭, F♯ = G♭, C♯ = D♭.</td></tr>";
+
+/* ---------- rooms 3 + 5: quick tries ---------- */
+function quick(prefix,type){
+  var last=-1;
+  function ask(){
+    var n;do{n=type==="sharp"?1+Math.floor(Math.random()*7):2+Math.floor(Math.random()*6)}while(n===last);last=n;
+    $(prefix+"staff").innerHTML=staffSVG({type:type,n:n,hot:type==="sharp"?"last":"second"});
+    if(type==="sharp")$(prefix+"last").textContent=SHARPS[n-1]+"♯";
+    var right=keyName(type,n)+" major",L=type==="sharp"?SHARPS:FLATS;
+    var wrong=[type==="sharp"?L[n-1]+" major":L[n-1]+"♭ major",keyName(type,Math.max(1,n-1))+" major",keyName(type,Math.min(7,n+1))+" major",(type==="sharp"?FLAT_KEYS[n]:SHARP_KEYS[n])+" major"];
+    var opts=[right];wrong.forEach(function(w){if(opts.indexOf(w)<0&&opts.length<4)opts.push(w)});
+    shuffle(opts);$(prefix+"msg").innerHTML="";
+    $(prefix+"opts").innerHTML="";
+    opts.forEach(function(t){
+      var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+      b.onclick=function(){
+        if(t===right){b.classList.add("right");[].forEach.call($(prefix+"opts").children,function(x){x.disabled=true});
+          $(prefix+"msg").innerHTML="<span class='g'>Yes! "+(type==="sharp"?SHARPS[n-1]+"♯ up one is "+keyName(type,n):"Second-to-last flat: "+FLATS[n-2]+"♭")+".</span>";}
+        else{b.classList.add("wrong");b.disabled=true;
+          $(prefix+"msg").innerHTML="<span class='r'>"+(type==="sharp"?"Find the orange sharp, then the very next note up.":"Count back one from the end: the orange flat names the key.")+"</span>";}
+      };
+      $(prefix+"opts").appendChild(b);
+    });
+  }
+  $(prefix+"next").onclick=ask;ask();
+}
+quick("s3","sharp");quick("s5","flat");
+
+/* ---------- circle ---------- */
+// 12 positions clockwise from top
+var CIRC=[{k:"C",t:"sharp",n:0},{k:"G",t:"sharp",n:1},{k:"D",t:"sharp",n:2},{k:"A",t:"sharp",n:3},{k:"E",t:"sharp",n:4},
+  {k:"B",alt:"C♭",t:"sharp",n:5,an:7},{k:"F♯",alt:"G♭",t:"sharp",n:6,an:6},{k:"D♭",alt:"C♯",t:"flat",n:5,an:7},
+  {k:"A♭",t:"flat",n:4},{k:"E♭",t:"flat",n:3},{k:"B♭",t:"flat",n:2},{k:"F",t:"flat",n:1}];
+function pt(i,r){var a=(i*30-90)*Math.PI/180;return [200+r*Math.cos(a),200+r*Math.sin(a)]}
+function circle(id,dir){
+  var svg=$(id),pos=0,trail=[0],sentence=null;
+  var LETTERS=dir===5?["F","C","G","D","A","E","B"]:["B♭","E♭","A♭","D♭","G♭","C♭","F♭"];
+  function draw(){
+    var s="";
+    CIRC.forEach(function(c,i){
+      var a0=(i*30-105)*Math.PI/180,a1=(i*30-75)*Math.PI/180,R=190,r=118;
+      var p="M"+(200+R*Math.cos(a0))+" "+(200+R*Math.sin(a0))+"A"+R+" "+R+" 0 0 1 "+(200+R*Math.cos(a1))+" "+(200+R*Math.sin(a1))+
+        "L"+(200+r*Math.cos(a1))+" "+(200+r*Math.sin(a1))+"A"+r+" "+r+" 0 0 0 "+(200+r*Math.cos(a0))+" "+(200+r*Math.sin(a0))+"Z";
+      var on=i===pos,tr=!on&&trail.indexOf(i)>=0;
+      s+='<path class="seg'+(on?" on":tr?" trail":"")+'" d="'+p+'" data-i="'+i+'"/>';
+      var q=pt(i,160),lab=c.k;
+      if(dir===4&&c.alt&&i===7)lab="D♭";
+      if(dir===4&&i===5)lab="C♭";
+      if(dir===4&&i===6)lab="G♭";
+      if(dir===5&&i===7)lab="C♯";
+      s+='<text class="k'+(on?" on":"")+'" x="'+q[0]+'" y="'+(q[1]+2)+'" text-anchor="middle">'+lab+'</text>';
+      var info=infoAt(i);
+      s+='<text class="n'+(on?" on":"")+'" x="'+q[0]+'" y="'+(q[1]+17)+'" text-anchor="middle">'+(info.n===0?"0":info.n+(info.t==="sharp"?"♯":"♭"))+'</text>';
+    });
+    // inner hint
+    s+='<text x="200" y="185" text-anchor="middle" style="font-size:15px;fill:var(--mute)">'+(dir===5?"clockwise":"anticlockwise")+'</text>';
+    s+='<text x="200" y="207" text-anchor="middle" style="font-size:18px;font-weight:700;fill:var(--acc)">'+(dir===5?"+1 sharp":"+1 flat")+'</text>';
+    s+='<text x="200" y="229" text-anchor="middle" style="font-size:15px;fill:var(--mute)">each step</text>';
+    if(sentence!==null){ // draw the sentence path
+      var start=dir===5?11:10,pts=[];
+      for(var k=0;k<=sentence;k++){var idx=((start+(dir===5?k:-k))%12+12)%12;pts.push(pt(idx,98).concat([idx]))}
+      var d=pts.map(function(p,k){return (k?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("");
+      s+='<path class="arc" d="'+d+'" style="stroke:var(--two)"/>';
+      pts.forEach(function(p,k){s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="13" style="fill:var(--two)"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">'+LETTERS[k]+'</text>'});
+    }
+    svg.innerHTML=s;
+    [].forEach.call(svg.querySelectorAll(".seg"),function(el){el.onclick=function(){pos=+el.getAttribute("data-i");trail=[pos];update()}});
+  }
+  function infoAt(i){var c=CIRC[i];
+    if(dir===5){ if(i===7)return {t:"sharp",n:7,k:"C♯"}; return {t:c.t,n:c.n,k:c.k}; }
+    if(i===5)return {t:"flat",n:7,k:"C♭"}; if(i===6)return {t:"flat",n:6,k:"G♭"}; return {t:c.t,n:c.n,k:c.k};}
+  function letters(k){var A="CDEFGAB",i=A.indexOf(k[0]),out=[];for(var j=0;j<dir;j++)out.push(A[(i+j)%7]);return out}
+  function update(){
+    var info=infoAt(pos),prev=trail.length>1?infoAt(trail[trail.length-2]):null;
+    draw();
+    $("c"+dir+"staff").innerHTML=staffSVG({type:info.t,n:info.n,hot:"last"});
+    var say;
+    if(prev&&info.n===prev.n+1&&info.t===prev.t){
+      var Ls=letters(prev.k);
+      $("c"+dir+"count").innerHTML=Ls.map(function(l,j){return "<span"+(j===Ls.length-1?" class='end'":"")+">"+(j===0?prev.k:j===Ls.length-1?info.k:l)+"<small>"+(j+1)+"</small></span>"}).join("");
+      var added=info.t==="sharp"?SHARPS[info.n-1]+"♯":FLATS[info.n-1]+"♭";
+      say="Up a "+(dir===5?"fifth":"fourth")+" from "+prev.k+" is <b>"+info.k+" major</b>. "+sigText(info.t,info.n)+": the new one is <b>"+added+"</b>.";
+    }else{
+      $("c"+dir+"count").innerHTML="";
+      say="<b>"+info.k+" major</b>: "+sigText(info.t,info.n)+(info.n?" ("+accList(info.t,info.n).join(" ")+")":"")+".";
+    }
+    $("c"+dir+"say").innerHTML=say;
+    var atEnd=info.n===7||(dir===5&&info.t==="flat")||(dir===4&&info.t==="sharp"&&info.n>0);
+    $("c"+dir+"step").disabled=atEnd;
+    $("c"+dir+"back").disabled=trail.length<2;
+  }
+  $("c"+dir+"step").onclick=function(){pos=((pos+(dir===5?1:-1))%12+12)%12;trail.push(pos);update()};
+  $("c"+dir+"back").onclick=function(){if(trail.length>1){trail.pop();pos=trail[trail.length-1];update()}};
+  document.querySelector("[data-play-cur='"+dir+"']").onclick=function(){playScale(infoAt(pos).k)};
+  var btn=$(dir===5?"showSharps":"showFlats");
+  btn.onclick=function(){
+    sentence=0;btn.disabled=true;
+    var t=setInterval(function(){sentence++;draw();if(sentence>=6){clearInterval(t);btn.disabled=false}},550);
+    draw();
+  };
+  update();
+}
+circle("circ5",5);circle("circ4",4);
+
+/* ---------- room 9: key spotter ---------- */
+var ALL=[{t:"sharp",n:0}];for(var i=1;i<=7;i++){ALL.push({t:"sharp",n:i});ALL.push({t:"flat",n:i})}
+function kid(k){return k.n===0?"C":k.t[0]+k.n}
+function kname(k){return keyName(k.t,k.n)}
+var st=load("facts",{}),cfg=load("cfg",{range:"3",clef:"treble",mode:"read"}),queue=[],qn=0,curQ=null,firstTry=true;
+function pool(){return ALL.filter(function(k){return k.n<=+cfg.range})}
+function drawFacts(){
+  $("facts").innerHTML=ALL.map(function(k){var c=st[kid(k)]||0;
+    return "<div class='"+(c>=3?"gold":c===2?"s2":c===1?"s1":"")+"'>"+kname(k)+"<small>"+sigText(k.t,k.n).replace("no sharps or flats","0")+"</small></div>"}).join("");
+}
+[].forEach.call(document.querySelectorAll(".chips[data-set]"),function(ch){
+  var key=ch.getAttribute("data-set");
+  function mark(){[].forEach.call(ch.children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===cfg[key]?"true":"false")})}
+  [].forEach.call(ch.children,function(b){b.onclick=function(){cfg[key]=b.getAttribute("data-v");save("cfg",cfg);mark();queue=[];askP()}});
+  mark();
+});
+function nextKey(){
+  qn++;
+  for(var i=0;i<queue.length;i++)if(queue[i].at<=qn&&queue[i].k.n<=+cfg.range){return queue.splice(i,1)[0].k}
+  var p=pool(),w=p.map(function(k){return 4-Math.min(3,st[kid(k)]||0)}),tot=w.reduce(function(a,b){return a+b},0),r=Math.random()*tot;
+  for(var j=0;j<p.length;j++){r-=w[j];if(r<=0&&(!curQ||kid(p[j])!==kid(curQ.k)))return p[j]}
+  return pickR(p.filter(function(k){return !curQ||kid(k)!==kid(curQ.k)}));
+}
+function askP(){
+  var k=nextKey(),mode=cfg.mode==="mix"?pickR(["read","count"]):cfg.mode,clef=cfg.clef==="both"?pickR(["treble","bass"]):cfg.clef;
+  curQ={k:k,mode:mode};firstTry=true;$("pMsg").innerHTML="";
+  var right,opts;
+  if(mode==="read"){
+    $("pStaff").style.display="";$("pStaff").innerHTML=staffSVG({type:k.t,n:k.n,clef:clef});
+    $("pQ").textContent="What major key is this?"+(clef==="bass"?" (bass clef)":"");
+    right=kname(k)+" major";
+    var near=pool().filter(function(x){return kid(x)!==kid(k)});
+    near.sort(function(a,b){return score(a)-score(b)});
+    function score(x){return (x.t===k.t?0:2)+Math.abs(x.n-k.n)+Math.random()*1.5}
+    opts=[right].concat(near.slice(0,3).map(function(x){return kname(x)+" major"}));
+    if(k.n>=2){var trap=k.t==="sharp"?SHARPS[k.n-1]+"♯ major":FLATS[k.n-1]+"♭ major";if(opts.indexOf(trap)<0&&trap!==right)opts[3]=trap}
+  }else{
+    $("pStaff").style.display="none";
+    $("pQ").innerHTML="How many sharps or flats in <b>"+kname(k)+" major</b>?";
+    right=sigText(k.t,k.n);
+    var c=[right];
+    [[k.t,k.n+1],[k.t,k.n-1],[k.t==="sharp"?"flat":"sharp",k.n],[k.t,k.n+2],[k.t==="sharp"?"flat":"sharp",k.n+1]].forEach(function(o){
+      var s=o[1]<0||o[1]>7?null:sigText(o[0],o[1]);if(s&&c.indexOf(s)<0&&c.length<4)c.push(s)});
+    opts=c;
+  }
+  shuffle(opts);$("pOpts").innerHTML="";
+  opts.forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+    b.onclick=function(){
+      var id=kid(k);
+      if(t===right){
+        b.classList.add("right");[].forEach.call($("pOpts").children,function(x){x.disabled=true});
+        if(firstTry){st[id]=Math.min(3,(st[id]||0)+1);save("facts",st)}
+        $("pMsg").innerHTML="<span class='g'>"+(firstTry?(st[id]>=3?"Gold! ":"Yes! "):"That's it. ")+hint(k)+"</span>";
+        drawFacts();
+      }else{
+        b.classList.add("wrong");b.disabled=true;
+        if(firstTry){firstTry=false;st[id]=Math.max(0,(st[id]||0)-1);save("facts",st);queue.push({k:k,at:qn+3});drawFacts()}
+        $("pMsg").innerHTML="<span class='r'>Not quite. "+clue(k,mode)+"</span>";
+      }
+    };
+    $("pOpts").appendChild(b);
+  });
+}
+function hint(k){
+  if(k.n===0)return "C major: nothing sharp or flat.";
+  if(k.t==="sharp")return "Last sharp "+SHARPS[k.n-1]+"♯, up one: "+kname(k)+".";
+  if(k.n===1)return "One flat is F major.";
+  return "Second-to-last flat: "+FLATS[k.n-2]+"♭.";
+}
+function clue(k,mode){
+  if(mode==="read"){
+    if(k.t==="sharp")return "Say the sentence: "+SWORDS.slice(0,k.n).join(" ")+"… Which sharp is last? Go up one.";
+    return k.n===1?"Only one flat? That's the odd one out.":"Read the flats backwards from the sentence: "+FLATS.slice(0,k.n).join(" ")+". Point at the second-to-last.";
+  }
+  if(k.n===0)return "C is at the top of the circle.";
+  if(k.t==="sharp")return "Walk clockwise from C: "+SHARP_KEYS.slice(0,k.n+1).join(", ")+". Count the steps.";
+  return "Walk anticlockwise from C: "+FLAT_KEYS.slice(0,k.n+1).join(", ")+". Count the steps.";
+}
+$("pNext").onclick=askP;
+$("resetFacts").onclick=function(){st={};save("facts",st);drawFacts()};
+drawFacts();askP();
+
+go(load("room",0));
+})();
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>

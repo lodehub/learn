@@ -67,7 +67,7 @@ All links are relative, so it works at `/learn/` on GitHub Pages and later on a 
 | slug | colour / icon | Subjects |
 |------|---------------|----------|
 | ember | orange / flame | English, Maths, Science, History, Geography, French, Weekly packs, Mandarin |
-| ninja | purple / swords | English, Maths, French, Mandarin |
+| ninja | purple / swords | English, Maths, French, Mandarin, Music |
 | bingo | blue / paw | English, Maths, French, Mandarin |
 | heeler | green / star | French, Mandarin (was "Bandit", renamed) |
 
@@ -134,6 +134,7 @@ Archived: English Weeks 1–2 (language analysis); Maths Algebra Quest, Sign Squ
 - Maths: Mean, median, mode and area; Cancelling: percentages and ratios. Archived: Football stats (+ quiz), Shape Up: area formulas.
 - Explore: "Letters that stand for numbers", algebra from scratch; "Detective and Machine", logic and pattern puzzles; "How much space?", volume from scratch (builds on perimeter and area: counting cubes, area of the floor × height, cm³ and litres, same volume vs surface area, the doubling trap, prisms).
 - English: **Reading Detective** (`english/reading-moves/`, KS2 reading moves: question words decoder, impressions = trait + proof with a be-the-marker step, "give two ways" sorting, tap-the-sentence find-it-first; all passages original; `?print` 2-page paper with answers PDF); Answer it the way the question asks; Grammar Workshop (Year 5 and 6); **Spelling test: the tricky ones** (`english/spelling-test/`, 26 Year 5/6 statutory words in three patterns: double letters, hidden vowels, rule-breakers).
+- Music: **Explore: "Key signatures from scratch"** (`music/explore-key-signatures/`, subject icon `music` in ui.js): ten rooms, why key signatures exist, order of sharps (the family sentence *Flies Cannot Go Down An Empty Bottle*), last sharp + up one, order of flats (same sentence backwards), second-to-last flat and one flat = F, the circle of fifths (clockwise, +1 sharp, the sentence lit up on the circle) and fourths (anticlockwise, +1 flat), enharmonic keys at the bottom, a Key spotter (treble/bass, read the staff or how many, missed keys return 3 questions later, gold after 3 clean rights), look back. Staves drawn in SVG, scales played with Web Audio.
 - French Lab, French Role-play, Mandarin Lab, Mandarin Role-play.
 
 ### Bingo (lower primary, Year 3)
