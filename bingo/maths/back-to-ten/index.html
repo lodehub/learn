@@ -166,10 +166,13 @@ body.playing #chips{display:flex;margin:4px 0 0}
 .step b{color:var(--ink)}
 .howto{background:var(--gold-soft);border-radius:18px;padding:12px 14px;margin:14px 0 0;text-align:left;font-size:1.05rem}
 .ex{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.list{display:grid;grid-template-columns:auto auto auto auto auto;justify-content:center;gap:6px 10px;font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;margin:10px 0}
+.list{display:grid;grid-template-columns:auto auto;justify-content:center;gap:6px 10px;font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;margin:10px 0}
 .list .ans{min-width:2.2ch;text-align:center;border-radius:12px;cursor:pointer}
 .list .ans.cov{background:var(--accent-soft);color:transparent}
 .list .row-on{color:var(--accent)}
+.list .add{color:var(--muted);font-size:.8em;align-self:center;text-align:right}
+.list .sub{white-space:nowrap}
+.helper{display:inline-block;background:var(--gold-soft);border-radius:12px;padding:2px 14px;font-weight:600;color:var(--ink);font-size:1.3rem}
 .timer{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px auto 0;max-width:260px}
 .timer i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left}
 .abox.show{border-style:solid;border-color:var(--clue);color:var(--clue);background:var(--clue-soft)}
@@ -198,7 +201,7 @@ body.playing #chips{display:flex;margin:4px 0 0}
         <button class="btn" id="cover">Hide some</button>
       </div>
     </div>
-    <div class="howto"><b>Learn them like a times table.</b><br>1. Say the whole list out loud with the voice, twice.<br>2. Press <b>Hide some</b> and say them again. Tap a blue box to peek.<br>3. Press it again to hide them all. Can you say them all?<br>Then go to <b>Play</b>.</div>
+    <div class="howto"><b>You already know the adding. Take-aways are the same facts turned round.</b><br>1. Say the list out loud with the voice, twice.<br>2. Press <b>Hide some</b> and say it again. Tap a blue box to peek.<br>3. Press it again to hide all the take-away answers. Can you say them all?<br>Then go to <b>Play</b>.</div>
   </section>
 
   <section id="levels-wrap">
@@ -236,7 +239,7 @@ body.playing #chips{display:flex;margin:4px 0 0}
       <span><b style="background:var(--accent-soft);border-color:var(--accent)"></b>Learning</span>
       <span><b style="background:var(--clue-soft);border-color:var(--clue)"></b>Missed last time</span>
     </div>
-    <p class="note">All 36 take-aways that cross 10. A fact turns gold when you answer it quickly (⚡) four times. A little every day works best.</p>
+    <p class="note">All 36 take-aways that cross 10. A take-away turns gold when you answer it quickly (⚡) four times in Step 3, all mixed. A little every day works best.</p>
     <button class="reset" id="reset">Start my facts again</button>
   </section>
 </div>
@@ -245,19 +248,19 @@ body.playing #chips{display:flex;margin:4px 0 0}
 (function(){
 "use strict";
 var STORE = 'bingo:maths:back-to-ten:';
-var ROUND = 15, WAIT = 4000, GOLD = 4, NEW_AT_ONCE = 3;
+var ROUND = 15, WAIT_SUB = 4000, WAIT_ADD = 5000, GOLD = 4, NEW_AT_ONCE = 3;
 function load(k, d){ try { var v = localStorage.getItem(STORE + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
 function save(k, v){ try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch(e){} }
 var $ = function(id){ return document.getElementById(id); };
 function rnd(n){ return Math.floor(Math.random() * n); }
 
-/* the 36 facts, grouped like a times table by the number taken away */
+/* the 36 take-aways that cross 10; each one is an adding fact turned round: 15 − 8 = 7 ↔ 8 + 7 = 15 */
 var ALL = [];
 for (var a = 11; a <= 18; a++) for (var b = 2; b <= 9; b++) if (b > a - 10) ALL.push([a,b]);
 var SETS = [9,8,7,6,5,4,3,2];
 function setOf(b){ return ALL.filter(function(f){ return f[1] === b; }); }
 function key(f){ return f[0] + '−' + f[1]; }
-var facts = load('rote', {}), stars = load('stars', 0), set = load('set', 'mix');
+var facts = load('rote', {}), stars = load('stars', 0), stage = load('stage', 1);
 function st(f){ var k = key(f); return facts[k] || (facts[k] = {box:0, seen:0, miss:false}); }
 $('starN').textContent = stars;
 
@@ -271,9 +274,10 @@ function say(text, done){
     speechSynthesis.speak(u);
   } catch(e){ if (done) setTimeout(done, 1400); }
 }
-function words(f){ return NUM[f[0]] + ' take away ' + NUM[f[1]] + ' is ' + NUM[f[0] - f[1]]; }
+function subWords(f){ return NUM[f[0]] + ' take away ' + NUM[f[1]] + ' is ' + NUM[f[0] - f[1]]; }
+function addWords(x, y){ return NUM[x] + ' add ' + NUM[y] + ' is ' + NUM[x + y]; }
 
-/* ---------- Say them (chant and cover) ---------- */
+/* ---------- Say them: the adding fact, then its take-away ---------- */
 var lset = load('lset', 9), cover = 0, peek = {};
 SETS.forEach(function(b){
   var c = document.createElement('button'); c.className = 'chip'; c.textContent = '−' + b; c.setAttribute('data-s', b);
@@ -283,8 +287,8 @@ SETS.forEach(function(b){
 function drawList(){
   [].forEach.call($('lsets').querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', +c.getAttribute('data-s') === lset ? 'true' : 'false'); });
   $('list').innerHTML = setOf(lset).map(function(f, i){
-    var hid = !peek[i] && (cover === 2 || (cover === 1 && i % 2 === 1));
-    return '<span id="r'+i+'a">' + f[0] + '</span><span>−</span><span>' + f[1] + '</span><span>=</span><span class="ans' + (hid ? ' cov' : '') + '" data-i="' + i + '" id="r'+i+'b">' + (f[0] - f[1]) + '</span>';
+    var c = f[0] - f[1], hid = !peek[i] && (cover === 2 || (cover === 1 && i % 2 === 1));
+    return '<span class="add" id="r'+i+'a">' + f[1] + ' + ' + c + ' = ' + f[0] + '</span><span class="sub" id="r'+i+'b">' + f[0] + ' − ' + f[1] + ' = <span class="ans' + (hid ? ' cov' : '') + '" data-i="' + i + '">' + c + '</span></span>';
   }).join('');
   $('cover').textContent = cover === 0 ? 'Hide some' : cover === 1 ? 'Hide them all' : 'Show them all';
 }
@@ -297,38 +301,64 @@ $('sayAll').onclick = function(){
     [].forEach.call($('list').querySelectorAll('.row-on'), function(x){ x.classList.remove('row-on'); });
     if (i >= L.length) return;
     ['a','b'].forEach(function(s){ var el = $('r' + i + s); if (el) el.classList.add('row-on'); });
-    var f = L[i++]; say(words(f), function(){ setTimeout(step, 350); });
+    var f = L[i++];
+    say(addWords(f[1], f[0] - f[1]) + '. So ' + subWords(f), function(){ setTimeout(step, 400); });
   })();
 };
 
-/* ---------- Play: quick recall, answer shown if she has to stop and think ---------- */
-var PLAYS = [['mix','Mixed']].concat(SETS.map(function(b){ return [b, '−' + b]; }));
-PLAYS.forEach(function(p){
+/* ---------- Play ----------
+   Stage 1: adding only (she knows these).
+   Stage 2: an adding fact, then its take-aways with the adding fact shown above.
+   Stage 3: all mixed, nothing shown. Only stage 3 take-aways count towards gold. */
+var STAGES = [[1,'1 · Adding'],[2,'2 · Add, then take away'],[3,'3 · All mixed']];
+STAGES.forEach(function(p){
   var c = document.createElement('button'); c.className = 'chip'; c.textContent = p[1]; c.setAttribute('data-l', p[0]);
-  c.onclick = function(){ set = p[0]; save('set', set); markChips(); newRound(); };
+  c.onclick = function(){ stage = p[0]; save('stage', stage); markChips(); newRound(); };
   $('chips').appendChild(c);
 });
-function markChips(){ [].forEach.call($('chips').querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-l') === String(set) ? 'true' : 'false'); }); }
-function pool(){ return set === 'mix' ? ALL : setOf(+set); }
+function markChips(){ [].forEach.call($('chips').querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', +c.getAttribute('data-l') === stage ? 'true' : 'false'); }); }
 
-var comeBack = [], qn = 0;
+var comeBack = [], queue = [], qn = 0;
+// pick a take-away fact: a few new ones at a time, mostly ones being learnt, some known ones
 function pickFact(avoid){
-  qn++;
-  for (var i = 0; i < comeBack.length; i++) if (comeBack[i].at <= qn && key(comeBack[i].f) !== avoid) return comeBack.splice(i,1)[0].f;
-  var P = pool().filter(function(f){ return key(f) !== avoid; });
-  if (!P.length) P = pool();
+  var P = ALL.filter(function(f){ return key(f) !== avoid; });
   var learning = P.filter(function(f){ var s = facts[key(f)]; return s && s.seen && s.box < GOLD; });
   var fresh = P.filter(function(f){ var s = facts[key(f)]; return !s || !s.seen; });
   var known = P.filter(function(f){ var s = facts[key(f)]; return s && s.box >= GOLD; });
-  // only a few new facts at a time: add one when fewer than NEW_AT_ONCE are being learned
   if (fresh.length && learning.length < NEW_AT_ONCE) return fresh[rnd(fresh.length)];
-  var r = Math.random();
-  if (learning.length && (r < 0.7 || !known.length)) return learning[rnd(learning.length)];
+  if (learning.length && (Math.random() < 0.7 || !known.length)) return learning[rnd(learning.length)];
   if (known.length) return known[rnd(known.length)];
   return P[rnd(P.length)];
 }
+// a question: {kind:'add'|'sub', f:[a,b], x, y (for add), help?:html}
+function addQ(f){ var c = f[0] - f[1], flip = Math.random() < 0.5; return { kind:'add', f:f, x: flip ? c : f[1], y: flip ? f[1] : c }; }
+function family(f){
+  var c = f[0] - f[1], add = addQ(f), help = '<span class="helper">' + add.x + ' + ' + add.y + ' = ' + f[0] + '</span>', out = [add, {kind:'sub', f:f, help:help}];
+  if (c !== f[1]) out.push({kind:'sub', f:[f[0], c], help:help});
+  return out;
+}
+function makeQ(){
+  qn++;
+  if (queue.length) return queue.shift();
+  for (var i = 0; i < comeBack.length; i++) if (comeBack[i].at <= qn) return comeBack.splice(i,1)[0].q;
+  var last = cur && key(cur.f);
+  if (stage === 1) return addQ(ALL.filter(function(f){ return key(f) !== last; })[rnd(ALL.length - 1)]);
+  var f = pickFact(last);
+  if (stage === 2){
+    // work through every family, favouring ones not seen yet or missed last time
+    var want = ALL.filter(function(g){ var t = facts[key(g)]; return key(g) !== last && (!t || !t.seen || t.miss); });
+    if (want.length && Math.random() < 0.7) f = want[rnd(want.length)];
+    var fam = family(f); queue = fam.slice(1); return fam[0];
+  }
+  var s = facts[key(f)];
+  if (!s || !s.seen){ var fm = family(f); queue = fm.slice(1); return fm[0]; } // a new fact still arrives as its family
+  return Math.random() < 0.3 ? addQ(f) : {kind:'sub', f:f};
+}
 
-var cur = null, entry = '', shown = false, isNew = false, t0 = 0, timer = null, done = 0, missed = [], quickN = 0, promoted = {};
+var cur = null, entry = '', shown = false, t0 = 0, timer = null, done = 0, missed = [], quickN = 0, promoted = {};
+function ans(){ return cur.kind === 'add' ? cur.x + cur.y : cur.f[0] - cur.f[1]; }
+function text(){ return cur.kind === 'add' ? cur.x + ' + ' + cur.y : cur.f[0] + ' − ' + cur.f[1]; }
+function words(){ return cur.kind === 'add' ? addWords(cur.x, cur.y) : subWords(cur.f); }
 function stopTimer(){ clearTimeout(timer); timer = null; }
 function startBar(ms){
   var bar = $('bar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
@@ -336,69 +366,69 @@ function startBar(ms){
 }
 function drawDots(){ var h = ''; for (var i = 0; i < ROUND; i++) h += '<i class="' + (i < done ? 'dn' : i === done ? 'now' : '') + '"></i>'; $('dots').innerHTML = h; }
 function showAnswer(why){
-  shown = true; stopTimer();
-  $('abox').className = 'abox show'; $('abox').textContent = cur[0] - cur[1];
+  shown = true; stopTimer(); entry = '';
+  $('abox').className = 'abox show'; $('abox').textContent = ans();
   $('msg').className = 'msg try'; $('msg').textContent = why;
-  say(words(cur));
+  say(words());
   setTimeout(function(){ if (shown && !entry){ $('abox').className = 'abox'; $('abox').textContent = ''; $('msg').textContent = 'Now you type it.'; } }, 2200);
 }
 function next(){
   stopTimer();
-  cur = pickFact(cur && key(cur)); entry = ''; shown = false;
-  var s = st(cur); isNew = !s.seen;
-  $('q').textContent = cur[0] + ' − ' + cur[1] + ' = ?';
+  cur = makeQ(); entry = ''; shown = false;
+  $('q').textContent = text() + ' = ?';
+  $('step').innerHTML = cur.help ? 'You know ' + cur.help : '';
   $('abox').textContent = ''; $('abox').className = 'abox'; $('msg').textContent = ''; $('msg').className = 'msg';
-  drawDots();
-  if (isNew){
-    // a brand-new fact: show it first, say it, then she types it
-    $('step').innerHTML = '<span class="newtag">New fact</span>';
-    $('timer').style.visibility = 'hidden';
-    $('q').textContent = cur[0] + ' − ' + cur[1] + ' = ' + (cur[0] - cur[1]);
-    say(words(cur));
-    $('msg').textContent = 'Say it out loud, then type the answer.';
-    shown = true;
-    return;
-  }
-  $('step').innerHTML = '';
   $('timer').style.visibility = 'visible';
-  t0 = Date.now(); startBar(WAIT);
-  timer = setTimeout(function(){ if (!entry) showAnswer('Here it is: say it out loud.'); }, WAIT);
+  drawDots();
+  var w = cur.kind === 'add' ? WAIT_ADD : WAIT_SUB;
+  t0 = Date.now(); startBar(w);
+  timer = setTimeout(function(){ if (!entry) showAnswer('Here it is: say it out loud.'); }, w);
 }
-function type(d){ if (entry.length >= 1) return; entry = d; $('abox').className = 'abox'; $('abox').textContent = entry; check(); }
+function type(d){
+  var want = String(ans());
+  if (entry.length >= want.length) return;
+  entry += d; $('abox').className = 'abox'; $('abox').textContent = entry;
+  if (entry.length === want.length || entry !== want.slice(0, entry.length)) check();
+}
 function check(){
-  var s = st(cur), ans = cur[0] - cur[1];
-  if (+entry === ans){
+  var A = ans(), s = cur.kind === 'sub' ? st(cur.f) : null;
+  if (+entry === A){
     stopTimer();
-    $('abox').className = 'abox ok'; $('abox').textContent = ans;
-    var quick = !shown && Date.now() - t0 <= WAIT, k = key(cur);
-    if (isNew){ s.seen = 1; s.box = 0; s.miss = false; comeBack.push({f: cur, at: qn + 2}); $('msg').className = 'msg good'; $('msg').textContent = 'Good. You\'ll see it again soon.'; }
-    else if (quick){
-      if (!promoted[k]){ s.box = Math.min(GOLD + 1, s.box + 1); promoted[k] = 1; }
-      s.miss = false; quickN++; stars++; save('stars', stars); $('starN').textContent = stars;
-      $('msg').className = 'msg good'; $('msg').textContent = '⚡ ' + cur[0] + ' − ' + cur[1] + ' = ' + ans + (s.box === GOLD && promoted[k] ? '  Gold!' : '');
+    $('abox').className = 'abox ok'; $('abox').textContent = A;
+    var quick = !shown && Date.now() - t0 <= (cur.kind === 'add' ? WAIT_ADD : WAIT_SUB), k = key(cur.f);
+    if (s && cur.help){ s.seen = 1; if (quick) s.miss = false; }
+    if (quick){
+      quickN++; stars++; save('stars', stars); $('starN').textContent = stars;
+      var gold = '';
+      if (s && !cur.help && stage === 3){
+        if (!promoted[k]){ s.box = Math.min(GOLD + 1, s.box + 1); promoted[k] = 1; if (s.box === GOLD) gold = '  Gold!'; }
+        s.miss = false; s.seen = 1;
+      }
+      $('msg').className = 'msg good'; $('msg').textContent = '⚡ ' + text() + ' = ' + A + gold;
     } else {
-      $('msg').className = 'msg good'; $('msg').textContent = cur[0] + ' − ' + cur[1] + ' = ' + ans + '. Again soon!';
-      comeBack.push({f: cur, at: qn + 2}); comeBack.push({f: cur, at: qn + 5});
+      $('msg').className = 'msg good'; $('msg').textContent = text() + ' = ' + A + '. Again soon!';
+      var again = {kind: cur.kind, f: cur.f, x: cur.x, y: cur.y};
+      comeBack.push({q: again, at: qn + 2}); comeBack.push({q: again, at: qn + 5});
     }
     save('rote', facts); done++;
     $('timer').style.visibility = 'hidden';
     setTimeout(function(){ if (done >= ROUND) finish(); else next(); }, quick ? 800 : 1500);
   } else {
     $('abox').className = 'abox shake';
-    s.box = Math.min(s.box, 1); s.miss = true; save('rote', facts);
-    if (missed.indexOf(key(cur)) < 0) missed.push(key(cur));
-    setTimeout(function(){ entry = ''; showAnswer('It\'s ' + ans + '. Say it: ' + cur[0] + ' − ' + cur[1] + ' = ' + ans + '.'); }, 350);
+    if (s){ s.box = Math.min(s.box, 1); s.miss = true; save('rote', facts); }
+    var m = text() + ' = ' + A; if (missed.indexOf(m) < 0) missed.push(m);
+    setTimeout(function(){ showAnswer('It\'s ' + A + '. Say it: ' + m + '.'); }, 350);
   }
 }
-// every answer is 2–9, so one key press answers
 function finish(){
   stopTimer();
   $('play').hidden = true; $('end').hidden = false; document.body.classList.remove('playing');
   var g = ALL.filter(function(f){ var s = facts[key(f)]; return s && s.box >= GOLD; }).length;
-  $('endStars').innerHTML = '⚡ ' + quickN + ' quick answers. <b>' + g + ' of 36</b> facts are gold.';
-  $('endAgain').innerHTML = missed.length ? '<p>Say these out loud three times:</p><div class="again">' + missed.map(function(k){ var p = k.split('−'); return '<span>' + p[0] + ' − ' + p[1] + ' = ' + (p[0] - p[1]) + '</span>'; }).join('') + '</div>' : '<p>No misses! 🌟</p>';
+  $('endStars').innerHTML = '⚡ ' + quickN + ' quick answers. <b>' + g + ' of 36</b> take-aways are gold.';
+  var tip = stage === 1 ? '<p>Adding is easy for you! Try Step 2 next.</p>' : stage === 2 ? '<p>When these feel easy, try Step 3: all mixed.</p>' : '';
+  $('endAgain').innerHTML = (missed.length ? '<p>Say these out loud three times:</p><div class="again">' + missed.map(function(m){ return '<span>' + m + '</span>'; }).join('') + '</div>' : '<p>No misses! 🌟</p>') + (missed.length ? '' : tip);
 }
-function newRound(){ done = 0; missed = []; comeBack = []; quickN = 0; promoted = {}; cur = null; show('play'); }
+function newRound(){ done = 0; missed = []; comeBack = []; queue = []; quickN = 0; promoted = {}; cur = null; show('play'); }
 $('again').onclick = newRound;
 $('seeFacts').onclick = function(){ show('facts'); };
 
