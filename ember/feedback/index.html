@@ -60,8 +60,33 @@ fetch("feedback.json",{cache:"no-cache"}).then(function(r){return r.json()}).the
       (e.tool?'<a class="btn" href="../'+esc(e.tool)+'">Open the page →</a>':'')+'</section>';
   }).join("");
   es.forEach(function(e){seen[e.id]=1});try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}
+  if(window.track)track(es);else window.addEventListener("load",function(){track(es)});
 }).catch(function(){document.getElementById("list").innerHTML='<p class="empty">Could not load feedback. Check your connection.</p>'});
 })();
+</script>
+<script src="../../assets/send.js"></script>
+<script>
+/* Tell the parent's sheet which feedback she actually read: a card counts once it has been on screen for 3 seconds. */
+function track(es){
+  var LS=window.LearnSend;if(!LS)return;
+  LS.init({key:"ember:feedback:page",title:"My feedback",kind:"feedback"});if(!LS.enabled())return;
+  var RK="ember:feedback:read",R={};try{R=JSON.parse(localStorage.getItem(RK))||{}}catch(e){}
+  function now(){var d=new Date();return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" "+d.toTimeString().slice(0,5)}
+  function keep(){try{localStorage.setItem(RK,JSON.stringify(R))}catch(e){}}
+  R._page=R._page||{n:0};R._page.n++;R._page.first=R._page.first||now();R._page.last=now();keep();
+  LS.put("opened",{type:"seen",q:"Opened the My feedback page",answer:R._page.n+" time(s)",result:"first "+R._page.first+", last "+R._page.last});
+  if(!("IntersectionObserver" in window))return;
+  var cards=document.querySelectorAll("#list section.card"),timers=[];
+  var io=new IntersectionObserver(function(xs){xs.forEach(function(x){
+    var i=+x.target.getAttribute("data-i"),e=es[i];
+    if(x.isIntersecting){timers[i]=setTimeout(function(){
+      var r=R[e.id]||(R[e.id]={n:0});r.n++;r.first=r.first||now();r.last=now();keep();
+      LS.put("read:"+e.id,{type:"seen",source:e.date,q:"Feedback: "+e.title,answer:"read on screen "+r.n+" time(s)",result:"first "+r.first+", last "+r.last});
+      io.unobserve(x.target);
+    },3000)}else clearTimeout(timers[i]);
+  })},{rootMargin:"-35% 0px -35% 0px"});
+  [].forEach.call(cards,function(c,i){c.setAttribute("data-i",i);io.observe(c)});
+}
 </script>
 <script src="../../assets/back.js"></script>
 </body>

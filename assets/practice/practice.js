@@ -427,7 +427,40 @@
           (it.model ? '<p class="pr-fbmodel"><b>A model sentence:</b> ' + rich(it.model) + '</p>' : '');
         card.appendChild(f);
       });
+      trackFeedback(e, box);
     }).catch(function () {});
+  }
+  /* Tell the parent's sheet whether the feedback was actually read: a box counts once it has sat in the
+     middle of the screen for 3 seconds. One row per feedback entry, updated as more boxes are read. */
+  function trackFeedback(e, box) {
+    if (!('IntersectionObserver' in window)) return;
+    var RK = RAWKEY + ':fbread:' + e.id, R = {};
+    try { R = JSON.parse(localStorage.getItem(RK)) || {}; } catch (x) {}
+    R.boxes = R.boxes || {}; R.opens = (R.opens || 0) + 1;
+    var targets = [box].concat([].slice.call(app.querySelectorAll('.pr-feedback:not(.pr-fbtop)'))), total = targets.length;
+    function now() { var d = new Date(); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + d.toTimeString().slice(0, 5); }
+    function send() {
+      try { localStorage.setItem(RK, JSON.stringify(R)); } catch (x) {}
+      var go = function (n) {
+        var LS = window.LearnSend;
+        if (!LS || !LS.enabled()) { if (n < 20) setTimeout(function () { go(n + 1); }, 1000); return; }
+        var read = Object.keys(R.boxes).length;
+        LS.put('feedback-read', { type: 'seen', source: e.date, q: 'Feedback on this page (' + e.date + ')',
+          answer: (R.boxes.top ? 'top box read' : 'top box not read') + '; ' + Math.max(0, read - (R.boxes.top ? 1 : 0)) + ' of ' + (total - 1) + ' question boxes read; page opened ' + R.opens + ' time(s) since the feedback',
+          result: R.first ? 'first read ' + R.first + ', last ' + R.last : 'opened, not read yet' });
+      };
+      go(0);
+    }
+    send();
+    var timers = [];
+    var io = new IntersectionObserver(function (xs) {
+      xs.forEach(function (x) {
+        var i = targets.indexOf(x.target), id = i === 0 ? 'top' : 'b' + i;
+        if (x.isIntersecting) timers[i] = setTimeout(function () { R.boxes[id] = 1; R.first = R.first || now(); R.last = now(); send(); io.unobserve(x.target); }, 3000);
+        else clearTimeout(timers[i]);
+      });
+    }, { rootMargin: '-35% 0px -35% 0px' });
+    targets.forEach(function (t) { io.observe(t); });
   }
 
   /* ---------- print paper ---------- */
