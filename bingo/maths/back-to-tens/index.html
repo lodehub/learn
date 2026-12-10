@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Take away across any ten</title>
+<link rel="stylesheet" href="../../../assets/fonts/fredoka-1d148e.css">
+<style>
+:root{
+  --bg:#e8f5ff; --card:#ffffff; --ink:#15203b; --muted:#56637f; --line:#c9dcee;
+  --accent:#0b6fa8; --accent-soft:#d4ebfa;
+  --gold:#ffb800; --gold-soft:#fff0bf;
+  --clue:#7a3fc2; --clue-soft:#efe4fc;
+  --good:#17794a; --good-soft:#d8f0d9; --bad:#cf2f3b; --warm:#c2570c; --warm-soft:#ffe3cc;
+  --on-accent:#ffffff; --focus:#3b4cca;
+  --font:'Fredoka','Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1630; --card:#18234a; --ink:#f0f3ff; --muted:#a2aed1; --line:#2c3a6b;
+    --accent:#5cc0ff; --accent-soft:#123a52;
+    --gold:#ffc933; --gold-soft:#4a3a0e;
+    --clue:#c7a2ff; --clue-soft:#34204f;
+    --good:#4fd68a; --good-soft:#1b3d22; --bad:#ff7a82; --warm:#ffa45c; --warm-soft:#4a2d14;
+    --on-accent:#08121f; --focus:#ffd24d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1630; --card:#18234a; --ink:#f0f3ff; --muted:#a2aed1; --line:#2c3a6b;
+  --accent:#5cc0ff; --accent-soft:#123a52;
+  --gold:#ffc933; --gold-soft:#4a3a0e;
+  --clue:#c7a2ff; --clue-soft:#34204f;
+  --good:#4fd68a; --good-soft:#1b3d22; --bad:#ff7a82; --warm:#ffa45c; --warm-soft:#4a2d14;
+  --on-accent:#08121f; --focus:#ffd24d;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{margin:0;font-size:1.3rem;font-weight:600}
+.stars{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;white-space:nowrap}
+.stars .s{color:var(--gold);font-size:1.2rem}
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;color:var(--muted);font-size:.95rem}
+.chip{font-weight:600;font-size:1.1rem;min-width:52px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;margin:12px 0 14px}
+.tab{font-weight:600;font-size:1rem;padding:10px 2px;border-radius:12px;border:0;background:none;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.tab[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+.dots{display:flex;gap:6px;justify-content:center;margin:0 0 12px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.dn{background:var(--gold)}
+.dots i.now{background:var(--accent)}
+
+.qcard{background:var(--card);border:3px solid var(--accent);border-radius:28px;padding:22px 16px 18px;text-align:center}
+.q{font-size:clamp(3.2rem,16vw,5rem);font-weight:700;line-height:1;white-space:nowrap}
+.abox{margin:16px auto 0;width:180px;height:78px;border-radius:18px;background:var(--bg);border:3px dashed var(--line);display:grid;place-items:center;font-size:3rem;font-weight:700}
+.abox.ok{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.abox.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.msg{min-height:1.6em;margin:10px 0 0;font-weight:500}
+.msg.good{color:var(--good)} .msg.try{color:var(--warm)}
+
+.cluebtn{margin:12px auto 0;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:1.05rem;padding:10px 18px;border-radius:999px;border:2px solid var(--clue);background:var(--clue-soft);color:var(--clue);cursor:pointer;touch-action:manipulation;animation:fadein .6s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.clues{margin:12px 0 0;text-align:left}
+.clue{background:var(--clue-soft);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:1.08rem;animation:fadein .5s ease}
+.clue b{color:var(--clue)}
+.clue .big{font-size:1.3rem;font-weight:600}
+.reveal{background:var(--gold-soft);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:1.15rem;animation:fadein .5s ease}
+
+.hands{display:flex;justify-content:center;gap:16px;margin:10px 0 4px}
+.hand{display:flex;align-items:flex-end;gap:4px}
+.f{width:16px;height:52px;border-radius:9px 9px 4px 4px;background:var(--accent);position:relative}
+.f.th{height:38px}
+.f.down{height:14px;background:var(--line)}
+.f.l{background:var(--warm)} .f.r{background:var(--good)}
+.fn{font-size:.75rem;color:var(--muted);text-align:center;width:16px}
+.handrow{display:flex;justify-content:center;gap:16px}
+.handrow .hand{align-items:flex-start}
+.flabel{display:flex;justify-content:space-between;font-size:.95rem;margin-top:4px}
+
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.key{font-weight:700;font-size:1.8rem;padding:14px 0;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.key:active{transform:scale(.96)}
+.key.go{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.key.del{font-size:1.4rem;color:var(--muted)}
+
+.btn{font-weight:600;font-size:1.1rem;padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+
+.done{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px 18px;text-align:center}
+.done h2{margin:0 0 6px;font-size:1.8rem}
+.done p{margin:0 0 8px}
+.again{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.again span{background:var(--clue-soft);color:var(--clue);border-radius:12px;padding:6px 12px;font-weight:600}
+
+.grid{display:grid;gap:5px;font-weight:600;font-size:.95rem}
+.grid .h{color:var(--muted);text-align:center;align-self:center}
+.cell{border-radius:10px;padding:8px 0;text-align:center;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+.cell.k{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.cell.p{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.cell.h2{background:var(--clue-soft);border-color:var(--clue);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;font-size:.95rem;color:var(--muted)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:2px solid}
+.note{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.9rem;cursor:pointer;margin-top:10px}
+
+/* Play screen fits the screen: no scrolling. The clue area scrolls inside the card if it gets long. */
+body.playing{overflow:hidden}
+body.playing .wrap{display:flex;flex-direction:column;padding-top:10px;padding-bottom:10px;
+  height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body.playing .chips{display:none}
+body.playing .tabs{margin:8px 0}
+body.playing #play{flex:1;min-height:0;display:flex;flex-direction:column}
+body.playing .dots{margin:0 0 8px}
+body.playing .dots i{width:12px;height:12px}
+body.playing .qcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(8px,1.6dvh,20px) 14px}
+body.playing .q{font-size:clamp(2.4rem,min(16vw,9dvh),5rem)}
+body.playing .abox{flex:none;margin-top:clamp(6px,1.4dvh,16px);height:clamp(46px,8dvh,78px);font-size:clamp(1.9rem,5.5dvh,3rem)}
+body.playing .msg{margin-top:6px}
+body.playing #clueArea{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+body.playing .cluebtn{margin-top:6px}
+body.playing .clues{margin-top:8px}
+body.playing .clue,body.playing .reveal{padding:9px 12px;font-size:1rem}
+body.playing .f{height:38px} body.playing .f.th{height:28px} body.playing .f.down{height:10px}
+body.playing .pad{flex:none;margin-top:10px;gap:8px}
+body.playing .key{padding:0;height:clamp(44px,7.5dvh,76px);font-size:clamp(1.4rem,4dvh,1.9rem)}
+/* leave room for the shared back button: bottom-left on phones, top-left on tablets */
+@media (max-width:699px){ body.playing .wrap{padding-bottom:66px} }
+@media (min-width:700px){ .top{padding-left:56px} }
+/* this page */
+body.playing #chips{display:flex;margin:4px 0 0}
+.frames{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 0}
+.frames .cell2{fill:var(--card);stroke:var(--line);stroke-width:2}
+.frames .ten{fill:var(--good)} .frames .one{fill:var(--accent)}
+.frames .gone{opacity:.18}
+.frames .x{stroke:var(--warm);stroke-width:4;stroke-linecap:round}
+.frames text{font-family:var(--font);font-weight:600;fill:var(--muted)}
+.frames .tap{cursor:pointer}
+.nline{display:block;width:100%;max-width:440px;height:auto;margin:6px auto 0}
+.nline line,.nline path{stroke:var(--ink);stroke-width:2;fill:none}
+.nline .j1{stroke:var(--accent);stroke-width:3} .nline .j2{stroke:var(--warm);stroke-width:3}
+.nline text{font-family:var(--font);font-weight:600;fill:var(--ink);font-size:15px}
+.nline .l1{fill:var(--accent)} .nline .l2{fill:var(--warm)}
+.learn{background:var(--card);border:3px solid var(--accent);border-radius:28px;padding:18px 16px;text-align:center}
+.learn .q{font-size:clamp(2.4rem,12vw,3.6rem)}
+.say{font-size:1.2rem;min-height:3.4em;margin:12px 0 0}
+.say b{color:var(--accent)} .say .w{color:var(--warm)}
+.split{display:inline-flex;align-items:center;gap:6px;font-size:1.5rem;font-weight:700;margin-top:6px}
+.split span{background:var(--accent-soft);border-radius:12px;padding:2px 12px}
+.split span.w{background:var(--warm-soft);color:var(--warm)}
+.step{font-size:1.15rem;margin:10px 0 0;color:var(--muted)}
+.step b{color:var(--ink)}
+.howto{background:var(--gold-soft);border-radius:18px;padding:12px 14px;margin:14px 0 0;text-align:left;font-size:1.05rem}
+.ex{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+.blocks{display:block;width:100%;max-width:300px;height:auto;margin:10px auto 0}
+.blocks .rod{fill:var(--good)} .blocks .cube{fill:var(--accent)}
+.blocks rect{stroke:var(--card);stroke-width:1.5}
+.blocks .gone{opacity:.18}
+.blocks .x{stroke:var(--warm);stroke-width:3;stroke-linecap:round}
+.blocks text{font-family:var(--font);font-weight:600;fill:var(--muted);font-size:15px}
+.blocks .tap{cursor:pointer}
+.clue .blocks{max-width:150px!important;margin:4px auto 0}
+.ladder{display:inline-grid;grid-template-columns:auto auto;gap:4px 14px;font-size:1.6rem;font-weight:700;margin-top:10px;text-align:left}
+.ladder .t{color:var(--accent)} .ladder .dim{opacity:.25}
+.helper{display:inline-block;background:var(--gold-soft);border-radius:12px;padding:2px 12px;font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Take away across any ten</h1>
+    <div class="stars" aria-label="Stars"><span class="s">★</span><span id="starN">0</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tabLearn">Learn</button>
+    <button class="tab" id="tabPlay">Play</button>
+    <button class="tab" id="tabFacts">My facts</button>
+  </div>
+
+  <section id="learn" hidden>
+    <div class="learn">
+      <div class="q" id="lq"></div>
+      <div id="lladder"></div>
+      <svg class="blocks" id="lblocks" aria-hidden="true"></svg>
+      <div id="lsplit"></div>
+      <div class="say" id="lsay"></div>
+      <svg class="nline" id="lline" viewBox="0 0 440 90" aria-hidden="true" hidden></svg>
+      <div class="btns">
+        <button class="btn" id="lback">◀ Back</button>
+        <button class="btn primary" id="lnext">Next step ▶</button>
+      </div>
+      <div class="ex" id="lex"></div>
+    </div>
+    <div class="howto"><b>Same trick as before: back to the ten, then the rest.</b><br>1. Take away the ones to land on a ten (20, 30, 40…).<br>2. Take away what's left from that ten.<br>Your bonds to 10 still do the work: 20 − 1 is 19, because 10 − 1 is 9.</div>
+  </section>
+
+  <section id="levels-wrap">
+    <div class="chips" id="chips"><span>Step:</span></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="qcard">
+      <div class="q" id="q"></div>
+      <div class="step" id="step"></div>
+      <svg class="blocks" id="blocks" aria-hidden="true" hidden></svg>
+      <div class="abox" id="abox" aria-live="polite"></div>
+      <div class="msg" id="msg"></div>
+      <div id="clueArea">
+        <button class="cluebtn" id="clueBtn" hidden>💡 <span id="clueBtnText">Need a clue?</span></button>
+        <div class="clues" id="clues"></div>
+      </div>
+    </div>
+    <div class="pad" id="pad"></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="done">
+      <h2>🎉 Round done!</h2>
+      <p id="endStars"></p>
+      <div id="endAgain"></div>
+      <div class="btns">
+        <button class="btn primary" id="again">Another 12</button>
+        <button class="btn" id="seeFacts">My facts</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="facts" hidden>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><b style="background:var(--gold-soft);border-color:var(--gold)"></b>I know it</span>
+      <span><b style="background:var(--accent-soft);border-color:var(--accent)"></b>Getting there</span>
+      <span><b style="background:var(--clue-soft);border-color:var(--clue)"></b>Needed a clue</span>
+    </div>
+    <p class="note">The same 36 facts work in every ten: 15 − 8, 25 − 8 and 45 − 8 all end in 7. A square turns gold when you get its fact right three times in Step 5 or 6 without a clue, in any ten.</p>
+    <button class="reset" id="reset">Start my facts again</button>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var STORE = 'bingo:maths:back-to-tens:';
+var ROUND = 12, CLUE_BUTTON_AFTER = 9000, CLUE_OPEN_AFTER = 22000;
+function load(k, d){ try { var v = localStorage.getItem(STORE + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function save(k, v){ try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch(e){} }
+var $ = function(id){ return document.getElementById(id); };
+function vis(el, on){ if (on) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); }
+function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+/* A "pattern" is the teen fact behind a take-away: 27 − 8 uses 17 − 8.
+   ones digit o (1–8), take away b (o+1 … 9). 36 patterns. */
+var PAT = [];
+for (var o0 = 1; o0 <= 8; o0++) for (var b0 = o0 + 1; b0 <= 9; b0++) PAT.push([o0, b0]);
+var facts = load('facts', {}), stars = load('stars', 0), level = load('level', 1);
+function pkey(o, b){ return (10 + o) + '−' + b; }
+function rec(o, b){ var k = pkey(o, b); return facts[k] || (facts[k] = {c:0, r:0, h:0}); }
+$('starN').textContent = stars;
+
+var LEVELS = [
+  [1, '1 · Warm up'], [2, '2 · Ten more'], [3, '3 · Back to the ten'], [4, '4 · Split it'], [5, '5 · Blocks'], [6, '6 · On my own']
+];
+LEVELS.forEach(function(l){
+  var b = document.createElement('button'); b.className = 'chip'; b.textContent = l[1]; b.setAttribute('data-l', l[0]);
+  b.onclick = function(){ level = l[0]; save('level', level); markChips(); newRound(); };
+  $('chips').appendChild(b);
+});
+function markChips(){ [].forEach.call($('chips').querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-l') === level ? 'true' : 'false'); }); }
+
+/* ---------- tens rods and ones cubes ---------- */
+// a = starting number; goneOnes = ones cubes crossed out; goneTen = cubes crossed out of the last rod
+function blocksSVG(el, a, goneOnes, goneTen, tappable){
+  var T = Math.floor(a / 10), O = a % 10, S = 13, G = 6, X0 = 6, Y0 = 6, s = '';
+  function x(cx, cy, w){ return '<path class="x" d="M'+(cx-w)+' '+(cy-w)+'L'+(cx+w)+' '+(cy+w)+'M'+(cx+w)+' '+(cy-w)+'L'+(cx-w)+' '+(cy+w)+'"/>'; }
+  for (var t = 0; t < T; t++){
+    var rx = X0 + t * (S + G), last = t === T - 1;
+    s += '<g'+(last && tappable ? ' class="tap" data-t="ten"' : '')+'>';
+    for (var i = 0; i < 10; i++){
+      var y = Y0 + i * S, gone = last && i < goneTen; // cross out from the top of the last rod
+      s += '<rect class="rod'+(gone ? ' gone' : '')+'" x="'+rx+'" y="'+y+'" width="'+S+'" height="'+S+'" rx="2"/>';
+      if (gone) s += x(rx + S/2, y + S/2, 4.5);
+    }
+    s += '</g>';
+  }
+  var ox = X0 + T * (S + G) + 14, C = 15;
+  s += '<g'+(tappable ? ' class="tap" data-t="one"' : '')+'>';
+  for (var j = 0; j < O; j++){
+    var cy = Y0 + 10*S - (j + 1) * C, g2 = j >= O - goneOnes; // cross out from the top
+    s += '<rect class="cube'+(g2 ? ' gone' : '')+'" x="'+ox+'" y="'+cy+'" width="'+S+'" height="'+S+'" rx="2"/>';
+    if (g2) s += x(ox + S/2, cy + S/2, 4.5);
+  }
+  if (tappable && O === 0) s += '<rect x="'+ox+'" y="'+Y0+'" width="'+S+'" height="1" fill="none"/>';
+  s += '</g>';
+  var W = ox + S + 8, H = Y0 + 10*S + 24;
+  s += '<text x="'+(X0 + (T*(S+G) - G)/2)+'" y="'+(H-4)+'" text-anchor="middle">'+(T*10)+'</text>';
+  if (O) s += '<text x="'+(ox + S/2)+'" y="'+(H-4)+'" text-anchor="middle">'+O+'</text>';
+  el.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  el.style.maxWidth = Math.max(120, W * 1.5) + 'px';
+  el.innerHTML = s;
+}
+function lineSVG(a, b, stage){
+  var o = a % 10, t = a - o, r = b - o, ans = a - b, lo = ans - 1, hi = a + 1, W = 440, L = 20, R = W - 20;
+  function x(v){ return L + (v - lo) * (R - L) / (hi - lo); }
+  var s = '<line x1="'+L+'" x2="'+R+'" y1="62" y2="62"/>';
+  for (var v = lo; v <= hi; v++) s += '<line x1="'+x(v)+'" x2="'+x(v)+'" y1="56" y2="68"/><text x="'+x(v)+'" y="86" text-anchor="middle">'+v+'</text>';
+  if (stage >= 1) s += '<path class="j1" d="M'+x(a)+' 56 Q'+((x(a)+x(t))/2)+' 6 '+x(t)+' 56"/><text class="l1" x="'+((x(a)+x(t))/2)+'" y="24" text-anchor="middle">−'+o+'</text>';
+  if (stage >= 2) s += '<path class="j2" d="M'+x(t)+' 56 Q'+((x(t)+x(ans))/2)+' 16 '+x(ans)+' 56"/><text class="l2" x="'+((x(t)+x(ans))/2)+'" y="30" text-anchor="middle">−'+r+'</text>';
+  return s;
+}
+
+/* ---------- Learn ---------- */
+// first example is the "ten more" ladder; the rest are walked through
+var EX = ['ladder', [27,8], [45,7], [33,5], [52,6], [81,4]], lx = 0, ls = 0;
+EX.forEach(function(e, i){ var b = document.createElement('button'); b.className = 'chip'; b.textContent = e === 'ladder' ? '15 − 8 → 25 − 8' : e[0] + ' − ' + e[1]; b.onclick = function(){ lx = i; ls = 0; drawLearn(); }; $('lex').appendChild(b); });
+var LADDER = [[15,8],[25,8],[35,8],[45,8],[75,8]];
+function learnSteps(){
+  if (EX[lx] === 'ladder') return [
+    { lad:1, say:'You already know <b>15 − 8 = 7</b>.' },
+    { lad:2, say:'25 is <b>ten more</b> than 15. So 25 − 8 is <b>ten more</b> than 7: <b>17</b>.' },
+    { lad:4, say:'It keeps going! Only the tens change. The answer always ends in <b>7</b>.' },
+    { lad:5, done:true, say:'The facts you know from 11 to 18 work in <b>every ten</b>.' }
+  ];
+  var a = EX[lx][0], b = EX[lx][1], o = a % 10, t = a - o, r = b - o, ans = a - b;
+  return [
+    { f:[0,0], say:'<b>' + a + '</b> is <b>' + (t/10) + ' tens</b> and <b>' + o + '</b> ones. We need to take away <b>' + b + '</b>.' },
+    { f:[0,0], split:true, say:'Split the <b>' + b + '</b> into <b>' + o + '</b> and <span class="w">' + r + '</span>. Why ' + o + '? Because ' + a + ' has ' + o + ' ones!' },
+    { f:[o,0], split:true, line:1, say:'Take away the <b>' + o + '</b> ones. ' + a + ' − ' + o + ' = <b>' + t + '</b>. Back to a ten!' },
+    { f:[o,r], split:true, line:2, say:'Now take the other <span class="w">' + r + '</span> from ' + t + '. 10 − ' + r + ' is ' + (10 - r) + ', so ' + t + ' − ' + r + ' = <b>' + ans + '</b>.' },
+    { f:[o,r], split:true, line:2, done:true, say:'So <b>' + a + ' − ' + b + ' = ' + ans + '</b>. Back to the ten, then the rest!' }
+  ];
+}
+function drawLearn(){
+  [].forEach.call($('lex').children, function(c, i){ c.setAttribute('aria-pressed', i === lx ? 'true' : 'false'); });
+  var steps = learnSteps(), st = steps[ls];
+  if (st.lad){
+    $('lq').textContent = '';
+    $('lladder').innerHTML = '<div class="ladder">' + LADDER.map(function(p, i){ return '<span class="'+(i < st.lad ? '' : 'dim')+'"><span class="t">' + Math.floor(p[0]/10) + '</span>' + (p[0]%10) + ' − ' + p[1] + '</span><span class="'+(i < st.lad ? '' : 'dim')+'">= ' + (p[0]-p[1] >= 10 ? '<span class="t">' + Math.floor((p[0]-p[1])/10) + '</span>' : '') + ((p[0]-p[1])%10) + '</span>'; }).join('') + '</div>';
+    vis($('lblocks'), false); $('lsplit').innerHTML = ''; vis($('lline'), false);
+  } else {
+    var a = EX[lx][0], b = EX[lx][1], o = a % 10, r = b - o;
+    $('lladder').innerHTML = '';
+    $('lq').textContent = a + ' − ' + b + (st.done ? ' = ' + (a - b) : '');
+    vis($('lblocks'), true); blocksSVG($('lblocks'), a, st.f[0], st.f[1]);
+    $('lsplit').innerHTML = st.split ? '<div class="split">' + b + ' = <span>' + o + '</span> + <span class="w">' + r + '</span></div>' : '';
+    vis($('lline'), !!st.line); if (st.line) $('lline').innerHTML = lineSVG(a, b, st.line);
+  }
+  $('lsay').innerHTML = st.say;
+  $('lback').disabled = ls === 0;
+  $('lnext').textContent = st.done ? (lx < EX.length - 1 ? 'Next example ▶' : 'Let\'s play ▶') : 'Next step ▶';
+}
+$('lnext').onclick = function(){
+  if (ls < learnSteps().length - 1) ls++;
+  else if (lx < EX.length - 1) { lx++; ls = 0; }
+  else { show('play'); return; }
+  drawLearn();
+};
+$('lback').onclick = function(){ if (ls > 0) ls--; drawLearn(); };
+
+/* ---------- questions ---------- */
+function cluesFor(a, b){
+  var o = a % 10, t = a - o, r = b - o, ans = a - b, d = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  d.setAttribute('class', 'blocks'); blocksSVG(d, a, o, r);
+  return [
+    'Get back to <b>' + t + '</b> first. ' + a + ' has <b>' + o + '</b> ones, so ' + a + ' − ' + o + ' = ' + t + '.',
+    'Split <b>' + b + '</b> into ' + o + ' and <b>' + r + '</b>. You\'ve taken ' + o + '. Now take <b>' + r + '</b> from ' + t + '.<div class="big">10 − ' + r + ' = ' + (10 - r) + ', so ' + t + ' − ' + r + ' = ?</div>',
+    'Look:' + d.outerHTML
+  ];
+}
+var comeBack = [], qn = 0;
+function pickPat(avoid){
+  qn++;
+  for (var i = 0; i < comeBack.length; i++) if (comeBack[i].at <= qn) return comeBack.splice(i,1)[0].f;
+  var list = PAT.filter(function(p){ return pkey(p[0],p[1]) !== avoid; });
+  var w = list.map(function(p){ var f = facts[pkey(p[0],p[1])]; return f && f.c >= 3 ? 1 : 4 - Math.min(2, f ? f.c : 0); });
+  var tot = w.reduce(function(s,x){ return s + x; }, 0), r = Math.random() * tot;
+  for (var j = 0; j < list.length; j++){ r -= w[j]; if (r <= 0) return list[j]; }
+  return list[0];
+}
+// a two-digit number with ones digit o, from 21 to 98 (comeBack items keep their own tens)
+function withTens(o, lastA){ var T; do { T = rnd(2, 9); } while (lastA && T === Math.floor(lastA / 10)); return T * 10 + o; }
+function makeQ(){
+  var f, a, b, o, t, r;
+  if (level === 1){
+    f = pickPat(cur && cur.pk); o = f[0]; b = f[1]; a = 10 + o; r = b - o;
+    return { text: a + ' − ' + b, ans: a - b, pk: pkey(o,b), clues: cluesFor(a, b) };
+  }
+  if (level === 2){
+    f = pickPat(cur && cur.pk); o = f[0]; b = f[1]; a = withTens(o); var teen = 10 + o;
+    return { text: a + ' − ' + b, ans: a - b, pk: pkey(o,b), help: '<span class="helper">' + teen + ' − ' + b + ' = ' + (teen - b) + '</span>',
+      clues: ['You know <b>' + teen + ' − ' + b + ' = ' + (teen - b) + '</b>.', a + ' is <b>' + (a - teen) + ' more</b> than ' + teen + '. So the answer is ' + (a - teen) + ' more than ' + (teen - b) + '.<div class="big">' + (teen - b) + ' + ' + (a - teen) + ' = ?</div>'] };
+  }
+  if (level === 3){
+    if (Math.random() < 0.5){ o = rnd(1,9); a = withTens(o, cur && cur.a); t = a - o;
+      return { text: a + ' − ' + o, ans: t, a: a, clues: ['Take away all the ones. What\'s left is just the tens!', a + ' is ' + (t/10) + ' tens and ' + o + ' ones. Take the ' + o + ' ones away.'] }; }
+    t = rnd(2,9) * 10; var n = rnd(1,9);
+    return { text: t + ' − ' + n, ans: t - n, a: t, clues: ['Bonds to 10: <b>10 − ' + n + ' = ' + (10 - n) + '</b>.', 'Break one ten. ' + t + ' − ' + n + ' is ' + (t - 10) + ' and ' + (10 - n) + '.<div class="big">' + (t - 10) + ' + ' + (10 - n) + ' = ?</div>'] };
+  }
+  f = pickPat(cur && cur.pk); o = f[0]; b = f[1];
+  a = f[2] || withTens(o, cur && cur.a); t = a - o; r = b - o;
+  var q = { text: a + ' − ' + b, ans: a - b, a: a, pk: pkey(o,b), fact: [o, b, a], clues: cluesFor(a, b), blocks: level === 5 };
+  if (level === 4) q.steps = [
+    { label: 'Split it: <b>' + b + ' = ' + o + ' + ?</b>', ans: r },
+    { label: 'Back to the ten: <b>' + a + ' − ' + o + ' = ?</b>', ans: t },
+    { label: 'The rest: <b>' + t + ' − ' + r + ' = ?</b>', ans: a - b }
+  ];
+  return q;
+}
+
+/* ---------- play ---------- */
+var cur = null, si = 0, entry = '', tries = 0, clueShown = 0, usedClue = false, done = 0, needed = [], timers = [], gone = {one:0, ten:0};
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function armTimers(){
+  clearTimers();
+  if (level >= 5){
+    timers.push(setTimeout(function(){ if (clueShown === 0) $('clueBtn').hidden = false; }, CLUE_BUTTON_AFTER));
+    timers.push(setTimeout(function(){ if (clueShown === 0) showClue(); }, CLUE_OPEN_AFTER));
+  } else $('clueBtn').hidden = false;
+}
+function drawDots(){ var h = ''; for (var i = 0; i < ROUND; i++) h += '<i class="' + (i < done ? 'dn' : i === done ? 'now' : '') + '"></i>'; $('dots').innerHTML = h; }
+function drawBlocks(){
+  if (!cur.blocks){ vis($('blocks'), false); return; }
+  vis($('blocks'), true);
+  blocksSVG($('blocks'), cur.a, gone.one, gone.ten, true);
+}
+$('blocks').addEventListener('click', function(e){
+  var g = e.target.closest && e.target.closest('[data-t]'); if (!g) return;
+  var t = g.getAttribute('data-t'), max = t === 'one' ? cur.a % 10 : 10;
+  gone[t] = gone[t] >= max ? 0 : gone[t] + 1;
+  drawBlocks(); nudge();
+});
+function next(){
+  cur = makeQ(); si = 0; entry = ''; tries = 0; clueShown = 0; usedClue = false; gone = {one:0, ten:0};
+  $('q').textContent = cur.text + (cur.steps ? '' : ' = ?');
+  $('step').innerHTML = cur.steps ? cur.steps[0].label : cur.help ? 'You know ' + cur.help : (cur.blocks ? 'Tap the ones, then a ten, to cross them out.' : '');
+  $('abox').textContent = ''; $('abox').className = 'abox'; $('msg').textContent = ''; $('msg').className = 'msg';
+  $('clues').innerHTML = ''; $('clueBtn').hidden = true; $('clueBtnText').textContent = 'Need a clue?';
+  drawBlocks(); drawDots(); armTimers();
+}
+function want(){ return cur.steps ? cur.steps[si].ans : cur.ans; }
+function nudge(){ if (clueShown === 0 && level >= 5) armTimers(); }
+function showClue(){
+  if (clueShown >= cur.clues.length) return;
+  var d = document.createElement('div'); d.className = 'clue'; d.innerHTML = cur.clues[clueShown];
+  $('clues').appendChild(d); $('clueArea').scrollTop = 1e6;
+  clueShown++; usedClue = true;
+  $('clueBtn').hidden = clueShown >= cur.clues.length; $('clueBtnText').textContent = 'Another clue';
+  clearTimers();
+}
+$('clueBtn').onclick = showClue;
+function type(d){ if (entry.length >= 2) return; entry += d; $('abox').textContent = entry; nudge(); if (String(want()).length === entry.length) check(); }
+function del(){ entry = entry.slice(0,-1); $('abox').textContent = entry; }
+function check(){
+  if (!entry) return;
+  if (+entry === want()){
+    $('abox').className = 'abox ok';
+    if (cur.steps && si < cur.steps.length - 1){
+      $('msg').className = 'msg good'; $('msg').textContent = 'Yes!';
+      setTimeout(function(){ si++; entry = ''; $('abox').textContent = ''; $('abox').className = 'abox'; $('msg').textContent = ''; $('step').innerHTML = cur.steps[si].label; }, 700);
+      return;
+    }
+    var clean = tries === 0 && !usedClue;
+    if (cur.fact){
+      var f = rec(cur.fact[0], cur.fact[1]);
+      if (level >= 5){ if (clean) f.c++; else { f.h++; if (needed.indexOf(cur.text) < 0) needed.push(cur.text); comeBack.push({f: cur.fact, at: qn + 3}); } }
+      f.r++; save('facts', facts);
+    }
+    if (clean){ stars++; save('stars', stars); $('starN').textContent = stars; }
+    $('msg').className = 'msg good'; $('msg').textContent = cur.text + ' = ' + cur.ans + (clean ? ' ⭐' : ' ✓');
+    if (cur.steps) $('step').innerHTML = '<b>' + cur.text + ' = ' + cur.ans + '</b>';
+    clearTimers(); done++;
+    setTimeout(function(){ if (done >= ROUND) finish(); else next(); }, clean ? 1000 : 1700);
+  } else {
+    tries++;
+    $('abox').className = 'abox shake';
+    $('msg').className = 'msg try';
+    setTimeout(function(){ entry = ''; $('abox').textContent = ''; $('abox').className = 'abox'; }, 350);
+    if (tries === 1){ $('msg').textContent = 'Not quite. Here’s a clue.'; if (clueShown === 0) showClue(); }
+    else if (tries === 2 && clueShown < cur.clues.length){ $('msg').textContent = 'Nearly there. Another clue.'; showClue(); }
+    else if (tries >= 3){
+      if (!$('clues').querySelector('.reveal')){
+        var r = document.createElement('div'); r.className = 'reveal';
+        r.innerHTML = 'The answer is <b>' + want() + '</b>. Type it in, and we\'ll see this one again soon.';
+        $('clues').appendChild(r); $('clueArea').scrollTop = 1e6;
+      }
+      $('msg').textContent = '';
+    } else $('msg').textContent = 'Try again.';
+  }
+}
+function finish(){
+  clearTimers();
+  $('play').hidden = true; $('end').hidden = false; document.body.classList.remove('playing');
+  $('endStars').textContent = 'You have ' + stars + ' stars.';
+  $('endAgain').innerHTML = needed.length ? '<p>These needed a clue. They\'ll come up more often:</p><div class="again">' + needed.map(function(k){ return '<span>' + k + '</span>'; }).join('') + '</div>'
+    : (level < 6 ? '<p>No clues needed! Ready for the next step? 🌟</p>' : '<p>No clues needed! 🌟</p>');
+}
+function newRound(){ done = 0; needed = []; comeBack = []; show('play'); next(); }
+$('again').onclick = newRound;
+$('seeFacts').onclick = function(){ show('facts'); };
+
+/* keypad */
+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(function(k){
+  var b = document.createElement('button'); b.className = 'key' + (k === '✓' ? ' go' : k === '⌫' ? ' del' : ''); b.textContent = k;
+  b.onclick = function(){ if (k === '⌫') del(); else if (k === '✓') check(); else type(String(k)); };
+  $('pad').appendChild(b);
+});
+document.addEventListener('keydown', function(e){
+  if ($('play').hidden) return;
+  if (/^[0-9]$/.test(e.key)) type(e.key); else if (e.key === 'Backspace') del(); else if (e.key === 'Enter') check();
+});
+
+/* ---------- my facts: the 36 patterns, shown as their teen fact ---------- */
+function drawGrid(){
+  var h = '<div class="h"></div>'; for (var b = 2; b <= 9; b++) h += '<div class="h">−' + b + '</div>';
+  for (var o = 1; o <= 8; o++){
+    h += '<div class="h">…' + o + '</div>';
+    for (b = 2; b <= 9; b++){
+      if (b <= o){ h += '<div></div>'; continue; }
+      var f = facts[pkey(o,b)], cls = !f ? '' : f.c >= 3 ? 'k' : f.h > f.c ? 'h2' : f.c > 0 ? 'p' : '';
+      h += '<div class="cell ' + cls + '">…' + (10 + o - b) + '</div>';
+    }
+  }
+  $('grid').style.gridTemplateColumns = 'auto repeat(8,1fr)';
+  $('grid').innerHTML = h;
+}
+$('reset').onclick = function(){ facts = {}; save('facts', facts); drawGrid(); };
+
+/* ---------- tabs ---------- */
+function show(which){
+  clearTimers();
+  ['learn','play','end','facts'].forEach(function(s){ $(s).hidden = s !== which; });
+  $('levels-wrap').hidden = !(which === 'play' || which === 'end');
+  $('tabLearn').setAttribute('aria-current', which === 'learn' ? 'page' : 'false');
+  $('tabPlay').setAttribute('aria-current', which === 'play' || which === 'end' ? 'page' : 'false');
+  $('tabFacts').setAttribute('aria-current', which === 'facts' ? 'page' : 'false');
+  document.body.classList.toggle('playing', which === 'play');
+  if (which === 'learn') drawLearn();
+  if (which === 'facts') drawGrid();
+  if (which === 'play' && !cur) next(); else if (which === 'play') armTimers();
+}
+$('tabLearn').onclick = function(){ show('learn'); };
+$('tabPlay').onclick = function(){ show('play'); };
+$('tabFacts').onclick = function(){ show('facts'); };
+markChips();
+show(load('seenLearn', false) ? 'play' : 'learn');
+save('seenLearn', true);
+})();
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>
