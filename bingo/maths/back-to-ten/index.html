@@ -166,6 +166,14 @@ body.playing #chips{display:flex;margin:4px 0 0}
 .step b{color:var(--ink)}
 .howto{background:var(--gold-soft);border-radius:18px;padding:12px 14px;margin:14px 0 0;text-align:left;font-size:1.05rem}
 .ex{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.list{display:grid;grid-template-columns:auto auto auto auto auto;justify-content:center;gap:6px 10px;font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;margin:10px 0}
+.list .ans{min-width:2.2ch;text-align:center;border-radius:12px;cursor:pointer}
+.list .ans.cov{background:var(--accent-soft);color:transparent}
+.list .row-on{color:var(--accent)}
+.timer{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px auto 0;max-width:260px}
+.timer i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left}
+.abox.show{border-style:solid;border-color:var(--clue);color:var(--clue);background:var(--clue-soft)}
+.newtag{display:inline-block;background:var(--gold-soft);color:var(--ink);border-radius:999px;padding:2px 12px;font-weight:600;font-size:1rem}
 </style>
 </head>
 <body>
@@ -176,43 +184,35 @@ body.playing #chips{display:flex;margin:4px 0 0}
   </div>
 
   <div class="tabs" role="tablist">
-    <button class="tab" id="tabLearn">Learn</button>
+    <button class="tab" id="tabLearn">Say them</button>
     <button class="tab" id="tabPlay">Play</button>
     <button class="tab" id="tabFacts">My facts</button>
   </div>
 
   <section id="learn" hidden>
+    <div class="chips" id="lsets"><span>Take away:</span></div>
     <div class="learn">
-      <div class="q" id="lq">16 − 7</div>
-      <svg class="frames" id="lframes" viewBox="0 0 420 110" aria-hidden="true"></svg>
-      <div id="lsplit"></div>
-      <div class="say" id="lsay"></div>
-      <svg class="nline" id="lline" viewBox="0 0 440 90" aria-hidden="true" hidden></svg>
+      <div class="list" id="list"></div>
       <div class="btns">
-        <button class="btn" id="lback">◀ Back</button>
-        <button class="btn primary" id="lnext">Next step ▶</button>
+        <button class="btn primary" id="sayAll">🔊 Say them with me</button>
+        <button class="btn" id="cover">Hide some</button>
       </div>
-      <div class="ex" id="lex"></div>
     </div>
-    <div class="howto"><b>The trick: back to 10, then the rest.</b><br>1. Take away the ones to land on 10.<br>2. Take away what's left of the number from 10.<br>That's it! You already know your bonds to 10.</div>
+    <div class="howto"><b>Learn them like a times table.</b><br>1. Say the whole list out loud with the voice, twice.<br>2. Press <b>Hide some</b> and say them again. Tap a blue box to peek.<br>3. Press it again to hide them all. Can you say them all?<br>Then go to <b>Play</b>.</div>
   </section>
 
   <section id="levels-wrap">
-    <div class="chips" id="chips"><span>Step:</span></div>
+    <div class="chips" id="chips"><span>Play:</span></div>
   </section>
 
   <section id="play" hidden>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="qcard">
-      <div class="q" id="q"></div>
       <div class="step" id="step"></div>
-      <svg class="frames" id="frames" viewBox="0 0 420 110" aria-hidden="true" hidden></svg>
+      <div class="q" id="q"></div>
+      <div class="timer" id="timer"><i id="bar"></i></div>
       <div class="abox" id="abox" aria-live="polite"></div>
       <div class="msg" id="msg"></div>
-      <div id="clueArea">
-        <button class="cluebtn" id="clueBtn" hidden>💡 <span id="clueBtnText">Need a clue?</span></button>
-        <div class="clues" id="clues"></div>
-      </div>
     </div>
     <div class="pad" id="pad"></div>
   </section>
@@ -223,7 +223,7 @@ body.playing #chips{display:flex;margin:4px 0 0}
       <p id="endStars"></p>
       <div id="endAgain"></div>
       <div class="btns">
-        <button class="btn primary" id="again">Another 12</button>
+        <button class="btn primary" id="again">Another round</button>
         <button class="btn" id="seeFacts">My facts</button>
       </div>
     </div>
@@ -233,10 +233,10 @@ body.playing #chips{display:flex;margin:4px 0 0}
     <div class="grid" id="grid"></div>
     <div class="legend">
       <span><b style="background:var(--gold-soft);border-color:var(--gold)"></b>I know it</span>
-      <span><b style="background:var(--accent-soft);border-color:var(--accent)"></b>Getting there</span>
-      <span><b style="background:var(--clue-soft);border-color:var(--clue)"></b>Needed a clue</span>
+      <span><b style="background:var(--accent-soft);border-color:var(--accent)"></b>Learning</span>
+      <span><b style="background:var(--clue-soft);border-color:var(--clue)"></b>Missed last time</span>
     </div>
-    <p class="note">These are all the take-aways that cross 10. A fact turns gold when you get it right three times in Step 4 or 5 without a clue.</p>
+    <p class="note">All 36 take-aways that cross 10. A fact turns gold when you answer it quickly (⚡) four times. A little every day works best.</p>
     <button class="reset" id="reset">Start my facts again</button>
   </section>
 </div>
@@ -245,234 +245,172 @@ body.playing #chips{display:flex;margin:4px 0 0}
 (function(){
 "use strict";
 var STORE = 'bingo:maths:back-to-ten:';
-var ROUND = 12, CLUE_BUTTON_AFTER = 9000, CLUE_OPEN_AFTER = 22000;
+var ROUND = 15, WAIT = 4000, GOLD = 4, NEW_AT_ONCE = 3;
 function load(k, d){ try { var v = localStorage.getItem(STORE + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
 function save(k, v){ try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch(e){} }
 var $ = function(id){ return document.getElementById(id); };
-function vis(el, on){ if (on) el.removeAttribute('hidden'); else el.setAttribute('hidden', ''); }
-function rnd(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function rnd(n){ return Math.floor(Math.random() * n); }
 
-/* all teen take-aways that cross 10: 11−2 … 18−9 */
+/* the 36 facts, grouped like a times table by the number taken away */
 var ALL = [];
 for (var a = 11; a <= 18; a++) for (var b = 2; b <= 9; b++) if (b > a - 10) ALL.push([a,b]);
-var facts = load('facts', {}), stars = load('stars', 0), level = load('level', 1);
-function key(a,b){ return a + '−' + b; }
-function rec(a,b){ var k = key(a,b); return facts[k] || (facts[k] = {c:0, r:0, h:0}); }
+var SETS = [9,8,7,6,5,4,3,2];
+function setOf(b){ return ALL.filter(function(f){ return f[1] === b; }); }
+function key(f){ return f[0] + '−' + f[1]; }
+var facts = load('rote', {}), stars = load('stars', 0), set = load('set', 'mix');
+function st(f){ var k = key(f); return facts[k] || (facts[k] = {box:0, seen:0, miss:false}); }
 $('starN').textContent = stars;
 
-var LEVELS = [
-  [1, '1 · Bonds to 10'], [2, '2 · Back to 10'], [3, '3 · Split it'], [4, '4 · Ten frames'], [5, '5 · On my own']
-];
-LEVELS.forEach(function(l){
-  var b = document.createElement('button'); b.className = 'chip'; b.textContent = l[1]; b.setAttribute('data-l', l[0]);
-  b.onclick = function(){ level = l[0]; save('level', level); markChips(); newRound(); };
-  $('chips').appendChild(b);
+/* ---------- speech ---------- */
+var NUM = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen'];
+function say(text, done){
+  try {
+    if (!window.speechSynthesis) { if (done) setTimeout(done, 1400); return; }
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.9;
+    if (done) u.onend = done;
+    speechSynthesis.speak(u);
+  } catch(e){ if (done) setTimeout(done, 1400); }
+}
+function words(f){ return NUM[f[0]] + ' take away ' + NUM[f[1]] + ' is ' + NUM[f[0] - f[1]]; }
+
+/* ---------- Say them (chant and cover) ---------- */
+var lset = load('lset', 9), cover = 0, peek = {};
+SETS.forEach(function(b){
+  var c = document.createElement('button'); c.className = 'chip'; c.textContent = '−' + b; c.setAttribute('data-s', b);
+  c.onclick = function(){ lset = b; save('lset', b); cover = 0; peek = {}; drawList(); };
+  $('lsets').appendChild(c);
 });
-function markChips(){ [].forEach.call($('chips').querySelectorAll('.chip'), function(b){ b.setAttribute('aria-pressed', +b.getAttribute('data-l') === level ? 'true' : 'false'); }); }
-
-/* ---------- ten frames ---------- */
-// a = starting number (11–18); goneOnes / goneTen = how many crossed out
-function framesSVG(a, goneOnes, goneTen, tappable){
-  var ones = a - 10, s = '', C = 38, X0 = 8, Y0 = 10;
-  function frame(x0, n, cls, gone, fromEnd, tag){
-    for (var r = 0; r < 2; r++) for (var c = 0; c < 5; c++){
-      var i = r*5 + c, x = x0 + c*C, y = Y0 + r*C;
-      s += '<rect class="cell2" x="'+x+'" y="'+y+'" width="'+C+'" height="'+C+'" rx="6"/>';
-      if (i < n){
-        var isGone = fromEnd ? i >= n - gone : i < gone;
-        s += '<g class="'+(tappable ? 'tap' : '')+'" data-t="'+tag+'" data-i="'+i+'"><circle class="'+cls+(isGone ? ' gone' : '')+'" cx="'+(x+C/2)+'" cy="'+(y+C/2)+'" r="13"/>';
-        if (isGone) s += '<path class="x" d="M'+(x+10)+' '+(y+10)+'L'+(x+C-10)+' '+(y+C-10)+'M'+(x+C-10)+' '+(y+10)+'L'+(x+10)+' '+(y+C-10)+'"/>';
-        s += '</g>';
-      }
-    }
-  }
-  frame(X0, 10, 'ten', goneTen, true, 'ten');
-  frame(X0 + 5*C + 22, ones, 'one', goneOnes, true, 'one');
-  s += '<text x="'+(X0+2.5*C)+'" y="'+(Y0+2*C+18)+'" text-anchor="middle" font-size="15">10</text>';
-  s += '<text x="'+(X0+7.5*C+22)+'" y="'+(Y0+2*C+18)+'" text-anchor="middle" font-size="15">'+ones+'</text>';
-  return s;
+function drawList(){
+  [].forEach.call($('lsets').querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', +c.getAttribute('data-s') === lset ? 'true' : 'false'); });
+  $('list').innerHTML = setOf(lset).map(function(f, i){
+    var hid = !peek[i] && (cover === 2 || (cover === 1 && i % 2 === 1));
+    return '<span id="r'+i+'a">' + f[0] + '</span><span>−</span><span>' + f[1] + '</span><span>=</span><span class="ans' + (hid ? ' cov' : '') + '" data-i="' + i + '" id="r'+i+'b">' + (f[0] - f[1]) + '</span>';
+  }).join('');
+  $('cover').textContent = cover === 0 ? 'Hide some' : cover === 1 ? 'Hide them all' : 'Show them all';
 }
-function lineSVG(a, b, stage){
-  var o = a - 10, r = b - o, ans = a - b, lo = ans - 1, hi = a + 1, W = 440, L = 20, R = W - 20;
-  function x(v){ return L + (v - lo) * (R - L) / (hi - lo); }
-  var s = '<line x1="'+L+'" x2="'+R+'" y1="62" y2="62"/>';
-  for (var v = lo; v <= hi; v++) s += '<line x1="'+x(v)+'" x2="'+x(v)+'" y1="56" y2="68"/><text x="'+x(v)+'" y="86" text-anchor="middle">'+v+'</text>';
-  if (stage >= 1) s += '<path class="j1" d="M'+x(a)+' 56 Q'+((x(a)+x(10))/2)+' 6 '+x(10)+' 56"/><text class="l1" x="'+((x(a)+x(10))/2)+'" y="24" text-anchor="middle">−'+o+'</text>';
-  if (stage >= 2) s += '<path class="j2" d="M'+x(10)+' 56 Q'+((x(10)+x(ans))/2)+' 16 '+x(ans)+' 56"/><text class="l2" x="'+((x(10)+x(ans))/2)+'" y="30" text-anchor="middle">−'+r+'</text>';
-  return s;
-}
-
-/* ---------- Learn ---------- */
-var EX = [[16,7],[14,8],[13,6],[15,9],[12,5]], lx = 0, ls = 0;
-EX.forEach(function(e, i){ var b = document.createElement('button'); b.className = 'chip'; b.textContent = e[0] + ' − ' + e[1]; b.onclick = function(){ lx = i; ls = 0; drawLearn(); }; $('lex').appendChild(b); });
-function drawLearn(){
-  var a = EX[lx][0], b = EX[lx][1], o = a - 10, r = b - o, ans = a - b;
-  [].forEach.call($('lex').children, function(c, i){ c.setAttribute('aria-pressed', i === lx ? 'true' : 'false'); });
-  var steps = [
-    { f:[0,0], say:'<b>' + a + '</b> is one full ten and <b>' + o + '</b> more. We need to take away <b>' + b + '</b>.' },
-    { f:[0,0], split:true, say:'Split the <b>' + b + '</b> into <b>' + o + '</b> and <span class="w">' + r + '</span>. Why ' + o + '? Because ' + a + ' has ' + o + ' ones!' },
-    { f:[o,0], split:true, line:1, say:'Take away the <b>' + o + '</b> ones. ' + a + ' − ' + o + ' = <b>10</b>. We\'re back to 10!' },
-    { f:[o,r], split:true, line:2, say:'Now take away the other <span class="w">' + r + '</span> from the ten. 10 − ' + r + ' = <b>' + ans + '</b>.' },
-    { f:[o,r], split:true, line:2, done:true, say:'So <b>' + a + ' − ' + b + ' = ' + ans + '</b>. Back to 10, then the rest!' }
-  ];
-  var st = steps[ls];
-  $('lq').textContent = a + ' − ' + b + (st.done ? ' = ' + ans : '');
-  $('lframes').innerHTML = framesSVG(a, st.f[0], st.f[1]);
-  $('lsplit').innerHTML = st.split ? '<div class="split">' + b + ' = <span>' + o + '</span> + <span class="w">' + r + '</span></div>' : '';
-  $('lsay').innerHTML = st.say;
-  vis($('lline'), !!st.line); if (st.line) $('lline').innerHTML = lineSVG(a, b, st.line);
-  $('lback').disabled = ls === 0;
-  $('lnext').textContent = st.done ? (lx < EX.length - 1 ? 'Next example ▶' : 'Let\'s play ▶') : 'Next step ▶';
-}
-$('lnext').onclick = function(){
-  if (ls < 4) ls++;
-  else if (lx < EX.length - 1) { lx++; ls = 0; }
-  else { show('play'); return; }
-  drawLearn();
+$('list').addEventListener('click', function(e){ var i = e.target.getAttribute('data-i'); if (i !== null && e.target.classList.contains('cov')){ peek[i] = 1; drawList(); } });
+$('cover').onclick = function(){ cover = (cover + 1) % 3; peek = {}; drawList(); };
+$('sayAll').onclick = function(){
+  try { speechSynthesis.cancel(); } catch(e){}
+  var L = setOf(lset), i = 0;
+  (function step(){
+    [].forEach.call($('list').querySelectorAll('.row-on'), function(x){ x.classList.remove('row-on'); });
+    if (i >= L.length) return;
+    ['a','b'].forEach(function(s){ var el = $('r' + i + s); if (el) el.classList.add('row-on'); });
+    var f = L[i++]; say(words(f), function(){ setTimeout(step, 350); });
+  })();
 };
-$('lback').onclick = function(){ if (ls > 0) ls--; drawLearn(); };
 
-/* ---------- questions ---------- */
-// each question: {text, ans, steps?:[{text, ans}], fact:[a,b], frames:bool, clues:[...]}
-function cluesFor(a, b){
-  var o = a - 10, r = b - o, ans = a - b;
-  return [
-    'Get back to <b>10</b> first. ' + a + ' has <b>' + o + '</b> ones, so ' + a + ' − ' + o + ' = 10.',
-    'Split <b>' + b + '</b> into ' + o + ' and <b>' + r + '</b>. You\'ve taken ' + o + '. Now take <b>' + r + '</b> from 10.<div class="big">10 − ' + r + ' = ?</div>',
-    'Look:<svg class="frames" viewBox="0 0 420 110">' + framesSVG(a, o, r) + '</svg>'
-  ];
-}
+/* ---------- Play: quick recall, answer shown if she has to stop and think ---------- */
+var PLAYS = [['mix','Mixed']].concat(SETS.map(function(b){ return [b, '−' + b]; }));
+PLAYS.forEach(function(p){
+  var c = document.createElement('button'); c.className = 'chip'; c.textContent = p[1]; c.setAttribute('data-l', p[0]);
+  c.onclick = function(){ set = p[0]; save('set', set); markChips(); newRound(); };
+  $('chips').appendChild(c);
+});
+function markChips(){ [].forEach.call($('chips').querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-l') === String(set) ? 'true' : 'false'); }); }
+function pool(){ return set === 'mix' ? ALL : setOf(+set); }
+
 var comeBack = [], qn = 0;
 function pickFact(avoid){
   qn++;
-  for (var i = 0; i < comeBack.length; i++) if (comeBack[i].at <= qn) return comeBack.splice(i,1)[0].f;
-  var list = ALL.filter(function(p){ return key(p[0],p[1]) !== avoid; });
-  var w = list.map(function(p){ var f = facts[key(p[0],p[1])]; return f && f.c >= 3 ? 1 : 4 - Math.min(2, f ? f.c : 0); });
-  var t = w.reduce(function(s,x){ return s + x; }, 0), r = Math.random() * t;
-  for (var j = 0; j < list.length; j++){ r -= w[j]; if (r <= 0) return list[j]; }
-  return list[0];
-}
-function makeQ(){
-  if (level === 1){
-    var b = rnd(1,9);
-    return Math.random() < 0.5 ? { text: '10 − ' + b, ans: 10 - b, id: 'b' + b, clues: ['Bonds to 10: ' + b + ' and <b>?</b> make 10. Count up from ' + b + ' to 10.'] }
-                               : { text: b + ' + ? = 10', ans: 10 - b, id: 'p' + b, clues: ['Count on from ' + b + ' to 10 on your fingers.'] };
-  }
-  if (level === 2){
-    if (Math.random() < 0.5){ var o = rnd(1,8); return { text: (10 + o) + ' − ' + o, ans: 10, id: 't' + o, clues: ['Take away all the ones. What\'s left is the ten!'] }; }
-    var n = rnd(1,9); return { text: '10 − ' + n, ans: 10 - n, id: 'b' + n, clues: ['Bonds to 10: ' + n + ' and <b>?</b> make 10.'] };
-  }
-  var f = pickFact(cur && cur.id), a = f[0], bb = f[1], oo = a - 10, rr = bb - oo;
-  var q = { text: a + ' − ' + bb, ans: a - bb, id: key(a,bb), fact: f, clues: cluesFor(a, bb), frames: level === 4 };
-  if (level === 3) q.steps = [
-    { label: 'Split it: <b>' + bb + ' = ' + oo + ' + ?</b>', ans: rr },
-    { label: 'Back to 10: <b>' + a + ' − ' + oo + ' = ?</b>', ans: 10 },
-    { label: 'The rest: <b>10 − ' + rr + ' = ?</b>', ans: a - bb }
-  ];
-  return q;
+  for (var i = 0; i < comeBack.length; i++) if (comeBack[i].at <= qn && key(comeBack[i].f) !== avoid) return comeBack.splice(i,1)[0].f;
+  var P = pool().filter(function(f){ return key(f) !== avoid; });
+  if (!P.length) P = pool();
+  var learning = P.filter(function(f){ var s = facts[key(f)]; return s && s.seen && s.box < GOLD; });
+  var fresh = P.filter(function(f){ var s = facts[key(f)]; return !s || !s.seen; });
+  var known = P.filter(function(f){ var s = facts[key(f)]; return s && s.box >= GOLD; });
+  // only a few new facts at a time: add one when fewer than NEW_AT_ONCE are being learned
+  if (fresh.length && learning.length < NEW_AT_ONCE) return fresh[rnd(fresh.length)];
+  var r = Math.random();
+  if (learning.length && (r < 0.7 || !known.length)) return learning[rnd(learning.length)];
+  if (known.length) return known[rnd(known.length)];
+  return P[rnd(P.length)];
 }
 
-/* ---------- play ---------- */
-var cur = null, si = 0, entry = '', tries = 0, clueShown = 0, usedClue = false, done = 0, needed = [], timers = [], gone = {one:0, ten:0};
-function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
-function armTimers(){
-  clearTimers();
-  if (level === 5 || level === 4){
-    timers.push(setTimeout(function(){ if (clueShown === 0) $('clueBtn').hidden = false; }, CLUE_BUTTON_AFTER));
-    timers.push(setTimeout(function(){ if (clueShown === 0) showClue(); }, CLUE_OPEN_AFTER));
-  } else $('clueBtn').hidden = false;
+var cur = null, entry = '', shown = false, isNew = false, t0 = 0, timer = null, done = 0, missed = [], quickN = 0, promoted = {};
+function stopTimer(){ clearTimeout(timer); timer = null; }
+function startBar(ms){
+  var bar = $('bar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
+  void bar.offsetWidth; bar.style.transition = 'transform ' + ms + 'ms linear'; bar.style.transform = 'scaleX(0)';
 }
 function drawDots(){ var h = ''; for (var i = 0; i < ROUND; i++) h += '<i class="' + (i < done ? 'dn' : i === done ? 'now' : '') + '"></i>'; $('dots').innerHTML = h; }
-function drawFrames(){
-  if (!cur.frames){ vis($('frames'), false); return; }
-  vis($('frames'), true);
-  $('frames').innerHTML = framesSVG(cur.fact[0], gone.one, gone.ten, true);
+function showAnswer(why){
+  shown = true; stopTimer();
+  $('abox').className = 'abox show'; $('abox').textContent = cur[0] - cur[1];
+  $('msg').className = 'msg try'; $('msg').textContent = why;
+  say(words(cur));
+  setTimeout(function(){ if (shown && !entry){ $('abox').className = 'abox'; $('abox').textContent = ''; $('msg').textContent = 'Now you type it.'; } }, 2200);
 }
-$('frames').addEventListener('click', function(e){
-  var g = e.target.closest && e.target.closest('[data-t]'); if (!g) return;
-  var t = g.getAttribute('data-t'), max = t === 'one' ? cur.fact[0] - 10 : 10;
-  // tapping crosses out the next dot from the end (or un-crosses if all are gone)
-  gone[t] = gone[t] >= max ? 0 : gone[t] + 1;
-  drawFrames(); nudge();
-});
 function next(){
-  cur = makeQ(); si = 0; entry = ''; tries = 0; clueShown = 0; usedClue = false; gone = {one:0, ten:0};
-  $('q').textContent = cur.text + (cur.steps ? '' : ' = ?');
-  $('step').innerHTML = cur.steps ? cur.steps[0].label : (cur.frames ? 'Tap the dots to cross them out.' : '');
+  stopTimer();
+  cur = pickFact(cur && key(cur)); entry = ''; shown = false;
+  var s = st(cur); isNew = !s.seen;
+  $('q').textContent = cur[0] + ' − ' + cur[1] + ' = ?';
   $('abox').textContent = ''; $('abox').className = 'abox'; $('msg').textContent = ''; $('msg').className = 'msg';
-  $('clues').innerHTML = ''; $('clueBtn').hidden = true; $('clueBtnText').textContent = 'Need a clue?';
-  drawFrames(); drawDots(); armTimers();
+  drawDots();
+  if (isNew){
+    // a brand-new fact: show it first, say it, then she types it
+    $('step').innerHTML = '<span class="newtag">New fact</span>';
+    $('timer').style.visibility = 'hidden';
+    $('q').textContent = cur[0] + ' − ' + cur[1] + ' = ' + (cur[0] - cur[1]);
+    say(words(cur));
+    $('msg').textContent = 'Say it out loud, then type the answer.';
+    shown = true;
+    return;
+  }
+  $('step').innerHTML = '';
+  $('timer').style.visibility = 'visible';
+  t0 = Date.now(); startBar(WAIT);
+  timer = setTimeout(function(){ if (!entry) showAnswer('Here it is: say it out loud.'); }, WAIT);
 }
-function want(){ return cur.steps ? cur.steps[si].ans : cur.ans; }
-function nudge(){ if (clueShown === 0 && (level >= 4)) armTimers(); }
-function showClue(){
-  if (clueShown >= cur.clues.length) return;
-  var d = document.createElement('div'); d.className = 'clue'; d.innerHTML = cur.clues[clueShown];
-  $('clues').appendChild(d); $('clueArea').scrollTop = 1e6;
-  clueShown++; usedClue = true;
-  $('clueBtn').hidden = clueShown >= cur.clues.length; $('clueBtnText').textContent = 'Another clue';
-  clearTimers();
-}
-$('clueBtn').onclick = showClue;
-function type(d){ if (entry.length >= 2) return; entry += d; $('abox').textContent = entry; nudge(); if (String(want()).length === entry.length) check(); }
-function del(){ entry = entry.slice(0,-1); $('abox').textContent = entry; }
+function type(d){ if (entry.length >= 1) return; entry = d; $('abox').className = 'abox'; $('abox').textContent = entry; check(); }
 function check(){
-  if (!entry) return;
-  if (+entry === want()){
-    $('abox').className = 'abox ok';
-    if (cur.steps && si < cur.steps.length - 1){
-      $('msg').className = 'msg good'; $('msg').textContent = 'Yes!';
-      setTimeout(function(){ si++; entry = ''; $('abox').textContent = ''; $('abox').className = 'abox'; $('msg').textContent = ''; $('step').innerHTML = cur.steps[si].label; }, 700);
-      return;
+  var s = st(cur), ans = cur[0] - cur[1];
+  if (+entry === ans){
+    stopTimer();
+    $('abox').className = 'abox ok'; $('abox').textContent = ans;
+    var quick = !shown && Date.now() - t0 <= WAIT, k = key(cur);
+    if (isNew){ s.seen = 1; s.box = 0; s.miss = false; comeBack.push({f: cur, at: qn + 2}); $('msg').className = 'msg good'; $('msg').textContent = 'Good. You\'ll see it again soon.'; }
+    else if (quick){
+      if (!promoted[k]){ s.box = Math.min(GOLD + 1, s.box + 1); promoted[k] = 1; }
+      s.miss = false; quickN++; stars++; save('stars', stars); $('starN').textContent = stars;
+      $('msg').className = 'msg good'; $('msg').textContent = '⚡ ' + cur[0] + ' − ' + cur[1] + ' = ' + ans + (s.box === GOLD && promoted[k] ? '  Gold!' : '');
+    } else {
+      $('msg').className = 'msg good'; $('msg').textContent = cur[0] + ' − ' + cur[1] + ' = ' + ans + '. Again soon!';
+      comeBack.push({f: cur, at: qn + 2}); comeBack.push({f: cur, at: qn + 5});
     }
-    var clean = tries === 0 && !usedClue;
-    if (cur.fact){
-      var f = rec(cur.fact[0], cur.fact[1]);
-      if (level >= 4){ if (clean) f.c++; else { f.h++; if (needed.indexOf(cur.id) < 0) needed.push(cur.id); comeBack.push({f: cur.fact, at: qn + 3}); } }
-      f.r++; save('facts', facts);
-    }
-    if (clean){ stars++; save('stars', stars); $('starN').textContent = stars; }
-    $('msg').className = 'msg good'; $('msg').textContent = cur.text + ' = ' + cur.ans + (clean ? ' ⭐' : ' ✓');
-    if (cur.steps) $('step').innerHTML = '<b>' + cur.text + ' = ' + cur.ans + '</b>';
-    clearTimers(); done++;
-    setTimeout(function(){ if (done >= ROUND) finish(); else next(); }, clean ? 1000 : 1700);
+    save('rote', facts); done++;
+    $('timer').style.visibility = 'hidden';
+    setTimeout(function(){ if (done >= ROUND) finish(); else next(); }, quick ? 800 : 1500);
   } else {
-    tries++;
     $('abox').className = 'abox shake';
-    $('msg').className = 'msg try';
-    setTimeout(function(){ entry = ''; $('abox').textContent = ''; $('abox').className = 'abox'; }, 350);
-    if (tries === 1){ $('msg').textContent = 'Not quite. Here’s a clue.'; if (clueShown === 0) showClue(); }
-    else if (tries === 2 && clueShown < cur.clues.length){ $('msg').textContent = 'Nearly there. Another clue.'; showClue(); }
-    else if (tries >= 3){
-      if (!$('clues').querySelector('.reveal')){
-        var r = document.createElement('div'); r.className = 'reveal';
-        r.innerHTML = 'The answer is <b>' + want() + '</b>. Type it in, and we\'ll see this one again soon.';
-        $('clues').appendChild(r); $('clueArea').scrollTop = 1e6;
-      }
-      $('msg').textContent = '';
-    } else $('msg').textContent = 'Try again.';
+    s.box = Math.min(s.box, 1); s.miss = true; save('rote', facts);
+    if (missed.indexOf(key(cur)) < 0) missed.push(key(cur));
+    setTimeout(function(){ entry = ''; showAnswer('It\'s ' + ans + '. Say it: ' + cur[0] + ' − ' + cur[1] + ' = ' + ans + '.'); }, 350);
   }
 }
+// every answer is 2–9, so one key press answers
 function finish(){
-  clearTimers();
+  stopTimer();
   $('play').hidden = true; $('end').hidden = false; document.body.classList.remove('playing');
-  $('endStars').textContent = 'You have ' + stars + ' stars.';
-  $('endAgain').innerHTML = needed.length ? '<p>These needed a clue. They\'ll come up more often:</p><div class="again">' + needed.map(function(k){ return '<span>' + k.replace('−',' − ') + '</span>'; }).join('') + '</div>'
-    : (level >= 4 ? '<p>No clues needed! 🌟</p>' : (level < 5 ? '<p>Ready for the next step? 🌟</p>' : ''));
+  var g = ALL.filter(function(f){ var s = facts[key(f)]; return s && s.box >= GOLD; }).length;
+  $('endStars').innerHTML = '⚡ ' + quickN + ' quick answers. <b>' + g + ' of 36</b> facts are gold.';
+  $('endAgain').innerHTML = missed.length ? '<p>Say these out loud three times:</p><div class="again">' + missed.map(function(k){ var p = k.split('−'); return '<span>' + p[0] + ' − ' + p[1] + ' = ' + (p[0] - p[1]) + '</span>'; }).join('') + '</div>' : '<p>No misses! 🌟</p>';
 }
-function newRound(){ done = 0; needed = []; comeBack = []; show('play'); next(); }
+function newRound(){ done = 0; missed = []; comeBack = []; quickN = 0; promoted = {}; cur = null; show('play'); }
 $('again').onclick = newRound;
 $('seeFacts').onclick = function(){ show('facts'); };
 
-/* keypad */
-[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].forEach(function(k){
-  var b = document.createElement('button'); b.className = 'key' + (k === '✓' ? ' go' : k === '⌫' ? ' del' : ''); b.textContent = k;
-  b.onclick = function(){ if (k === '⌫') del(); else if (k === '✓') check(); else type(String(k)); };
+[1,2,3,4,5,6,7,8,9,'',0,''].forEach(function(k){
+  var b = document.createElement('button'); b.className = 'key'; b.textContent = k;
+  if (k === '') { b.style.visibility = 'hidden'; b.tabIndex = -1; }
+  else b.onclick = function(){ type(String(k)); };
   $('pad').appendChild(b);
 });
 document.addEventListener('keydown', function(e){
   if ($('play').hidden) return;
-  if (/^[0-9]$/.test(e.key)) type(e.key); else if (e.key === 'Backspace') del(); else if (e.key === 'Enter') check();
+  if (/^[0-9]$/.test(e.key)) type(e.key);
 });
 
 /* ---------- my facts ---------- */
@@ -482,34 +420,34 @@ function drawGrid(){
     h += '<div class="h">' + a + '</div>';
     for (b = 2; b <= 9; b++){
       if (b <= a - 10){ h += '<div></div>'; continue; }
-      var f = facts[key(a,b)], cls = !f ? '' : f.c >= 3 ? 'k' : f.h > f.c ? 'h2' : f.c > 0 ? 'p' : '';
+      var s = facts[key([a,b])], cls = !s || !s.seen ? '' : s.box >= GOLD ? 'k' : s.miss ? 'h2' : 'p';
       h += '<div class="cell ' + cls + '">' + (a - b) + '</div>';
     }
   }
   $('grid').style.gridTemplateColumns = 'auto repeat(8,1fr)';
   $('grid').innerHTML = h;
 }
-$('reset').onclick = function(){ facts = {}; save('facts', facts); drawGrid(); };
+$('reset').onclick = function(){ facts = {}; save('rote', facts); drawGrid(); };
 
 /* ---------- tabs ---------- */
 function show(which){
-  clearTimers();
+  stopTimer();
   ['learn','play','end','facts'].forEach(function(s){ $(s).hidden = s !== which; });
   $('levels-wrap').hidden = !(which === 'play' || which === 'end');
   $('tabLearn').setAttribute('aria-current', which === 'learn' ? 'page' : 'false');
   $('tabPlay').setAttribute('aria-current', which === 'play' || which === 'end' ? 'page' : 'false');
   $('tabFacts').setAttribute('aria-current', which === 'facts' ? 'page' : 'false');
   document.body.classList.toggle('playing', which === 'play');
-  if (which === 'learn') drawLearn();
+  if (which === 'learn') drawList();
   if (which === 'facts') drawGrid();
-  if (which === 'play' && !cur) next(); else if (which === 'play') armTimers();
+  if (which === 'play') next();
 }
 $('tabLearn').onclick = function(){ show('learn'); };
-$('tabPlay').onclick = function(){ show('play'); };
+$('tabPlay').onclick = function(){ if (done >= ROUND) newRound(); else show('play'); };
 $('tabFacts').onclick = function(){ show('facts'); };
 markChips();
-show(load('seenLearn', false) ? 'play' : 'learn');
-save('seenLearn', true);
+show(load('seenRote', false) ? 'play' : 'learn');
+save('seenRote', true);
 })();
 </script>
 <script src="../../../assets/back.js"></script>
