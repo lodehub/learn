@@ -131,6 +131,37 @@ svg.mx{display:block;height:auto;margin:0 auto;overflow:visible;user-select:none
 .note{color:var(--muted);font-size:.95rem;margin:14px 0 0}
 .reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.9rem;cursor:pointer;margin-top:10px}
 
+/* the whole piano: one big staff over the keys (drawn by great()) */
+.wrap{max-width:820px}
+.strip{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:4px -6px 0;padding:0 6px}
+.strip svg{display:block;margin:0 auto}
+.stripbox{position:relative}
+.pin{position:absolute;left:-6px;top:0;width:64px;padding-left:6px;pointer-events:none;background:linear-gradient(90deg,var(--card) 80%,transparent)}
+.pin svg{display:block}
+.gs{user-select:none;-webkit-user-select:none}
+.gs .ln{stroke:var(--ink);stroke-width:1.3}
+.gs .mid{stroke:var(--warm);stroke-width:2;stroke-dasharray:6 5}
+.gs .clef{fill:var(--ink);font-family:"Apple Symbols","Noto Music","Segoe UI Symbol","Bravura Text",serif}
+.gs .nt ellipse{fill:none;stroke:var(--ink);stroke-width:2.4}
+.gs .nt line{stroke:var(--ink);stroke-width:1.3}
+.gs .nt.dim{opacity:.22}
+.gs .nt.on ellipse{stroke:var(--accent);stroke-width:2.8}
+.gs .nt.lit ellipse{stroke:var(--warm);stroke-width:3.4}
+.gs .wk{fill:#fff;stroke:#39425e;stroke-width:1.5;cursor:pointer}
+.gs .wk.set{fill:#d4ebfa}
+.gs .wk.lit{fill:#ffd9b8}
+.gs .wk.ok{fill:#bfe8c9}
+.gs .wk.no{fill:#ffd0d4}
+.gs .wk.show{fill:#e3d0fb;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{fill:#c9a6f5}}
+.gs .bk{fill:#15203b;pointer-events:none}
+.gs .kl{fill:#15203b;font-family:var(--font);font-weight:700;font-size:15px;pointer-events:none}
+.gs .kl.q{fill:#56637f}
+.gs .mcd{fill:var(--warm);pointer-events:none}
+.qstaff svg.gs{width:100%;max-width:250px}
+.cap{font-size:1rem;color:var(--muted);margin:8px 0 0}
+.cap b{color:var(--warm)}
+
 /* Play fits the screen on a phone */
 @media (max-width:699px){ .wrap{padding-bottom:70px} }
 body.playing #sets,body.playing .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px 0}
@@ -161,15 +192,17 @@ body.playing .kb{height:130px;margin-top:10px}
 
   <section id="learn" hidden>
     <div class="card">
-      <div class="lstaff" id="lstaff"></div>
-      <div class="kb" id="lkb"></div>
+      <div class="stripbox"><div class="strip" id="lstrip"></div><div class="pin" id="lpin" hidden></div></div>
+      <p class="cap" id="cap"></p>
       <div class="btns">
         <button class="btn primary" id="sayAll">🔊 Play and say them</button>
         <button class="btn" id="cover">Hide the names</button>
+        <button class="btn" id="apart">Pull them apart</button>
+        <button class="btn" id="walk">🎹 Walk up every note</button>
       </div>
       <div class="tip" id="tip"></div>
     </div>
-    <div class="howto"><b>Notes are like times tables: we learn them by heart.</b><br>1. Press <b>Play and say them</b>. Say each name out loud with the voice. Twice.<br>2. Press <b>Hide the names</b> and say them again. Tap a note to peek.<br>3. Then go to <b>Play</b>. Every day for 5 minutes beats one long go.</div>
+    <div class="howto"><b>Notes are like times tables: we learn them by heart.</b><br>1. Press <b>Play and say them</b>. Say each name out loud with the voice. Twice.<br>2. Press <b>Hide the names</b> and say them again. Tap a key to peek.<br>3. Then go to <b>Play</b>. Every day for 5 minutes beats one long go.</div>
   </section>
 
   <section id="play" hidden>
@@ -185,6 +218,7 @@ body.playing .kb{height:130px;margin-top:10px}
       <div class="msg" id="msg"></div>
     </div>
     <div class="kb" id="pkb"></div>
+    <div class="strip" id="pstrip"></div>
   </section>
 
   <section id="end" hidden>
@@ -232,7 +266,8 @@ var SETS = [
     tip:'<b>Treble clef = G clef.</b> Its curly middle wraps round the <b>G</b> line. <b>C</b> in the third space is one octave above Middle C.' },
   { id:'b2', label:'Bass low', clef:'bass', notes:['E3','D3','C3','B2','A2','G2'], lo:'G2', hi:'F3',
     tip:'<b>Bass clef = F clef.</b> Its two dots sit either side of the <b>F</b> line. <b>C</b> in the second space is one octave below Middle C.' },
-  { id:'all', label:'All mixed', clef:null, lo:'G2', hi:'A5' }
+  { id:'all', label:'All mixed', clef:null, lo:'G2', hi:'A5',
+    tip:'Every note from low <b>G</b> to high <b>A</b>. They go up one step at a time: line, space, line, space, from the bottom of the bass staff right to the top of the treble staff.' }
 ];
 var ALL = [];
 SETS.forEach(function(s){ if (s.notes) s.notes.forEach(function(p){ ALL.push({ id:s.clef[0] + p, clef:s.clef, p:p, set:s.id }); }); });
@@ -279,14 +314,66 @@ function keyboard(el, lo, hi, labels, onTap){
   el.classList.toggle('big', !!labels);
   el.onclick = onTap ? function(e){ var k = e.target.closest('.w'); if (k) onTap(k.getAttribute('data-p'), k); } : null;
 }
+/* great(): the bass and treble staffs as one ladder, with every note drawn straight above its key.
+   o = { lo, hi, kw (key width), kh, staff, keys, apart (pull the staffs apart, like real music),
+         notes:[{p, clef, cls, x}], keyCls:{G4:'set'}, keyLab:{G4:'G'}, width } */
+var LO = 'G2', HI = 'A5';
+function great(o){
+  var H = 6, d0 = M.dn(M.parse(o.lo || LO)), d1 = M.dn(M.parse(o.hi || HI)), n = d1 - d0 + 1, kw = o.kw || 30;
+  var X0 = o.staff ? 58 : 2, gap = o.apart ? 36 : 0, T = 18;
+  var W = o.width || X0 + n * kw + 6;
+  function yT(d){ return T + (42 - d) * H; }
+  function yB(d){ return yT(d) + gap; }
+  function kx(p){ return X0 + (M.dn(M.parse(p)) - d0 + 0.5) * kw; }
+  var s = '', k, top = 0;
+  if (o.staff) {
+    for (k = 30; k <= 38; k += 2) s += '<line class="ln" x1="8" x2="' + (W - 4) + '" y1="' + yT(k) + '" y2="' + yT(k) + '"/>';
+    for (k = 18; k <= 26; k += 2) s += '<line class="ln" x1="8" x2="' + (W - 4) + '" y1="' + yB(k) + '" y2="' + yB(k) + '"/>';
+    s += '<line class="ln" x1="8" x2="8" y1="' + yT(38) + '" y2="' + yB(18) + '"/>' + (o.pin ? '' : '<line class="ln" x1="' + (W - 4) + '" x2="' + (W - 4) + '" y1="' + yT(38) + '" y2="' + yB(18) + '"/>');
+    if (!o.apart && !o.pin) s += '<line class="mid" x1="' + (X0 - 8) + '" x2="' + (W - 8) + '" y1="' + yT(28) + '" y2="' + yT(28) + '"/>';
+    s += '<text class="clef" x="14" y="' + (yT(32) + 4) + '" font-size="88">𝄞</text>';
+    s += '<text class="clef" x="16" y="' + (yB(20) + 3) + '" font-size="60">𝄢</text>';
+    (o.notes || []).forEach(function(nt){
+      var d = M.dn(M.parse(nt.p)), x = nt.x != null ? nt.x : kx(nt.p), bass = nt.clef === 'bass', yy = bass ? yB(d) : yT(d), g = '', led = [];
+      if (bass) { for (k = 28; k <= d; k += 2) led.push(yB(k)); }
+      else { for (k = 28; k >= d; k -= 2) led.push(yT(k)); for (k = 40; k <= d; k += 2) led.push(yT(k)); }
+      led.forEach(function(ly){ g += '<line x1="' + (x - 13) + '" x2="' + (x + 13) + '" y1="' + ly + '" y2="' + ly + '"/>'; });
+      g += '<ellipse cx="' + x + '" cy="' + yy + '" rx="8.2" ry="5.4" transform="rotate(-20 ' + x + ' ' + yy + ')"/>';
+      s += '<g class="nt ' + (nt.cls || '') + '">' + g + '</g>';
+    });
+    top = yB(18) + 26;
+  }
+  if (o.keys) {
+    var kh = o.kh || 118, bh = Math.round(kh * 0.6), i;
+    for (i = 0; i < n; i++) {
+      var q = M.fromDn(d0 + i, 0), code = LET[q.l] + q.o, x = X0 + i * kw;
+      s += '<rect class="wk ' + ((o.keyCls || {})[code] || '') + '" data-p="' + code + '" x="' + x + '" y="' + top + '" width="' + kw + '" height="' + kh + '" rx="4"/>';
+      var lab = (o.keyLab || {})[code];
+      if (lab) s += '<text class="kl' + (lab === '?' ? ' q' : '') + '" x="' + (x + kw / 2) + '" y="' + (top + kh - 22) + '" text-anchor="middle">' + lab + '</text>';
+      if (code === 'C4') s += '<circle class="mcd" cx="' + (x + kw / 2) + '" cy="' + (top + kh - 9) + '" r="3.5"/>';
+    }
+    for (i = 0; i < n - 1; i++) {
+      var l = M.fromDn(d0 + i, 0).l; if (l === 2 || l === 6) continue;
+      s += '<rect class="bk" x="' + (X0 + (i + 1) * kw - kw * 0.3) + '" y="' + top + '" width="' + (kw * 0.6) + '" height="' + bh + '" rx="3"/>';
+    }
+    top += kh + 2;
+  }
+  var Hh = o.keys ? top : yB(18) + 24;
+  return '<svg class="gs" viewBox="0 0 ' + W + ' ' + Hh + '"' + (o.width ? '' : ' width="' + W + '"') + ' role="img" aria-label="' + (o.label || 'piano notes') + '">' + s + '</svg>';
+}
+function centreOn(el, ps, kw, X0){
+  var d0 = M.dn(M.parse(LO)), xs = ps.map(function(p){ return X0 + (M.dn(M.parse(p)) - d0 + 0.5) * kw; });
+  var mid = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+  el.scrollLeft = Math.max(0, mid - el.clientWidth / 2);
+}
 function keyEl(el, p){ return el.querySelector('[data-p="' + p + '"]'); }
-function clearKeys(el){ [].forEach.call(el.querySelectorAll('.w'), function(k){ k.classList.remove('lit','ok','show','no'); }); }
+function clearKeys(el){ [].forEach.call(el.querySelectorAll('.w, .wk'), function(k){ k.classList.remove('lit','ok','show','no'); }); }
 
 /* ---------- set chips (shared by Say them and Play) ---------- */
 function drawSets(){
   var visible = !$('learn').hidden || !$('play').hidden;
   $('sets').hidden = !visible;
-  var list = $('learn').hidden ? SETS : SETS.filter(function(s){ return s.id !== 'all'; });
+  var list = SETS;
   $('sets').innerHTML = '<span>Notes:</span>' + list.map(function(s){
     return '<button class="chip" data-s="' + s.id + '" aria-pressed="' + (s.id === cur.id) + '">' + s.label + '</button>';
   }).join('');
@@ -300,34 +387,61 @@ $('sets').onclick = function(e){
 };
 
 /* ---------- Say them ---------- */
-var hide = false, peek = {}, lit = -1, sayRun = 0;
-function drawLearn(){
-  if (cur.id === 'all') { cur = SETS[0]; drawSets(); }
-  var items = cur.notes.map(function(p, i){
-    return { p:p, d:'w', id:i, cls: i === lit ? 'lit' : '', txt: hide && !peek[i] ? '?' : words(p).replace('Middle ', 'Mid ') };
+var hide = false, peek = {}, lit = null, sayRun = 0, apart = load('apart', false), walking = false;
+function learnList(){
+  if (cur.id !== 'all') return cur.notes.slice();
+  var seen = {}, out = [];
+  ALL.forEach(function(n){ if (!seen[n.p]) { seen[n.p] = 1; out.push(n.p); } });
+  return out.sort(function(x, y){ return M.dn(M.parse(x)) - M.dn(M.parse(y)); });
+}
+function drawLearn(keepScroll){
+  var L = learnList(), inSet = {}, keyCls = {}, keyLab = {};
+  L.forEach(function(p){ inSet[p] = 1; keyCls[p] = 'set'; keyLab[p] = hide && !peek[p] ? '?' : letter(p); });
+  if (lit) keyCls[lit] = 'lit';
+  var notes = ALL.map(function(n){
+    var on = walking ? n.p === lit : inSet[n.p] && (cur.id === 'all' || n.clef === cur.clef);
+    return { p:n.p, clef:n.clef, cls: n.p === lit && on ? 'lit' : on ? 'on' : 'dim' };
   });
-  $('lstaff').innerHTML = M.staff({ clef:cur.clef, items:items, minWidth:300, label:'the notes in this set' });
-  keyboard($('lkb'), cur.lo, cur.hi, false, function(p){ sound(p); });
-  cur.notes.forEach(function(p, i){ var k = keyEl($('lkb'), p); if (k && i === lit) k.classList.add('lit'); });
+  var el = $('lstrip'), sl = el.scrollLeft;
+  el.innerHTML = great({ staff:true, keys:true, apart:apart, kw:30, notes:notes, keyCls:keyCls, keyLab:keyLab, label:'the bass and treble staffs over the piano keys' });
+  if (keepScroll) el.scrollLeft = sl; else centreOn(el, L, 30, 58);
+  $('lpin').innerHTML = great({ staff:true, pin:true, apart:apart, width:58, notes:[] }).replace('<svg ', '<svg width="58" ');
+  pinShow();
   $('tip').innerHTML = cur.tip;
   $('cover').textContent = hide ? 'Show the names' : 'Hide the names';
+  $('apart').textContent = apart ? 'Push them together' : 'Pull them apart';
+  $('cap').innerHTML = apart
+    ? 'This is how it looks in your music: the two staffs pulled apart. <b>Middle C</b> gets its own little line, under the treble staff or over the bass staff. <b>Same key!</b>'
+    : 'The bass staff and the treble staff are <b>one big ladder</b>. <b>Middle C</b> is the dotted line in between. Each note sits right above its key.';
 }
-$('lstaff').onclick = function(e){
-  var g = e.target.closest('[data-id]'); if (!g) return;
-  var i = +g.getAttribute('data-id'), p = cur.notes[i];
-  peek[i] = 1; lit = i; drawLearn(); sound(p); say(words(p));
+function pinShow(){ $('lpin').hidden = $('lstrip').scrollLeft < 8; }
+$('lstrip').addEventListener('scroll', pinShow);
+$('lstrip').onclick = function(e){
+  var k = e.target.closest('[data-p]'); if (!k) return;
+  var p = k.getAttribute('data-p');
+  peek[p] = 1; lit = p; drawLearn(true); sound(p); say(words(p));
 };
-$('cover').onclick = function(){ hide = !hide; peek = {}; lit = -1; drawLearn(); };
-$('sayAll').onclick = function(){
+$('cover').onclick = function(){ hide = !hide; peek = {}; lit = null; drawLearn(true); };
+$('apart').onclick = function(){ apart = !apart; save('apart', apart); drawLearn(true); };
+function run(list, speak){
   try { speechSynthesis.cancel(); } catch(e){}
-  var run = ++sayRun, i = 0, L = cur.notes;
+  var me = ++sayRun, i = 0;
+  walking = !speak;
   (function step(){
-    if (run !== sayRun || $('learn').hidden) return;
-    if (i >= L.length) { lit = -1; drawLearn(); return; }
-    lit = i; drawLearn(); sound(L[i]);
-    var p = L[i]; i++;
-    setTimeout(function(){ say(words(p), function(){ setTimeout(step, 350); }); }, 450);
+    if (me !== sayRun || $('learn').hidden) return;
+    if (i >= list.length) { lit = null; walking = false; drawLearn(true); return; }
+    var p = list[i++]; lit = p; drawLearn(true); sound(p);
+    var el = $('lstrip'), d0 = M.dn(M.parse(LO)), x = 58 + (M.dn(M.parse(p)) - d0 + 0.5) * 30;
+    if (x < el.scrollLeft + 40 || x > el.scrollLeft + el.clientWidth - 40) el.scrollLeft = x - el.clientWidth / 2;
+    if (speak) setTimeout(function(){ say(words(p), function(){ setTimeout(step, 350); }); }, 450);
+    else setTimeout(step, 520);
   })();
+}
+$('sayAll').onclick = function(){ run(learnList(), true); };
+$('walk').onclick = function(){
+  var out = [], d0 = M.dn(M.parse(LO)), d1 = M.dn(M.parse(HI));
+  for (var d = d0; d <= d1; d++){ var q = M.fromDn(d, 0); out.push(LET[q.l] + q.o); }
+  run(out, false);
 };
 
 /* ---------- Play ---------- */
@@ -360,17 +474,24 @@ function next(){
   var n = pick(); round.last = n; round.count[n.id] = (round.count[n.id] || 0) + 1;
   q = { n:n, t0:Date.now(), helped:false, done:false };
   drawDots();
-  $('qstaff').innerHTML = oneNote(n.clef, n.p);
+  $('qstaff').innerHTML = great({ staff:true, apart:true, width:230, notes:[{ p:n.p, clef:n.clef, x:150 }], label:'a note on the piano staffs' });
   $('abox').className = 'abox'; $('abox').textContent = '';
   $('msg').className = 'msg'; $('msg').textContent = '';
+  $('pkb').hidden = mode !== 'name'; $('pstrip').hidden = mode === 'name';
   if (mode === 'name') keyboard($('pkb'), 'C4', 'B4', true, answer);
-  else keyboard($('pkb'), cur.lo, cur.hi, false, answer);
+  else {
+    var el = $('pstrip'), sl = el.scrollLeft, fresh = !el.firstChild;
+    var kw = Math.max(20, Math.floor((el.clientWidth - 8) / 23));
+    el.innerHTML = great({ keys:true, kw:kw, kh:130, label:'the piano: tap the key' });
+    if (fresh) centreOn(el, ['C4'], kw, 2); else el.scrollLeft = sl;
+    el.onclick = function(e){ var k = e.target.closest('[data-p]'); if (k) answer(k.getAttribute('data-p'), k); };
+  }
   var bar = $('bar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
   void bar.offsetWidth;
   bar.style.transition = 'transform ' + WAIT + 'ms linear'; bar.style.transform = 'scaleX(0)';
   timerT = setTimeout(function(){ if (!q.done && !q.helped) help('Here it is:'); }, WAIT);
 }
-function target(){ return mode === 'name' ? keyEl($('pkb'), letter(q.n.p) + '4') : keyEl($('pkb'), q.n.p); }
+function target(){ return mode === 'name' ? keyEl($('pkb'), letter(q.n.p) + '4') : keyEl($('pstrip'), q.n.p); }
 function right(p){ return mode === 'name' ? letter(p) === letter(q.n.p) : p === q.n.p; }
 function help(text){
   q.helped = true;
@@ -380,6 +501,8 @@ function help(text){
   $('abox').className = 'abox show'; $('abox').textContent = letter(q.n.p);
   $('msg').className = 'msg try'; $('msg').textContent = text + ' ' + words(q.n.p) + '. Tap it.';
   var k = target(); if (k) k.classList.add('show');
+  if (k && mode !== 'name') { var el = $('pstrip'), x = +k.getAttribute('x'), w = +k.getAttribute('width');
+    if (x < el.scrollLeft || x + w > el.scrollLeft + el.clientWidth) el.scrollLeft = x + w / 2 - el.clientWidth / 2; }
   sound(q.n.p); say(words(q.n.p));
 }
 function answer(p, k){
@@ -399,7 +522,7 @@ function answer(p, k){
     stars++; round.stars++; save('stars', stars); $('starN').textContent = stars;
   }
   save('notes', data);
-  clearKeys($('pkb')); k.classList.add('ok');
+  clearKeys($('pkb')); clearKeys($('pstrip')); k.classList.add('ok');
   $('abox').className = 'abox ok'; $('abox').textContent = letter(q.n.p);
   $('msg').className = 'msg good';
   $('msg').textContent = quick ? (s.box >= GOLD ? '⚡ Quick! ' + words(q.n.p) + ' is gold now ⭐' : '⚡ Quick! ' + words(q.n.p)) : 'Yes, ' + words(q.n.p) + '.';
