@@ -15,9 +15,22 @@
     {
       "slug": "mandarin",
       "label": "Mandarin"
+    },
+    {
+      "slug": "music",
+      "label": "Music",
+      "icon": "music"
     }
   ],
   "items": [
+    {
+      "title": "Piano notes by heart: treble and bass",
+      "path": "music/note-reader/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Reading notes"
+    },
     {
       "title": "Take away across 10: learn the 36 facts by heart",
       "path": "maths/back-to-ten/",

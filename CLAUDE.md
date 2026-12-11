@@ -68,7 +68,7 @@ All links are relative, so it works at `/learn/` on GitHub Pages and later on a 
 |------|---------------|----------|
 | ember | orange / flame | English, Maths, Science, History, Geography, French, Weekly packs, Mandarin |
 | ninja | purple / swords | English, Maths, French, Mandarin, Music |
-| bingo | blue / paw | English, Maths, French, Mandarin |
+| bingo | blue / paw | English, Maths, French, Mandarin, Music |
 | heeler | green / star | French, Mandarin (was "Bandit", renamed) |
 
 Privacy: slugs and labels only, never real names, schools or personal data. Commit as lodehub with its no-reply email.
@@ -143,6 +143,7 @@ Archived: English Weeks 1–2 (language analysis); Maths Algebra Quest, Sign Squ
 - Explore: "Secret Number and Pattern Train", thinking puzzles.
 - English: **Story Detective** (`english/story-detective/`, KS1 reading moves: read to the end (first-match traps), what does it tell us (inference), always tick a box (find the box that means the same), day detective (go back to each day); `?print` 1-page story with answers PDF; all passages original); Grammar and Writing Pack; English Quest; **Spelling test: my tricky words** (`english/spelling-test/`, 23 Year 3/4 statutory words in three patterns: say every sound, the quiet middle, odd bits).
 - French Lab, French Role-play, Mandarin Lab, Mandarin Role-play.
+- Music: **Piano notes by heart** (`music/note-reader/`, uses `assets/music/notation.js`): reading notes on the staff learnt **by rote**, like number facts (she passed Trinity Initial but keeps forgetting notes). Four sets in the Initial/Grade 1 range: Right hand C–G (Middle C position), Left hand C–F (bass), Treble high (A4–G5), Bass low (G2–E3), plus All mixed. "Say them" tab: the set on a staff with names, a keyboard, "Play and say them" (plays each note and the device voice says it), hide names and tap to peek, one landmark tip per set. Play: "Name it" (a labelled C–B keyboard, any octave) or "Find it on the piano" (unlabelled keyboard for the set, exact key; orange dot = Middle C). 15 notes a round, 5 s bar; slow or wrong = answer shown, played and said, she taps it, it returns 2 and 5 questions later. Gold after 4 quick answers in different rounds. Saved under `bingo:music:note-reader:`.
 
 ### Heeler (adult / fluent speaker)
 - French **Phrase Lab**: 12 weeks of everyday structures, rebuilt around real situations in Madagascar (audio removed).

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Piano notes by heart</title>
+<link rel="stylesheet" href="../../../assets/fonts/fredoka-1d148e.css">
+<style>
+:root{
+  --bg:#e8f5ff; --card:#ffffff; --ink:#15203b; --muted:#56637f; --line:#c9dcee;
+  --accent:#0b6fa8; --accent-soft:#d4ebfa;
+  --gold:#ffb800; --gold-soft:#fff0bf;
+  --clue:#7a3fc2; --clue-soft:#efe4fc;
+  --good:#17794a; --good-soft:#d8f0d9; --bad:#cf2f3b; --warm:#c2570c; --warm-soft:#ffe3cc;
+  --on-accent:#ffffff; --focus:#3b4cca;
+  --font:'Fredoka','Trebuchet MS','Arial Rounded MT Bold',system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1630; --card:#18234a; --ink:#f0f3ff; --muted:#a2aed1; --line:#2c3a6b;
+    --accent:#5cc0ff; --accent-soft:#123a52;
+    --gold:#ffc933; --gold-soft:#4a3a0e;
+    --clue:#c7a2ff; --clue-soft:#34204f;
+    --good:#4fd68a; --good-soft:#1b3d22; --bad:#ff7a82; --warm:#ffa45c; --warm-soft:#4a2d14;
+    --on-accent:#08121f; --focus:#ffd24d;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1630; --card:#18234a; --ink:#f0f3ff; --muted:#a2aed1; --line:#2c3a6b;
+  --accent:#5cc0ff; --accent-soft:#123a52;
+  --gold:#ffc933; --gold-soft:#4a3a0e;
+  --clue:#c7a2ff; --clue-soft:#34204f;
+  --good:#4fd68a; --good-soft:#1b3d22; --bad:#ff7a82; --warm:#ffa45c; --warm-soft:#4a2d14;
+  --on-accent:#08121f; --focus:#ffd24d;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top h1{margin:0;font-size:1.3rem;font-weight:600}
+.stars{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;white-space:nowrap}
+.stars .s{color:var(--gold);font-size:1.2rem}
+@media (min-width:700px){ .top{padding-left:56px} }
+
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;color:var(--muted);font-size:.95rem}
+.chip{font-weight:600;font-size:1rem;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--accent);cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip.mode{color:var(--warm)}
+.chip.mode[aria-pressed="true"]{background:var(--warm);border-color:var(--warm);color:var(--on-accent)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:4px;margin:12px 0 10px}
+.tab{font-weight:600;font-size:1rem;padding:10px 2px;border-radius:12px;border:0;background:none;color:var(--muted);cursor:pointer;touch-action:manipulation}
+.tab[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.dn{background:var(--gold)} .dots i.now{background:var(--accent)}
+
+.card{background:var(--card);border:3px solid var(--accent);border-radius:28px;padding:14px 14px 16px;text-align:center}
+.qstaff{min-height:150px;display:flex;align-items:center;justify-content:center}
+.qstaff svg{width:100%;max-width:260px!important;height:auto}
+.timer{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px auto 0;max-width:260px}
+.timer i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left}
+.abox{margin:10px auto 0;width:120px;height:64px;border-radius:18px;background:var(--bg);border:3px dashed var(--line);display:grid;place-items:center;font-size:2.4rem;font-weight:700}
+.abox.ok{border-style:solid;border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.abox.show{border-style:solid;border-color:var(--clue);color:var(--clue);background:var(--clue-soft)}
+.abox.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.msg{min-height:1.5em;margin:8px 0 0;font-weight:500}
+.msg.good{color:var(--good)} .msg.try{color:var(--clue)}
+
+/* staff drawing (assets/music/notation.js) in Bingo's colours */
+svg.mx{display:block;height:auto;margin:0 auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.mx .mx-ln{stroke:var(--ink);stroke-width:1.3}
+.mx .mx-stem{stroke:var(--ink);stroke-width:1.4}
+.mx text{fill:var(--ink)}
+.mx .mx-clef{font-family:"Apple Symbols","Noto Music","Segoe UI Symbol","Bravura Text",serif}
+.mx .mx-txt{font-family:var(--font);font-size:17px;font-weight:600;fill:var(--accent)}
+.mx rect,.mx circle{fill:var(--ink)}
+.mx .mx-note rect[fill="transparent"]{fill:transparent}
+.mx .mx-fill{fill:var(--ink);stroke:var(--ink)}
+.mx .mx-hollow{fill:none;stroke:var(--ink);stroke-width:2.4}
+.mx .c-lit .mx-hollow{stroke:var(--warm);stroke-width:3.2} .mx .c-lit .mx-ln{stroke:var(--warm)} .mx .c-lit .mx-txt{fill:var(--warm)}
+.mx .mx-tap{cursor:pointer}
+
+/* piano keyboard */
+.kb{position:relative;display:flex;height:150px;margin:14px auto 0;max-width:640px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.kb .w{flex:1;position:relative;border:2px solid #39425e;border-left-width:0;background:#fff;border-radius:0 0 8px 8px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:6px;font-weight:700;font-size:1.2rem;color:#15203b}
+.kb .w:first-child{border-left-width:2px}
+.kb .w:active{background:#e6f0fa}
+.kb .b{position:absolute;top:0;height:60%;background:#15203b;border-radius:0 0 6px 6px;z-index:2;pointer-events:none}
+.kb .w .mc{position:absolute;bottom:4px;width:7px;height:7px;border-radius:50%;background:var(--warm)}
+.kb .w.lit{background:var(--warm-soft)}
+.kb .w.ok{background:#bfe8c9}
+.kb .w.show{background:#e3d0fb;animation:pulse 1s infinite}
+.kb .w.no{background:#ffd0d4}
+@keyframes pulse{50%{background:#c9a6f5}}
+.kb.big{height:120px}
+.kb.big .w{font-size:1.5rem}
+.kb.many .w{font-size:.75rem;padding-bottom:3px}
+
+.btn{font-weight:600;font-size:1.05rem;padding:12px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.howto{background:var(--gold-soft);border-radius:18px;padding:12px 14px;margin:14px 0 0;text-align:left;font-size:1.05rem}
+.tip{background:var(--accent-soft);border-radius:16px;padding:10px 14px;margin:12px 0 0;font-size:1.05rem;text-align:left}
+.lstaff svg{width:100%;max-width:520px!important}
+
+.done{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px 18px;text-align:center}
+.done h2{margin:0 0 6px;font-size:1.8rem}
+.again{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.again span{background:var(--clue-soft);color:var(--clue);border-radius:12px;padding:6px 12px;font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.gh{grid-column:1/-1;font-weight:600;color:var(--muted);margin:10px 0 0}
+.cell{border-radius:12px;padding:2px 2px 4px;text-align:center;background:var(--card);border:2px solid var(--line);font-weight:600;font-size:.95rem;color:var(--muted)}
+.cell svg{width:100%;max-width:none!important}
+.cell.k{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+.cell.p{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.cell.m{background:var(--clue-soft);border-color:var(--clue);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;font-size:.95rem;color:var(--muted)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:2px solid}
+.note{color:var(--muted);font-size:.95rem;margin:14px 0 0}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:.9rem;cursor:pointer;margin-top:10px}
+
+/* Play fits the screen on a phone */
+@media (max-width:699px){ .wrap{padding-bottom:70px} }
+body.playing #sets,body.playing .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:4px 0}
+body.playing .chips::-webkit-scrollbar{display:none}
+body.playing .chip{flex:none;padding:6px 10px;font-size:.95rem}
+body.playing .qstaff{min-height:0}
+body.playing .qstaff svg{max-width:210px!important}
+body.playing .card{padding:6px 12px 10px}
+body.playing .abox{height:52px;font-size:2rem;margin-top:8px}
+body.playing .kb{height:130px;margin-top:10px}
+@media (max-height:760px){ body.playing .qstaff{min-height:120px} body.playing .qstaff svg{max-width:210px!important} body.playing .kb{height:120px} body.playing .tabs{margin:6px 0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Piano notes by heart</h1>
+    <div class="stars" aria-label="Stars"><span class="s">★</span><span id="starN">0</span></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" id="tabLearn">Say them</button>
+    <button class="tab" id="tabPlay">Play</button>
+    <button class="tab" id="tabNotes">My notes</button>
+  </div>
+
+  <div class="chips" id="sets"></div>
+
+  <section id="learn" hidden>
+    <div class="card">
+      <div class="lstaff" id="lstaff"></div>
+      <div class="kb" id="lkb"></div>
+      <div class="btns">
+        <button class="btn primary" id="sayAll">🔊 Play and say them</button>
+        <button class="btn" id="cover">Hide the names</button>
+      </div>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="howto"><b>Notes are like times tables: we learn them by heart.</b><br>1. Press <b>Play and say them</b>. Say each name out loud with the voice. Twice.<br>2. Press <b>Hide the names</b> and say them again. Tap a note to peek.<br>3. Then go to <b>Play</b>. Every day for 5 minutes beats one long go.</div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="chips"><span>How:</span>
+      <button class="chip mode" data-m="name">Name it</button>
+      <button class="chip mode" data-m="find">Find it on the piano</button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="card">
+      <div class="qstaff" id="qstaff"></div>
+      <div class="timer"><i id="bar"></i></div>
+      <div class="abox" id="abox" aria-live="polite"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div class="kb" id="pkb"></div>
+  </section>
+
+  <section id="end" hidden>
+    <div class="done">
+      <h2>🎉 Round done!</h2>
+      <p id="endStars"></p>
+      <div id="endAgain"></div>
+      <div class="btns">
+        <button class="btn primary" id="againBtn">Another round</button>
+        <button class="btn" id="seeNotes">My notes</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <span><b style="background:var(--gold-soft);border-color:var(--gold)"></b>I know it</span>
+      <span><b style="background:var(--accent-soft);border-color:var(--accent)"></b>Learning</span>
+      <span><b style="background:var(--clue-soft);border-color:var(--clue)"></b>Missed last time</span>
+    </div>
+    <p class="note">A note turns gold when you get it quickly (⚡) four times, in four different rounds.</p>
+    <button class="reset" id="reset">Start my notes again</button>
+  </section>
+</div>
+
+<script src="../../../assets/music/notation.js"></script>
+<script>
+(function(){
+"use strict";
+var STORE = 'bingo:music:note-reader:';
+var ROUND = 15, WAIT = 5000, GOLD = 4;
+function load(k, d){ try { var v = localStorage.getItem(STORE + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function save(k, v){ try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch(e){} }
+var $ = function(id){ return document.getElementById(id); };
+var M = window.Music;
+
+/* ---------- the notes: Initial / Grade 1 range, in small sets ---------- */
+var SETS = [
+  { id:'t1', label:'Right hand C–G', clef:'treble', notes:['C4','D4','E4','F4','G4'], lo:'C4', hi:'C5',
+    tip:'Right hand thumb on <b>Middle C</b>. One finger each: <b>C D E F G</b>. Middle C sits on its own little line under the staff.' },
+  { id:'b1', label:'Left hand C–F', clef:'bass', notes:['C4','B3','A3','G3','F3'], lo:'F3', hi:'C4',
+    tip:'Left hand thumb on <b>Middle C</b>, going down: <b>C B A G F</b>. In the bass clef, Middle C sits on a little line <i>above</i> the staff.' },
+  { id:'t2', label:'Treble high', clef:'treble', notes:['A4','B4','C5','D5','E5','F5','G5'], lo:'G4', hi:'A5',
+    tip:'<b>Treble clef = G clef.</b> Its curly middle wraps round the <b>G</b> line. <b>C</b> in the third space is one octave above Middle C.' },
+  { id:'b2', label:'Bass low', clef:'bass', notes:['E3','D3','C3','B2','A2','G2'], lo:'G2', hi:'F3',
+    tip:'<b>Bass clef = F clef.</b> Its two dots sit either side of the <b>F</b> line. <b>C</b> in the second space is one octave below Middle C.' },
+  { id:'all', label:'All mixed', clef:null, lo:'G2', hi:'A5' }
+];
+var ALL = [];
+SETS.forEach(function(s){ if (s.notes) s.notes.forEach(function(p){ ALL.push({ id:s.clef[0] + p, clef:s.clef, p:p, set:s.id }); }); });
+function setNotes(s){ return s.id === 'all' ? ALL : ALL.filter(function(n){ return n.set === s.id; }); }
+function setById(id){ for (var i = 0; i < SETS.length; i++) if (SETS[i].id === id) return SETS[i]; return SETS[0]; }
+
+var data = load('notes', {}), stars = load('stars', 0), cur = setById(load('set', 't1')), mode = load('mode', 'name');
+function st(n){ return data[n.id] || (data[n.id] = { box:0, seen:0, miss:false }); }
+$('starN').textContent = stars;
+
+var LET = 'CDEFGAB';
+function letter(p){ return p.charAt(0); }
+var SAY = { C:'C', D:'D', E:'E', F:'F', G:'G', A:'A', B:'B' };
+function words(p){ return p === 'C4' ? 'Middle C' : SAY[letter(p)]; }
+function say(text, done){
+  try {
+    if (!window.speechSynthesis) { if (done) setTimeout(done, 1200); return; }
+    var u = new SpeechSynthesisUtterance(text); u.lang = 'en-GB'; u.rate = 0.85;
+    if (done) u.onend = done;
+    speechSynthesis.speak(u);
+  } catch(e){ if (done) setTimeout(done, 1200); }
+}
+function sound(p){ try { M.play([{ p:p, d:1.6 }], { bpm:80 }); } catch(e){} }
+
+/* ---------- drawing ---------- */
+function oneNote(clef, p, small){
+  return M.staff({ clef:clef, items:[{ p:p, d:'w' }], minWidth: small ? 100 : 120, label: 'a note on the ' + clef + ' staff' });
+}
+/* keyboard: white keys from lo to hi; tap gives the pitch, e.g. "G4" */
+function keyboard(el, lo, hi, labels, onTap){
+  var a = M.dn(M.parse(lo)), b = M.dn(M.parse(hi)), n = b - a + 1, h = '';
+  for (var d = a; d <= b; d++){
+    var q = M.fromDn(d, 0), code = LET[q.l] + q.o;
+    h += '<div class="w" data-p="' + code + '">' + (labels ? LET[q.l] : '') + (code === 'C4' && !labels ? '<span class="mc"></span>' : '') + '</div>';
+  }
+  for (d = a; d < b; d++){
+    var l = M.fromDn(d, 0).l;
+    if (l === 2 || l === 6) continue; // no black key after E or B
+    var left = (d - a + 1) / n * 100, w = 60 / n;
+    h += '<span class="b" style="left:calc(' + left + '% - ' + (w / 2) + '%);width:' + w + '%"></span>';
+  }
+  el.innerHTML = h;
+  el.classList.toggle('many', n > 14);
+  el.classList.toggle('big', !!labels);
+  el.onclick = onTap ? function(e){ var k = e.target.closest('.w'); if (k) onTap(k.getAttribute('data-p'), k); } : null;
+}
+function keyEl(el, p){ return el.querySelector('[data-p="' + p + '"]'); }
+function clearKeys(el){ [].forEach.call(el.querySelectorAll('.w'), function(k){ k.classList.remove('lit','ok','show','no'); }); }
+
+/* ---------- set chips (shared by Say them and Play) ---------- */
+function drawSets(){
+  var visible = !$('learn').hidden || !$('play').hidden;
+  $('sets').hidden = !visible;
+  var list = $('learn').hidden ? SETS : SETS.filter(function(s){ return s.id !== 'all'; });
+  $('sets').innerHTML = '<span>Notes:</span>' + list.map(function(s){
+    return '<button class="chip" data-s="' + s.id + '" aria-pressed="' + (s.id === cur.id) + '">' + s.label + '</button>';
+  }).join('');
+  var on = $('sets').querySelector('[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({ block:'nearest', inline:'center' });
+}
+$('sets').onclick = function(e){
+  var c = e.target.closest('.chip'); if (!c) return;
+  cur = setById(c.getAttribute('data-s')); save('set', cur.id);
+  drawSets();
+  if (!$('learn').hidden) drawLearn(); else if (!$('play').hidden) startRound();
+};
+
+/* ---------- Say them ---------- */
+var hide = false, peek = {}, lit = -1, sayRun = 0;
+function drawLearn(){
+  if (cur.id === 'all') { cur = SETS[0]; drawSets(); }
+  var items = cur.notes.map(function(p, i){
+    return { p:p, d:'w', id:i, cls: i === lit ? 'lit' : '', txt: hide && !peek[i] ? '?' : words(p).replace('Middle ', 'Mid ') };
+  });
+  $('lstaff').innerHTML = M.staff({ clef:cur.clef, items:items, minWidth:300, label:'the notes in this set' });
+  keyboard($('lkb'), cur.lo, cur.hi, false, function(p){ sound(p); });
+  cur.notes.forEach(function(p, i){ var k = keyEl($('lkb'), p); if (k && i === lit) k.classList.add('lit'); });
+  $('tip').innerHTML = cur.tip;
+  $('cover').textContent = hide ? 'Show the names' : 'Hide the names';
+}
+$('lstaff').onclick = function(e){
+  var g = e.target.closest('[data-id]'); if (!g) return;
+  var i = +g.getAttribute('data-id'), p = cur.notes[i];
+  peek[i] = 1; lit = i; drawLearn(); sound(p); say(words(p));
+};
+$('cover').onclick = function(){ hide = !hide; peek = {}; lit = -1; drawLearn(); };
+$('sayAll').onclick = function(){
+  try { speechSynthesis.cancel(); } catch(e){}
+  var run = ++sayRun, i = 0, L = cur.notes;
+  (function step(){
+    if (run !== sayRun || $('learn').hidden) return;
+    if (i >= L.length) { lit = -1; drawLearn(); return; }
+    lit = i; drawLearn(); sound(L[i]);
+    var p = L[i]; i++;
+    setTimeout(function(){ say(words(p), function(){ setTimeout(step, 350); }); }, 450);
+  })();
+};
+
+/* ---------- Play ---------- */
+var round = null, q = null, timerT = null;
+function pick(){
+  var pool = setNotes(cur), r = round;
+  // a missed or slow note comes back 2 and 5 questions later
+  for (var i = 0; i < r.due.length; i++) if (r.due[i].at <= r.i) { var d = r.due.splice(i, 1)[0]; if (!r.last || d.n.id !== r.last.id) return d.n; d.at = r.i + 1; r.due.push(d); break; }
+  var best = null, bw = -1;
+  pool.forEach(function(n){
+    if (r.last && n.id === r.last.id && pool.length > 1) return;
+    var s = st(n), w = (s.miss ? 6 : 0) + (s.seen ? 0 : 4) + Math.max(0, GOLD - s.box) * 2 + 1 - (r.count[n.id] || 0) * 3 + Math.random() * 4;
+    if (w > bw) { bw = w; best = n; }
+  });
+  return best;
+}
+function startRound(){
+  showOnly('play');
+  round = { i:0, due:[], last:null, count:{}, gotStar:{}, again:{}, stars:0 };
+  [].forEach.call(document.querySelectorAll('.chip.mode'), function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-m') === mode); });
+  next();
+}
+function drawDots(){
+  var h = ''; for (var i = 0; i < ROUND; i++) h += '<i class="' + (i < round.i ? 'dn' : i === round.i ? 'now' : '') + '"></i>';
+  $('dots').innerHTML = h;
+}
+function next(){
+  clearTimeout(timerT);
+  if (round.i >= ROUND) return endRound();
+  var n = pick(); round.last = n; round.count[n.id] = (round.count[n.id] || 0) + 1;
+  q = { n:n, t0:Date.now(), helped:false, done:false };
+  drawDots();
+  $('qstaff').innerHTML = oneNote(n.clef, n.p);
+  $('abox').className = 'abox'; $('abox').textContent = '';
+  $('msg').className = 'msg'; $('msg').textContent = '';
+  if (mode === 'name') keyboard($('pkb'), 'C4', 'B4', true, answer);
+  else keyboard($('pkb'), cur.lo, cur.hi, false, answer);
+  var bar = $('bar'); bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
+  void bar.offsetWidth;
+  bar.style.transition = 'transform ' + WAIT + 'ms linear'; bar.style.transform = 'scaleX(0)';
+  timerT = setTimeout(function(){ if (!q.done && !q.helped) help('Here it is:'); }, WAIT);
+}
+function target(){ return mode === 'name' ? keyEl($('pkb'), letter(q.n.p) + '4') : keyEl($('pkb'), q.n.p); }
+function right(p){ return mode === 'name' ? letter(p) === letter(q.n.p) : p === q.n.p; }
+function help(text){
+  q.helped = true;
+  var s = st(q.n); s.miss = true; save('notes', data);
+  round.again[q.n.id] = q.n;
+  round.due.push({ n:q.n, at:round.i + 2 }, { n:q.n, at:round.i + 5 });
+  $('abox').className = 'abox show'; $('abox').textContent = letter(q.n.p);
+  $('msg').className = 'msg try'; $('msg').textContent = text + ' ' + words(q.n.p) + '. Tap it.';
+  var k = target(); if (k) k.classList.add('show');
+  sound(q.n.p); say(words(q.n.p));
+}
+function answer(p, k){
+  if (!q || q.done) return;
+  if (!right(p)) {
+    k.classList.add('no'); setTimeout(function(){ k.classList.remove('no'); }, 500);
+    $('abox').classList.remove('shake'); void $('abox').offsetWidth; $('abox').classList.add('shake');
+    if (!q.helped) { clearTimeout(timerT); help('Not quite. It’s'); }
+    return;
+  }
+  q.done = true; clearTimeout(timerT);
+  var quick = !q.helped && Date.now() - q.t0 <= WAIT, s = st(q.n);
+  s.seen++;
+  if (quick) {
+    if (!round.gotStar[q.n.id]) { round.gotStar[q.n.id] = 1; s.box = Math.min(GOLD, s.box + 1); }
+    s.miss = false;
+    stars++; round.stars++; save('stars', stars); $('starN').textContent = stars;
+  }
+  save('notes', data);
+  clearKeys($('pkb')); k.classList.add('ok');
+  $('abox').className = 'abox ok'; $('abox').textContent = letter(q.n.p);
+  $('msg').className = 'msg good';
+  $('msg').textContent = quick ? (s.box >= GOLD ? '⚡ Quick! ' + words(q.n.p) + ' is gold now ⭐' : '⚡ Quick! ' + words(q.n.p)) : 'Yes, ' + words(q.n.p) + '.';
+  sound(q.n.p);
+  round.i++;
+  setTimeout(next, quick ? 800 : 1300);
+}
+[].forEach.call(document.querySelectorAll('.chip.mode'), function(c){
+  c.onclick = function(){ mode = c.getAttribute('data-m'); save('mode', mode); startRound(); };
+});
+function endRound(){
+  showOnly('end');
+  $('endStars').textContent = '★ ' + round.stars + ' quick ' + (round.stars === 1 ? 'note' : 'notes') + ' this round.';
+  var ag = Object.keys(round.again).map(function(id){ return round.again[id]; });
+  $('endAgain').innerHTML = ag.length ? '<p>Say these again tomorrow:</p><div class="again">' + ag.map(function(n){ return '<span>' + words(n.p) + ' (' + n.clef + ')</span>'; }).join('') + '</div>' : '<p>No misses. Brilliant!</p>';
+}
+$('againBtn').onclick = startRound;
+$('seeNotes').onclick = function(){ showNotes(); };
+
+/* ---------- My notes ---------- */
+function showNotes(){
+  showOnly('notes');
+  var h = '';
+  SETS.forEach(function(s){
+    if (!s.notes) return;
+    h += '<div class="gh">' + s.label + '</div>';
+    setNotes(s).forEach(function(n){
+      var x = data[n.id], c = !x ? '' : x.box >= GOLD ? 'k' : x.miss ? 'm' : x.seen ? 'p' : '';
+      h += '<div class="cell ' + c + '">' + oneNote(n.clef, n.p, true) + words(n.p) + '</div>';
+    });
+  });
+  $('grid').innerHTML = h;
+}
+$('reset').onclick = function(){
+  if (!$('reset').dataset.sure) { $('reset').dataset.sure = 1; $('reset').textContent = 'Tap again to clear everything'; return; }
+  data = {}; stars = 0; save('notes', data); save('stars', 0); $('starN').textContent = 0;
+  delete $('reset').dataset.sure; $('reset').textContent = 'Start my notes again'; showNotes();
+};
+
+/* ---------- tabs ---------- */
+function showOnly(id){
+  ['learn','play','end','notes'].forEach(function(s){ $(s).hidden = s !== id; });
+  $('tabLearn').setAttribute('aria-current', id === 'learn' ? 'page' : 'false');
+  $('tabPlay').setAttribute('aria-current', id === 'play' || id === 'end' ? 'page' : 'false');
+  $('tabNotes').setAttribute('aria-current', id === 'notes' ? 'page' : 'false');
+  document.body.classList.toggle('playing', id === 'play');
+  if (id !== 'play') clearTimeout(timerT);
+  if (id !== 'learn') { sayRun++; try { speechSynthesis.cancel(); } catch(e){} }
+  drawSets();
+}
+$('tabLearn').onclick = function(){ showOnly('learn'); drawLearn(); };
+$('tabPlay').onclick = function(){ startRound(); };
+$('tabNotes').onclick = showNotes;
+
+var seenAny = Object.keys(data).length > 0;
+if (seenAny) startRound(); else { showOnly('learn'); drawLearn(); }
+})();
+</script>
+<script src="../../../assets/back.js"></script>
+</body>
+</html>
