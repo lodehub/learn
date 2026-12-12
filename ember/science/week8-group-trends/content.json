@@ -1,0 +1,279 @@
+{
+ "kicker": "Ember · Science · Week 8",
+ "title": "Groups, trends and metalloids: the Because Chain",
+ "sub": "You wrote: “Metalloids” (7 Dec) and “Groups, periods: the properties” (9 Dec). Last week the two group <b>trends</b> caught you out (caesium and chlorine), so this week is all about them: which way reactivity goes in Group 1 and Group 7, how to use a trend to <b>predict</b>, and the metalloids on the staircase. Every part starts with a <b>Learn it</b> box. About 25 minutes on screen, then the written paper.",
+ "skill": "The Because Chain: position in the table → so → trend → so → what you would see.",
+ "target": "AQA “explain” and “predict” marks in this topic come from three links: where the element is (group, above or below), the trend (more or less reactive), then what happens. Observations must be things you can <b>see or hear</b>.",
+ "print": "week8-group-trends-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "4 min",
+   "sub": "Last week: the periodic table. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Rows and columns",
+     "q": "Sodium, magnesium and chlorine are all in the third <b>row</b> of the periodic table. So they are in the same…",
+     "o": ["group", "period"],
+     "c": 1,
+     "why": "A row is a <b>period</b>; a column is a <b>group</b>. Elements in the same group have similar properties; elements in the same period do not."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Metal or non-metal?",
+     "q": "Element Y is a dull black solid. It does not conduct electricity and it crumbles when hit. Y is…",
+     "o": ["a metal", "a non-metal"],
+     "c": 1,
+     "why": "Dull, an insulator, brittle: all non-metal clues. Metals are shiny, conduct, and bend instead of breaking."
+    },
+    {
+     "type": "order",
+     "id": "w3",
+     "h": "The oil chain, finished",
+     "q": "Why is sodium stored under oil? Tap the links in order.",
+     "items": [
+      "Sodium is in Group 1 (an alkali metal).",
+      "So it is very reactive.",
+      "So it would react with oxygen and water vapour in the air.",
+      "The oil keeps the air away from the sodium, so it cannot react."
+     ],
+     "done": "Last week your chain said “water”. The danger in a jar is the <b>air</b>, and the last link says what the <b>oil</b> does."
+    }
+   ]
+  },
+  {
+   "h": "2. The two arrows",
+   "time": "8 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: reactivity trends</b><ul class=\"pr-facts\"><li><b>Group 1 (alkali metals): MORE reactive going DOWN.</b> Lithium → sodium → potassium → rubidium → caesium. Caesium explodes in water.</li><li><b>Group 7 (halogens): LESS reactive going DOWN.</b> Fluorine → chlorine → bromine → iodine. Fluorine is the most reactive of all.</li><li>Memory hook: the two groups are on opposite sides of the table, and their arrows point opposite ways. Group 1 gets <b>wilder</b> going down; Group 7 gets <b>calmer</b> going down.</li><li><b>Group 0</b> (noble gases): unreactive all the way down.</li><li><b>How to predict:</b> find where the element is compared with one you know (above or below), apply the arrow, then say what you’d see.<br>“Rubidium is <b>below</b> potassium in Group 1, <b>so</b> it is <b>more reactive</b>, <b>so</b> it would fizz faster and might explode.”</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "t1",
+     "h": "Group 1",
+     "q": "Lithium is above sodium in Group 1. Compared with sodium, lithium in water reacts…",
+     "o": ["more violently", "less violently", "the same"],
+     "c": 1,
+     "why": "Group 1 gets more reactive going <b>down</b>, so going <b>up</b> it is less reactive. Lithium fizzes gently."
+    },
+    {
+     "type": "mc",
+     "id": "t2",
+     "h": "Group 7",
+     "q": "Fluorine is at the top of Group 7 and bromine is lower down. Which is more reactive?",
+     "o": ["Fluorine", "Bromine"],
+     "c": 0,
+     "why": "Group 7 gets <b>less</b> reactive going down, so the top one (fluorine) is the most reactive."
+    },
+    {
+     "type": "mc",
+     "id": "t3",
+     "h": "Don’t mix the arrows",
+     "q": "Which statement is correct?",
+     "o": [
+      "Going down both groups, the elements get more reactive.",
+      "Going down Group 1 the elements get more reactive; going down Group 7 they get less reactive.",
+      "Going down Group 1 the elements get less reactive; going down Group 7 they get more reactive."
+     ],
+     "c": 1,
+     "why": "Opposite arrows: Group 1 wilder going down, Group 7 calmer going down."
+    },
+    {
+     "type": "info",
+     "html": "<b>Learn it: halogens, displacement and boiling points</b><ul class=\"pr-facts\"><li>A <b>more reactive</b> halogen pushes a less reactive one out of its compound. This is called <b>displacement</b>. Chlorine + potassium bromide → potassium chloride + bromine (the solution turns orange as bromine appears).</li><li>A less reactive halogen <b>can’t</b> push out a more reactive one: iodine + potassium chloride → no reaction.</li><li>Going down Group 7 the molecules get <b>heavier</b> (higher “relative molecular mass”), and the <b>boiling points go up</b>: fluorine and chlorine are gases, bromine is a liquid, iodine is a solid.</li><li>Halogen names: in a compound, chlorine becomes <b>chloride</b>, bromine <b>bromide</b>, fluorine <b>fluoride</b>, iodine <b>iodide</b>.</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "t4",
+     "source": "AQA Chemistry 8462/1H, June 2024, Q02.6",
+     "marks": 1,
+     "h": "Real AQA question",
+     "stem": "The elements in Group 7 are called the halogens.<br>A more reactive halogen can displace a less reactive halogen from a solution of its salt.",
+     "q": "Which combination of solutions will produce a reaction when mixed?",
+     "o": ["Chlorine and potassium fluoride", "Chlorine and potassium bromide", "Bromine and potassium fluoride", "Bromine and potassium chloride"],
+     "c": 1,
+     "why": "The halogen on its own must be <b>above</b> the one in the salt. Chlorine is above bromine, so it displaces it. Fluorine is the most reactive, so nothing can displace it.",
+     "ms": "chlorine and potassium bromide <b>(1)</b>"
+    },
+    {
+     "type": "mc",
+     "id": "t5",
+     "source": "AQA Chemistry 8462/1H, June 2024, Q02.7",
+     "marks": 1,
+     "h": "Real AQA question",
+     "q": "Which of the following describes the trends going down Group 7?",
+     "o": [
+      "Relative molecular mass decreases and boiling point decreases.",
+      "Relative molecular mass decreases and boiling point increases.",
+      "Relative molecular mass increases and boiling point decreases.",
+      "Relative molecular mass increases and boiling point increases."
+     ],
+     "c": 3,
+     "why": "Heavier molecules going down, and gas → liquid → solid means the boiling points go up.",
+     "ms": "relative molecular mass increases and boiling point increases <b>(1)</b>"
+    }
+   ]
+  },
+  {
+   "h": "3. What you would see",
+   "time": "6 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: observations</b><ul class=\"pr-facts\"><li>An observation is something you can <b>see or hear</b>. “It reacts a lot” or “it is in Group 1” is <b>not</b> an observation.</li><li><b>Group 1 metal in water:</b> floats; fizzes (bubbles of hydrogen); moves around on the surface; melts into a ball; gets smaller and disappears; potassium burns with a <b>lilac</b> flame.</li><li><b>Sodium burning in chlorine gas:</b> a bright (yellow-orange) <b>flame</b>; a <b>white solid</b> (sodium chloride, salt) forms, like white smoke; the <b>green-yellow colour</b> of the chlorine <b>fades</b> as it is used up.</li><li><b>Group 1 compared with other metals</b> (like iron): Group 1 metals are <b>soft</b> (cut with a knife), have <b>low melting points</b>, low density (they float) and are <b>very reactive</b>. Iron is hard, strong, dense, melts at over 1500 °C and reacts slowly (it rusts).</li></ul>"
+    },
+    {
+     "type": "write",
+     "id": "o1",
+     "source": "AQA Chemistry 8462/1H, June 2019, Q01.6",
+     "marks": 2,
+     "rows": 3,
+     "h": "Real AQA question",
+     "stem": "This question is about the periodic table.",
+     "q": "Sodium is in Group 1 of the modern periodic table.<br>Describe what you would see when sodium reacts with chlorine.",
+     "starters": ["You would see…", "and…"],
+     "minWords": 8,
+     "mark": {
+      "points": [
+       {"t": "first, any one of: flame (allow burns) / (white) solid forms (allow white smoke forms) / colour of the gas (chlorine) disappears or fades", "m": 1},
+       {"t": "a second, different one from the same list", "m": 1}
+      ],
+      "note": "Official mark scheme: any two from flame; (white) solid forms; colour of gas / chlorine disappears / fades. Same idea, your words, counts: “it catches fire” = burns."
+     }
+    },
+    {
+     "type": "write",
+     "id": "o2",
+     "source": "AQA Chemistry 8462/1H, June 2018, Q02.3",
+     "marks": 2,
+     "rows": 3,
+     "h": "Real AQA question",
+     "stem": "This question is about metals and metal compounds.",
+     "q": "Iron is a transition metal. Sodium is a Group 1 metal.<br>Give <b>two</b> differences between the properties of iron and sodium.",
+     "starters": ["Iron has a higher…", "Iron is less…"],
+     "minWords": 8,
+     "mark": {
+      "points": [
+       {"t": "first difference: iron has a higher melting / boiling point, or is denser, harder, stronger, or less reactive (or the opposite said about sodium)", "m": 1},
+       {"t": "a second, different difference (also allowed: iron forms coloured compounds, can be a catalyst, is magnetic)", "m": 1}
+      ],
+      "note": "Official mark scheme: any two from higher melting/boiling point, denser, harder (allow less malleable), stronger, less reactive, ions with different charges, coloured compounds, catalyst; allow magnetic. Ignore “iron rusts”. Each difference must compare: “iron is hard” alone is weaker than “iron is harder than sodium”."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Metalloids and the chain",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: metalloids</b><ul class=\"pr-facts\"><li>Metals are on the left, non-metals on the right. Between them is a <b>staircase</b> line, starting under boron and stepping down to the right.</li><li>The elements touching the staircase are <b>metalloids</b>, for example <b>boron, silicon, germanium, arsenic</b>. They have some properties of metals and some of non-metals.</li><li>Silicon is shiny like a metal but brittle like a non-metal, and it conducts electricity <b>a little</b> (a <b>semiconductor</b>). That is why it is used to make computer chips.</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "m1",
+     "h": "In between",
+     "q": "Silicon is shiny, but it shatters when hit, and it conducts electricity a little. What is silicon?",
+     "o": ["A metal", "A non-metal", "A metalloid"],
+     "c": 2,
+     "why": "Some metal properties (shiny, conducts a bit) and some non-metal ones (brittle): a metalloid, on the staircase."
+    },
+    {
+     "type": "order",
+     "id": "m2",
+     "h": "Build the chain",
+     "q": "Predict how caesium reacts with water. Tap the links in order.",
+     "items": [
+      "Caesium is near the bottom of Group 1, below potassium.",
+      "Group 1 elements get more reactive going down.",
+      "So caesium is more reactive than potassium.",
+      "So it reacts even more violently: it explodes in water."
+     ],
+     "done": "Position → trend → comparison → what you’d see. That is the whole chain."
+    },
+    {
+     "type": "write",
+     "id": "m3",
+     "marks": 3,
+     "rows": 4,
+     "h": "Your own chain",
+     "q": "Astatine is at the bottom of Group 7, below iodine. Predict how reactive astatine is, and explain your answer.",
+     "starters": ["Astatine is below iodine in Group 7, so…", "Group 7 elements get…", "so…"],
+     "minWords": 20,
+     "mark": {
+      "points": [
+       {"t": "position: astatine is below iodine / at the bottom of Group 7", "m": 1},
+       {"t": "trend: Group 7 elements get less reactive going down", "m": 1},
+       {"t": "prediction: so astatine is less reactive than iodine (the least reactive halogen)", "m": 1}
+      ],
+      "note": "Point to each link in your answer before you tick. The trend for Group 7 is the opposite of Group 1."
+     }
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {"type": "info", "tone": "big", "html": "Print the written paper and do it by hand. Every predict or explain answer is a chain: position → trend → so → what happens. Answers on the last page: mark it yourself, then tell Papa your score."}
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "Group 1: more reactive going down. Group 7: less reactive going down.",
+      "I can predict an element’s reactivity from where it is (above or below one I know).",
+      "My observations are things I could see or hear.",
+      "I know a more reactive halogen displaces a less reactive one.",
+      "I can say what a metalloid is and name one."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Francium is at the very bottom of Group 1. What would happen if you put it in water, and why?”",
+     "note": "For the parent: listen for the chain: bottom of Group 1, Group 1 gets more reactive going down, so it is the most reactive, so it would react extremely violently / explode. If she says “less reactive”, ask “which way does the Group 1 arrow go?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Science Week 8: groups, trends and metalloids (written)",
+  "sub": "Ember · about 20 minutes · 18 marks",
+  "intro": "<b>Skill: the Because Chain.</b> Position → trend → so → what happens. Observations are things you can see or hear.",
+  "blocks": [
+   {"marks": 2, "q": "1. Complete the sentences.<br>(a) Going down Group 1, the elements become ______________ reactive. <b>(1)</b><br>(b) Going down Group 7, the elements become ______________ reactive. <b>(1)</b>", "lines": 1},
+   {"marks": 3, "q": "2. Rubidium is below potassium in Group 1. Predict how rubidium reacts with water compared with potassium. Explain your prediction.", "lines": 5},
+   {"marks": 2, "q": "3. Give <b>two</b> observations you would make when a small piece of lithium is put in water.", "lines": 3},
+   {"marks": 3, "q": "4. A student adds bromine solution to potassium iodide solution, and to potassium chloride solution.<br>(a) Which one reacts? <b>(1)</b><br>(b) Explain why, using the word <b>reactive</b>. <b>(2)</b>", "lines": 5, "pageBreak": true},
+   {"marks": 2, "source": "AQA Chemistry 8462/1H, June 2025, Q03.4", "q": "5. Tungsten is a transition metal. Potassium is a Group 1 metal.<br>Give <b>two</b> differences between the properties of tungsten and the properties of potassium.", "lines": 4},
+   {"marks": 2, "q": "6. Germanium is a metalloid.<br>(a) Where in the periodic table are the metalloids found? <b>(1)</b><br>(b) Give <b>one</b> property germanium might share with metals. <b>(1)</b>", "lines": 4},
+   {"marks": 4, "q": "7. Chlorine, bromine and iodine are in Group 7.<br>(a) At room temperature, chlorine is a gas, bromine is a liquid and iodine is a solid. Describe the trend in boiling point going down Group 7. <b>(1)</b><br>(b) Fluorine is at the top of Group 7. Predict whether fluorine is more or less reactive than chlorine, and explain why. <b>(3)</b>", "lines": 6}
+  ],
+  "selfcheck": [
+   "Q1: Group 1 and Group 7 go opposite ways.",
+   "Q2, Q7(b): my chain has position, trend, and a prediction with “more” or “less … than”.",
+   "Q3: both answers are things I could see.",
+   "Q4: I said which halogen is <b>more reactive</b> and that it displaces the other.",
+   "Reflection: which link did I leave out most, the position, the trend or the comparison?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1.</b> (a) more <b>(1)</b> (b) less <b>(1)</b>.</li><li><b>2.</b> Rubidium is below potassium <b>(1)</b>; Group 1 gets more reactive going down, so rubidium is more reactive <b>(1)</b>; so it reacts more violently: faster fizzing, bigger flame, may explode <b>(1)</b>.</li><li><b>3.</b> Any two: floats; fizzes / bubbles; moves around; gets smaller / disappears <b>(1 each)</b>. (Lithium does not usually catch fire.)</li><li><b>4.</b> (a) potassium iodide <b>(1)</b>. (b) Bromine is more reactive than iodine <b>(1)</b>, so it displaces iodine from its salt; bromine is less reactive than chlorine, so it can’t displace chlorine <b>(1)</b>.</li><li><b>5. (AQA June 2025 1H Q03.4), official mark scheme:</b> any two from: tungsten has a higher melting / boiling point; is denser; is harder (allow less malleable / ductile); is stronger; is less reactive (allow specific reactions); has ions with different charges; forms coloured compounds; can be a catalyst. Allow the converse for potassium. Ignore references to atomic structure. <b>(2)</b></li><li><b>6.</b> (a) on / next to the staircase line between metals and non-metals <b>(1)</b>. (b) e.g. shiny, or conducts electricity a little <b>(1)</b>.</li><li><b>7.</b> (a) Boiling point increases going down <b>(1)</b>. (b) Fluorine is above chlorine <b>(1)</b>; Group 7 gets less reactive going down (more reactive going up) <b>(1)</b>; so fluorine is more reactive than chlorine <b>(1)</b>.</li></ul>Score: ____ / 18"
+   }
+  ],
+  "footer": "Written for Ember in AQA style. Includes AQA Chemistry 8462/1H June 2025 Q03.4; on screen 8462/1H June 2024 Q02.6–Q02.7, June 2019 Q01.6, June 2018 Q02.3. © AQA, used for private practice."
+ }
+}

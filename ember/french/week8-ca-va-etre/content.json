@@ -1,0 +1,268 @@
+{
+ "kicker": "Ember · French · Week 8",
+ "title": "Ça va être génial ! Talking about the future",
+ "sub": "You wrote on 8 Dec: “I learned about <i>ça va être</i>” (in a speaking check). This week: what it means, how to build any “going to” sentence with <b>aller + infinitive</b>, and how to give a future opinion. Plus a fix from the films week: making adjectives agree. About 15 minutes on screen, then a short translation and writing paper.",
+ "skill": "Vocabulary retrieval, then translation and short writing.",
+ "target": "AQA speaking and writing marks reward <b>more than one time frame</b> (present and future) and opinions with reasons. One pattern to own: <i>Ce week-end, je vais + infinitive … Ça va être + adjective, parce que …</i>",
+ "print": "week8-ca-va-etre-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Films week: from memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Agreement",
+     "q": "“a funny comedy”",
+     "o": [
+      "un comédie drôle",
+      "une comédie drôle",
+      "une drôle comédie"
+     ],
+     "c": 1,
+     "why": "comédie is feminine: <b>une</b>. In the films week you wrote “un comédie”. Most French adjectives also go <b>after</b> the noun."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Plural",
+     "q": "“Horror films are scary.”",
+     "o": [
+      "Les films d’horreur sont effrayant.",
+      "Les films d’horreur sont effrayants.",
+      "Les films d’horreur est effrayants."
+     ],
+     "c": 1,
+     "why": "films is plural, so the adjective adds <b>s</b>: effrayant<b>s</b>. And the verb is <b>sont</b> (they are)."
+    }
+   ]
+  },
+  {
+   "h": "2. Ça va être…",
+   "time": "4 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: three little phrases</b><table class=\"pr-table\"><tr><td><b>c’est</b> + adjective</td><td>it is …</td><td>C’est génial. (It’s great.)</td></tr><tr><td><b>c’était</b> + adjective</td><td>it was …</td><td>C’était nul. (It was rubbish.)</td></tr><tr><td><b>ça va être</b> + adjective</td><td>it’s going to be …</td><td>Ça va être amusant. (It’s going to be fun.)</td></tr></table><ul class=\"pr-facts\"><li>Good news: after <b>c’est</b>, <b>c’était</b> and <b>ça va être</b>, the adjective is <b>always masculine singular</b>, whatever you are talking about. “La fête ? Ça va être génial !” No agreement to worry about.</li><li>Useful adjectives: génial (great), amusant (fun), intéressant, ennuyeux (boring), fatigant (tiring), effrayant (scary), passionnant (exciting), nul (rubbish), super, cool.</li><li>Two present-tense opinions you already know become future ones: <b>c’est</b> → <b>ça va être</b>.</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "c1",
+     "h": "Meaning",
+     "q": "Ça va être fatigant.",
+     "o": [
+      "It was tiring.",
+      "It is tiring.",
+      "It’s going to be tiring."
+     ],
+     "c": 2,
+     "why": "<b>ça va être</b> = it’s going to be."
+    },
+    {
+     "type": "mc",
+     "id": "c2",
+     "h": "Which time?",
+     "q": "“It was boring.”",
+     "o": [
+      "Ça va être ennuyeux.",
+      "C’était ennuyeux.",
+      "C’est ennuyeux."
+     ],
+     "c": 1,
+     "why": "c’était = it was (past). c’est = it is. ça va être = it’s going to be."
+    },
+    {
+     "type": "mc",
+     "id": "c3",
+     "h": "No agreement here",
+     "q": "“The party? It’s going to be great!”",
+     "o": [
+      "La fête ? Ça va être géniale !",
+      "La fête ? Ça va être génial !",
+      "La fête ? Ça va génial !"
+     ],
+     "c": 1,
+     "why": "After <b>ça va être</b> the adjective stays masculine: génial. (Compare “La fête est géniale”, where it agrees with fête.) And you need <b>être</b>: ça va <b>être</b>."
+    }
+   ]
+  },
+  {
+   "h": "3. Aller + infinitive: any “going to”",
+   "time": "6 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: the near future</b><table class=\"pr-table\"><tr><td>je <b>vais</b></td><td>I am going to</td></tr><tr><td>tu <b>vas</b></td><td>you are going to</td></tr><tr><td>il / elle / on <b>va</b></td><td>he / she / we are going to</td></tr><tr><td>nous <b>allons</b></td><td>we are going to</td></tr><tr><td>vous <b>allez</b></td><td>you (plural / polite) are going to</td></tr><tr><td>ils / elles <b>vont</b></td><td>they are going to</td></tr></table><ul class=\"pr-facts\"><li>Then the <b>infinitive</b> (the “to …” form, ending -er, -ir or -re): Je vais <b>regarder</b> un film. (I am going to watch a film.)</li><li>Negative: <b>ne … pas</b> wraps around the <b>aller</b> part: Je <b>ne</b> vais <b>pas</b> jouer. (I am not going to play.)</li><li>That is exactly what <b>ça va être</b> is: ça + <b>va</b> + <b>être</b> (to be).</li><li>Time words: ce week-end (this weekend), demain (tomorrow), ce soir (tonight), pendant les vacances (in the holidays), à Noël (at Christmas).</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "a1",
+     "h": "Pick the form",
+     "q": "“We are going to watch a film.” Nous ______ regarder un film.",
+     "o": [
+      "vais",
+      "allons",
+      "vont"
+     ],
+     "c": 1,
+     "why": "nous → <b>allons</b>."
+    },
+    {
+     "type": "mc",
+     "id": "a2",
+     "h": "Pick the form",
+     "q": "“My brother is going to play football.” Mon frère ______ jouer au foot.",
+     "o": [
+      "va",
+      "vas",
+      "vais"
+     ],
+     "c": 0,
+     "why": "mon frère = il → <b>va</b>."
+    },
+    {
+     "type": "mc",
+     "id": "a3",
+     "h": "Infinitive",
+     "q": "“I am going to eat a pizza.”",
+     "o": [
+      "Je vais mange une pizza.",
+      "Je vais manger une pizza.",
+      "Je mange vais une pizza."
+     ],
+     "c": 1,
+     "why": "After vais, use the infinitive: manger, not mange."
+    },
+    {
+     "type": "mc",
+     "id": "a4",
+     "h": "Negative",
+     "q": "“I am not going to go out.”",
+     "o": [
+      "Je vais ne pas sortir.",
+      "Je ne vais pas sortir.",
+      "Je ne sortir pas vais."
+     ],
+     "c": 1,
+     "why": "ne … pas wraps around the <b>vais</b>."
+    },
+    {
+     "type": "order",
+     "id": "a5",
+     "h": "Build a top sentence",
+     "q": "Tap the parts in order to make: “At Christmas, I am going to see my cousins. It’s going to be great because I love games.”",
+     "items": [
+      "À Noël,",
+      "je vais",
+      "voir mes cousins.",
+      "Ça va être génial",
+      "parce que j’adore les jeux."
+     ],
+     "done": "Time word + near future + ça va être + opinion + reason: two time frames and a reason in two sentences."
+    },
+    {
+     "type": "write",
+     "id": "a6",
+     "marks": 3,
+     "rows": 3,
+     "h": "Your turn",
+     "q": "Write <b>two</b> sentences in French about what you are going to do in the Christmas holidays, with an opinion using <i>ça va être</i> and a reason.",
+     "starters": [
+      "Pendant les vacances, je vais…",
+      "Ça va être … parce que…"
+     ],
+     "minWords": 12,
+     "mark": {
+      "points": [
+       {
+        "t": "a correct near future: je vais + infinitive (e.g. je vais regarder / jouer / voir)",
+        "m": 1
+       },
+       {
+        "t": "ça va être + an adjective (masculine, no extra e)",
+        "m": 1
+       },
+       {
+        "t": "a reason with parce que or car",
+        "m": 1
+       }
+      ],
+      "note": "Point to each part before you tick. In the films week you ticked agreement you hadn’t done: check the ending of each adjective."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "15 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper: translate five sentences each way, then write about 40 words about your plans. No dictionary for the first try; answers on the last page."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "2 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I know je vais, tu vas, il va, nous allons, vous allez, ils vont.",
+      "After the aller part I used an infinitive (-er, -ir, -re).",
+      "I used ça va être + a masculine adjective.",
+      "I used parce que or car with a reason.",
+      "I used two time frames: something I do now, and something I am going to do."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Qu’est-ce que tu vas faire à Noël ? Ça va être comment ?”",
+     "note": "For the parent: she answers in French, e.g. “À Noël, je vais voir ma famille et je vais manger beaucoup. Ça va être génial parce que j’adore Noël.” Listen for vais + infinitive and ça va être."
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "French Week 8: ça va être génial ! (written)",
+  "sub": "Ember · About 15 minutes · 20 marks",
+  "intro": "<b>Skill: translation and short writing.</b> aller + infinitive for “going to”; ça va être + adjective for a future opinion.",
+  "blocks": [
+   {
+    "marks": 5,
+    "q": "1. Translate into English.<br>(a) Ce soir, je vais regarder un film.<br>(b) Demain, ma sœur va jouer au tennis.<br>(c) Nous allons manger au restaurant.<br>(d) Ça va être ennuyeux.<br>(e) Je ne vais pas faire mes devoirs ce week-end.",
+    "lines": 8
+   },
+   {
+    "marks": 5,
+    "q": "2. Translate into French.<br>(a) I am going to play football.<br>(b) It’s going to be great.<br>(c) My friends are going to watch a comedy.<br>(d) It was rubbish.<br>(e) We are going to go to the cinema because it’s going to be fun.",
+    "lines": 8
+   },
+   {
+    "marks": 10,
+    "q": "3. Écrivez environ 40 mots en français sur vos vacances de Noël. Mentionnez :<br>• ce que vous faites normalement à Noël<br>• ce que vous allez faire cette année<br>• votre opinion (ça va être …), et pourquoi.",
+    "lines": 10
+   }
+  ],
+  "selfcheck": [
+   "Every “going to” has the right part of aller + an infinitive.",
+   "ça va être is followed by a masculine adjective.",
+   "I used parce que or car at least twice.",
+   "Q3: I covered all three bullet points, in two time frames.",
+   "Reflection: which part of aller did I forget?"
+  ],
+  "marking": [
+   {
+    "h": "Answers",
+    "html": "<ol><li>(a) Tonight I am going to watch a film. (b) Tomorrow my sister is going to play tennis. (c) We are going to eat at a restaurant. (d) It’s going to be boring. (e) I am not going to do my homework this weekend. <b>(1 each)</b></li><li>(a) Je vais jouer au foot. (b) Ça va être génial. (c) Mes amis vont regarder une comédie. (d) C’était nul. (e) Nous allons aller au cinéma parce que ça va être amusant. <b>(1 each; small spelling slips allowed if the meaning is clear)</b></li><li><b>Q3 (10):</b> 4 marks content (all three bullets: present, future, opinion with reason); 4 marks language (vais + infinitive, ça va être, parce que, a range of verbs); 2 marks accuracy. Example: <i>Normalement, à Noël, je mange beaucoup et je joue à des jeux avec ma famille. Cette année, je vais voir mes cousins et nous allons regarder des films. Ça va être génial parce que j’adore les vacances !</i></li></ol>Score: ____ / 20"
+   }
+  ],
+  "footer": "Written for Ember in AQA style (original questions)."
+ }
+}

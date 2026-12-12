@@ -1,0 +1,242 @@
+{
+ "kicker": "Ember · English · Week 8",
+ "title": "The deathbed: what Scrooge learns (A Christmas Carol)",
+ "sub": "Last week all six analysis questions were right, and your own paragraph picked the turning point of Chapter 3: “Scrooge hung his head”. This week: Chapter 4, the Ghost of Christmas Yet to Come shows Scrooge a dead man nobody mourns. The big idea is the <b>lessons Scrooge learns</b>. About 15 minutes on screen, then two paragraphs on paper.",
+ "skill": "Quote, effect, So What.",
+ "target": "AQA Literature Level 3 needs “explained comments on the writer’s methods”; Level 4 “clear explanation”. Each paragraph: a short quote, the effect of one word or method, then So What: what lesson Scrooge learns, or what Dickens wants us to learn. Say each idea <b>once</b>, then go one step further.",
+ "print": "week8-yet-to-come-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: the Cratchits. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Say it once",
+     "q": "Which sentence goes one step further, instead of saying the same idea three times?",
+     "o": [
+      "“Hung his head” shows he feels remorse. He is ashamed. He regrets what he said.",
+      "“Hung his head” shows Scrooge’s shame, because the Ghost has aimed his own words, “surplus population”, at a sick child he now cares about: Dickens shows his change beginning.",
+      "“Hung his head” shows he is sad."
+     ],
+     "c": 1,
+     "why": "Remorse, ashamed and regret are one idea said three times. The strong version says it once, then explains <b>why</b> and what Dickens is doing."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Name the words",
+     "q": "Last week you wrote that Scrooge “regrets saying whatever he said”. What exactly did he say, in Chapter 1, that the Ghost repeats?",
+     "o": [
+      "“Bah! Humbug!”",
+      "“decrease the surplus population”",
+      "“God bless us every one”"
+     ],
+     "c": 1,
+     "why": "Name the words: Scrooge said the poor should die and “decrease the surplus population”. Vague (“whatever he said”) loses marks; exact words earn them."
+    }
+   ]
+  },
+  {
+   "h": "2. Read the extract",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p class=\"pr-note\">AQA English Literature 8702/1, June 2024, extract for Q08 (Charles Dickens, A Christmas Carol, Chapter 4)</p><p><i>In this extract, the Ghost of Christmas Yet to Come shows Scrooge the scene at a deathbed.</i></p><p>“Ha, ha!” laughed the same woman, when old Joe, producing a flannel bag with money in it, told out their several gains upon the ground. “This is the end of it, you see! He frightened every one away from him when he was alive, to profit us when he was dead! Ha, ha, ha!”</p><p>“Spirit!” said Scrooge, shuddering from head to foot. “I see, I see. The case of this unhappy man might be my own. My life tends that way, now. Merciful Heaven, what is this!”</p><p>He recoiled in terror, for the scene had changed, and now he almost touched a bed: a bare, uncurtained bed: on which, beneath a ragged sheet, there lay a something covered up, which, though it was dumb, announced itself in awful language. The room was very dark, too dark to be observed with any accuracy, though Scrooge glanced round it in obedience to a secret impulse, anxious to know what kind of room it was. A pale light, rising in the outer air, fell straight upon the bed; and on it, plundered and bereft, unwatched, unwept, uncared for, was the body of this man.</p><p>Scrooge glanced towards the Phantom. Its steady hand was pointed to the head. The cover was so carelessly adjusted that the slightest raising of it, the motion of a finger upon Scrooge’s part, would have disclosed the face. He thought of it, felt how easy it would be to do, and longed to do it; but had no more power to withdraw the veil than to dismiss the spectre at his side.</p><p>Oh cold, cold, rigid, dreadful Death, set up thine altar here, and dress it with such terrors as thou hast at thy command: for this is thy dominion! But of the loved, revered, and honoured head, thou canst not turn one hair to thy dread purposes, or make one feature odious. It is not that the hand is heavy and will fall down when released; it is not that the heart and pulse are still; but that the hand was open, generous, and true; the heart brave, warm, and tender; and the pulse a man’s. Strike, Shadow, strike! And see his good deeds springing from the wound, to sow the world with life immortal!</p><p>No voice pronounced these words in Scrooge’s ears, and yet he heard them when he looked upon the bed. He thought, if this man could be raised up now, what would be his foremost thoughts? Avarice, hard-dealing, griping cares? They have brought him to a rich end, truly! He lay, in the dark empty house, with not a man, a woman, or a child, to say that he was kind to me in this or that, and for the memory of one kind word I will be kind to him. A cat was tearing at the door, and there was a sound of gnawing rats beneath the hearth-stone. What they wanted in the room of death, and why they were so restless and disturbed, Scrooge did not dare to think.</p><p class=\"pr-note\">Words: <b>old Joe</b> a man who buys stolen goods; <b>their several gains</b> what each of them made by selling the dead man’s things; <b>recoiled</b> jumped back; <b>dumb</b> silent; <b>plundered</b> robbed; <b>bereft</b> left with nothing and no one; <b>Phantom</b>, <b>spectre</b> the Ghost; <b>disclosed</b> shown; <b>dominion</b> kingdom; <b>revered</b> deeply respected; <b>odious</b> hateful; <b>avarice</b> greed for money; <b>griping cares</b> grasping worries about money; <b>hearth-stone</b> the stone floor of the fireplace.</p>"
+    }
+   ]
+  },
+  {
+   "h": "3. Quote, effect, So What",
+   "time": "10 min",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "c1",
+     "h": "Who is laughing?",
+     "q": "‘He frightened every one away from him when he was alive, to profit us when he was dead! Ha, ha, ha!’ What is the main effect?",
+     "o": [
+      "The woman is happy because it is Christmas.",
+      "The people who robbed the dead man laugh at him: his meanness pushed everyone away, so in the end nobody protected him or his things. The lesson: a life without kindness ends alone.",
+      "It shows the woman likes money."
+     ],
+     "c": 1,
+     "why": "The laughter is cruel, and it is a <b>contrast</b> with Scrooge, who is “shuddering from head to foot”. AQA’s mark scheme lists exactly this: “contrast between the glee of the woman and Scrooge’s emotions”."
+    },
+    {
+     "type": "mc",
+     "id": "c2",
+     "h": "The moment he sees it",
+     "q": "‘The case of this unhappy man might be my own. My life tends that way, now.’ Why does this line matter?",
+     "o": [
+      "Scrooge is asking whose house it is.",
+      "It is the first time Scrooge sees that the dead man’s lonely end could be his own: he is learning that his way of living leads here.",
+      "Scrooge is feeling ill."
+     ],
+     "c": 1,
+     "why": "“My life tends that way” means “my life is heading that way”. This is the lesson landing. (Scrooge still hasn’t worked out that the man <b>is</b> him.)"
+    },
+    {
+     "type": "mc",
+     "id": "c3",
+     "h": "A list of “un-” words",
+     "q": "‘plundered and bereft, unwatched, unwept, uncared for, was the body of this man.’ How does this work?",
+     "o": [
+      "It uses lots of words beginning with “un”.",
+      "The list of “un-” words piles up everything the man did <b>not</b> have: nobody watched over him, cried for him or cared. The repetition makes his loneliness feel total.",
+      "It tells us the man is dead."
+     ],
+     "c": 1,
+     "why": "“It uses ‘un’ words” names a feature with no effect (Level 2). The effect is what the pile-up makes us feel: complete loneliness."
+    },
+    {
+     "type": "mc",
+     "id": "c4",
+     "h": "Sarcasm",
+     "q": "‘Avarice, hard-dealing, griping cares? They have brought him to a rich end, truly!’ What is Dickens doing with “a rich end”?",
+     "o": [
+      "Telling us the man died rich and happy.",
+      "Being sarcastic: the man had money, but his end is poor in every way that matters, robbed and alone. Greed (“avarice”) didn’t make his life rich at all.",
+      "Describing the man’s house."
+     ],
+     "c": 1,
+     "why": "“Truly!” is sarcastic: Dickens means the opposite. The lesson for Scrooge (and us): money is not what makes a life rich."
+    },
+    {
+     "type": "order",
+     "id": "ladder",
+     "h": "Climb the levels",
+     "q": "Four comments on ‘not a man, a woman, or a child, to say that he was kind to me’. Tap them from weakest to strongest.",
+     "items": [
+      "Nobody says he was kind.",
+      "Dickens uses a list: “a man, a woman, or a child”.",
+      "The list covers everyone, man, woman, child, so the emptiness is complete: not one person in the world was helped by him.",
+      "The list covers everyone, so not one person was helped by him. Dickens shows Scrooge the lesson he must learn: you are remembered for your kindness, not your money."
+     ],
+     "labels": [
+      "Retells",
+      "Names a method",
+      "Explains the effect",
+      "Effect + So What"
+     ],
+     "done": "The top comment says each idea once: quote, effect, So What about the lesson."
+    },
+    {
+     "type": "write",
+     "id": "own",
+     "marks": 3,
+     "rows": 5,
+     "h": "Your paragraph",
+     "q": "Choose one short quote from the extract. Write: the quote, the effect of a word or method in it, and So What: what lesson Scrooge learns (or what Dickens wants us to learn).",
+     "starters": [
+      "Dickens writes “…”.",
+      "The word “…” suggests…",
+      "This shows Scrooge learning that…"
+     ],
+     "minWords": 40,
+     "mark": {
+      "points": [
+       {
+        "t": "a short, exact quote, read correctly (check who is speaking and what they mean)",
+        "m": 1
+       },
+       {
+        "t": "the effect of a word or method, saying something new (not repeating the quote or the same idea again)",
+        "m": 1
+       },
+       {
+        "t": "a So What about the lesson Scrooge learns or Dickens’ ideas",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your own words, counts. Point to the words in your answer, then tick. Last week you earned 2 and ticked 0."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "25 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper. It is the real GCSE question. For now, write about the <b>extract only</b>: two or three Quote, effect, So What paragraphs, by hand, in 25 minutes. Then mark it against AQA’s levels on the last page."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I checked who is speaking and what they mean before analysing.",
+      "Every quote is short (a few words) and exact.",
+      "Each effect says something new: no idea said twice.",
+      "Every So What is about a lesson Scrooge learns or Dickens’ ideas.",
+      "I pointed to the words in my answer before each tick."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“What is the most important lesson Scrooge learns at the deathbed, and which words show it?”",
+     "note": "For the parent: listen for a lesson (a greedy, unkind life ends alone and unmourned; you are remembered for kindness, not money) <b>and</b> a quote, e.g. “unwept, uncared for” or “my life tends that way”. If she gives only the lesson, ask “which words show that?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "English Week 8: the deathbed (written)",
+  "sub": "Ember · Real GCSE question, extract only · about 25 minutes",
+  "intro": "<b>Skill: Quote, effect, So What.</b> Each paragraph: a short quote, the effect of one word or method, then what it shows about the lesson Scrooge learns. Say each idea once.",
+  "blocks": [
+   {
+    "type": "info",
+    "h": "The extract (Chapter 4)",
+    "html": "<div style=\"font-size:0.84em\"><p style=\"margin:0 0 4px\">“Ha, ha!” laughed the same woman, when old Joe, producing a flannel bag with money in it, told out their several gains upon the ground. “This is the end of it, you see! He frightened every one away from him when he was alive, to profit us when he was dead! Ha, ha, ha!”</p><p style=\"margin:0 0 4px\">“Spirit!” said Scrooge, shuddering from head to foot. “I see, I see. The case of this unhappy man might be my own. My life tends that way, now. Merciful Heaven, what is this!”</p><p style=\"margin:0 0 4px\">He recoiled in terror, for the scene had changed, and now he almost touched a bed: a bare, uncurtained bed: on which, beneath a ragged sheet, there lay a something covered up, which, though it was dumb, announced itself in awful language. The room was very dark, too dark to be observed with any accuracy, though Scrooge glanced round it in obedience to a secret impulse, anxious to know what kind of room it was. A pale light, rising in the outer air, fell straight upon the bed; and on it, plundered and bereft, unwatched, unwept, uncared for, was the body of this man.</p><p style=\"margin:0 0 4px\">Scrooge glanced towards the Phantom. Its steady hand was pointed to the head. The cover was so carelessly adjusted that the slightest raising of it, the motion of a finger upon Scrooge’s part, would have disclosed the face. He thought of it, felt how easy it would be to do, and longed to do it; but had no more power to withdraw the veil than to dismiss the spectre at his side.</p><p style=\"margin:0 0 4px\">Oh cold, cold, rigid, dreadful Death, set up thine altar here, and dress it with such terrors as thou hast at thy command: for this is thy dominion! But of the loved, revered, and honoured head, thou canst not turn one hair to thy dread purposes, or make one feature odious. It is not that the hand is heavy and will fall down when released; it is not that the heart and pulse are still; but that the hand was open, generous, and true; the heart brave, warm, and tender; and the pulse a man’s. Strike, Shadow, strike! And see his good deeds springing from the wound, to sow the world with life immortal!</p><p style=\"margin:0 0 4px\">No voice pronounced these words in Scrooge’s ears, and yet he heard them when he looked upon the bed. He thought, if this man could be raised up now, what would be his foremost thoughts? Avarice, hard-dealing, griping cares? They have brought him to a rich end, truly! He lay, in the dark empty house, with not a man, a woman, or a child, to say that he was kind to me in this or that, and for the memory of one kind word I will be kind to him. A cat was tearing at the door, and there was a sound of gnawing rats beneath the hearth-stone. What they wanted in the room of death, and why they were so restless and disturbed, Scrooge did not dare to think.</p></div>"
+   },
+   {
+    "type": "plan",
+    "h": "Plan (5 min): one row per paragraph",
+    "cols": [
+     "Quote",
+     "Effect (word or method)",
+     "So What (the lesson)"
+    ],
+    "pageBreak": true
+   },
+   {
+    "marks": 30,
+    "source": "AQA English Literature 8702/1, June 2024, Q08",
+    "stem": "Your version this week: write about the extract only, two or three paragraphs. (The full GCSE answer also covers the novel as a whole.)",
+    "q": "Starting with this extract, explore how Dickens presents the lessons Scrooge learns about life in <i>A Christmas Carol</i>.<br><br>Write about:<br>• how Dickens presents Scrooge in this extract<br>• how Dickens presents the lessons Scrooge learns about life in the novel as a whole.",
+    "lines": 22
+   }
+  ],
+  "selfcheck": [
+   "Each paragraph has a short, exact quote, read correctly.",
+   "Each paragraph explains the effect of one word or method, without repeating the quote.",
+   "Each paragraph ends with So What: the lesson Scrooge learns or Dickens’ ideas.",
+   "I used at least one method name (contrast, list, repetition, sarcasm, imagery of light and dark) <b>and</b> said what it does.",
+   "Reflection: which So What was hardest to write? Where would you put yourself on the levels below?"
+  ],
+  "marking": [
+   {
+    "h": "AQA’s levels (8702/1 mark scheme, AO2: the writer’s methods)",
+    "html": "<ul><li><b>Level 2</b> (supported, relevant comments): “Identification of writers’ methods. Some reference to subject terminology.”</li><li><b>Level 3</b> (explained, structured comments): “Explained/relevant comments on writer’s methods with some relevant use of subject terminology. Identification of effects of writer’s methods to create meanings.”</li><li><b>Level 4</b> (clear understanding): “Clear explanation of writer’s methods with appropriate use of relevant subject terminology. Understanding of effects of writer’s methods to create meanings.”</li></ul>Naming “a list” with no effect = Level 2. Quote + effect = Level 3. Quote + effect + So What, every time = heading for Level 4."
+   },
+   {
+    "h": "AQA’s indicative content for this question (June 2024)",
+    "html": "<b>AO1:</b> Scrooge’s reflections on looking at his own corpse; the role of the Ghost of Christmas Yet to Come to instil fear in Scrooge; the role and effect of the other ghosts; any of the sights Scrooge has been shown and the effect they have had upon him; what Scrooge learns at the end of the novel.<br><b>AO2:</b> contrast between the glee of the woman and Scrooge’s emotions; imagery of light and dark; language used to present Scrooge’s horror and fear, eg ‘shuddering’, ‘recoiled in terror’; language used to present the corpse; contrast with noble qualities of life and mankind.<br><b>AO3:</b> Scrooge’s redemption; ideas about society and responsibility for others; ideas about morality and treatment of others; ideas about Victorian society and attitudes towards poverty and suffering; ideas about selfishness and altruism."
+   }
+  ],
+  "footer": "Written for Ember. Question and extract: AQA English Literature 8702/1, June 2024, Q08 (extract-only version for practice). © AQA, used for private practice. Text of A Christmas Carol is in the public domain."
+ }
+}

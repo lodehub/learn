@@ -1,0 +1,274 @@
+{
+ "kicker": "Ember · Maths · Week 8",
+ "title": "Types of data and grouped tables",
+ "sub": "On 7 Dec you wrote that you don’t really understand whether data is quantitative or qualitative, and that you find it hard to say <b>why</b>. So this week starts with <b>Learn it</b> boxes: two questions that sort any data, then the tables with classes like 1–5, 6–10 from 8 Dec, then three parts of a real AQA question. About 20 minutes on screen, then the written paper.",
+ "skill": "Written method and checking: say <b>why</b> in a full sentence.",
+ "target": "AQA asks you to describe data with the right words and to <b>show working</b> (“You must show your working”). The method: ask the two questions (numbers? counted or measured?), then write the answer with “because”.",
+ "print": "week8-types-of-data-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: equations with x on both sides. From memory.",
+   "blocks": [
+    {
+     "type": "num",
+     "id": "w1",
+     "h": "Say the sign",
+     "q": "Solve 8x − 5 = 3x + 20",
+     "answer": "5",
+     "traps": [{"value": "3", "msg": "−5 moves across as <b>+5</b>: 20 + 5 = 25, so 5x = 25."}],
+     "why": "8x − 3x = 5x; 20 + 5 = 25; 5x = 25, so x = 5. Check: 35 = 35 ✓."
+    },
+    {
+     "type": "num",
+     "id": "w2",
+     "h": "More x on the right",
+     "q": "Solve 2x + 9 = 5x − 3",
+     "answer": "4",
+     "traps": [{"value": "2", "msg": "−3 moves across as <b>+3</b>: 9 + 3 = 12, so 12 = 3x."}],
+     "why": "Take 2x from both sides: 9 = 3x − 3. Add 3: 12 = 3x, so x = 4. Check: 17 = 17 ✓."
+    },
+    {
+     "type": "mc",
+     "id": "w3",
+     "h": "Which letter stays the same?",
+     "q": "The points (3, −1), (3, 4) and (3, 9) are on a straight line. What is its equation?",
+     "o": ["y = 3", "x = 3", "y = 3x"],
+     "c": 1,
+     "why": "Circle the number that stays the same: every <b>x</b> is 3, so the line is x = 3 (straight up and down)."
+    }
+   ]
+  },
+  {
+   "h": "2. Two questions sort any data",
+   "time": "6 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: the two questions</b><ul class=\"pr-facts\"><li><b>Question 1: is it numbers?</b><br>No, it is words or categories (eye colour, favourite film, type of pet) → <b>qualitative</b>. Think <b>qual</b>ity = what <b>kind</b>.<br>Yes, it is numbers → <b>quantitative</b>. Think <b>quant</b>ity = how <b>many</b> or how <b>much</b>.</li><li><b>Question 2 (only for numbers): did you count it or measure it?</b><br><b>Counted</b> → <b>discrete</b>: only certain values, with gaps between them. You can have 2 or 3 brothers, never 2.6. (Shoe size is discrete too: 5, 5½, 6 and nothing in between.)<br><b>Measured</b> → <b>continuous</b>: any value in a range. Height, mass, time and temperature can be 1.52 m or 1.5237 m: you can always measure more exactly.</li><li><b>The “why” sentence</b> (this is what you said you find hard):<br>“It is <b>continuous</b> data <b>because</b> time is measured, so it can take any value, such as 12.37 seconds.”<br>“It is <b>discrete</b> data <b>because</b> goals are counted, so you can only score whole numbers.”</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "d1",
+     "h": "Sort it",
+     "q": "The favourite film genre of each student in a class.",
+     "o": ["Qualitative", "Quantitative and discrete", "Quantitative and continuous"],
+     "c": 0,
+     "why": "Comedy, horror, action: words, not numbers. So it is qualitative."
+    },
+    {
+     "type": "mc",
+     "id": "d2",
+     "h": "Sort it",
+     "q": "The number of pets each student has.",
+     "o": ["Qualitative", "Quantitative and discrete", "Quantitative and continuous"],
+     "c": 1,
+     "why": "Numbers, so quantitative. You <b>count</b> pets (0, 1, 2…), never 1.4 pets, so it is discrete."
+    },
+    {
+     "type": "mc",
+     "id": "d3",
+     "h": "Sort it",
+     "q": "The time each student takes to run 100 m.",
+     "o": ["Qualitative", "Quantitative and discrete", "Quantitative and continuous"],
+     "c": 2,
+     "why": "Time is <b>measured</b>, so it can be 14.2 s or 14.23 s: continuous."
+    },
+    {
+     "type": "mc",
+     "id": "d4",
+     "h": "The tricky one",
+     "q": "The shoe size of each student.",
+     "o": ["Qualitative", "Quantitative and discrete", "Quantitative and continuous"],
+     "c": 1,
+     "why": "Shoe sizes are numbers, but only certain ones (5, 5½, 6): there is no size 5.3. Gaps between the values = discrete. (Foot <b>length</b> in cm would be continuous.)"
+    },
+    {
+     "type": "mc",
+     "id": "d5",
+     "h": "Sort it",
+     "q": "The mass of each apple in a bag.",
+     "o": ["Qualitative", "Quantitative and discrete", "Quantitative and continuous"],
+     "c": 2,
+     "why": "Mass is measured on scales, so it can take any value (152.4 g): continuous."
+    },
+    {
+     "type": "write",
+     "id": "d6",
+     "marks": 2,
+     "rows": 3,
+     "h": "Say why",
+     "q": "Lily says, “The temperature at midday each day is discrete data, because it is a number.” Is she right? Explain your answer.",
+     "starters": ["Lily is wrong because…", "Temperature is measured, so…"],
+     "minWords": 15,
+     "mark": {
+      "points": [
+       {"t": "says Lily is wrong: it is continuous (being a number only makes it quantitative)", "m": 1},
+       {"t": "gives the reason: temperature is measured, so it can take any value (e.g. 12.4 °C)", "m": 1}
+      ],
+      "note": "Same idea in your own words counts. Point to the words “measured” (or “any value”) before you tick the second mark."
+     }
+    }
+   ]
+  },
+  {
+   "h": "3. Grouped frequency tables",
+   "time": "6 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: classes</b><ul class=\"pr-facts\"><li>When there is lots of data, we put it in <b>groups</b> called <b>classes</b> (or class intervals). The <b>frequency</b> is how many values are in each class.</li><li><b>Discrete</b> data uses classes like <b>1–5, 6–10, 11–15</b>. No gaps are needed, because there is nothing between 5 and 6.</li><li><b>Continuous</b> data uses inequalities like <b>0 &lt; t ≤ 2, 2 &lt; t ≤ 4</b>. Read “0 &lt; t ≤ 2” as “more than 0, up to <b>and including</b> 2”. So 2 goes in 0 &lt; t ≤ 2, and 2.1 goes in 2 &lt; t ≤ 4. The line under ≤ means “or equal to”.</li><li><b>Total</b> = add up the frequencies. The <b>modal class</b> = the class with the <b>highest frequency</b> (not the biggest numbers).</li><li><b>Median class</b>: the middle value. With 21 values the middle one is the 11th: add up the frequencies from the top until you reach 11. (With a large total like 380, use half of it: about the 190th.)</li><li>Once data is grouped, you <b>don’t know the exact values</b> any more: only which class each one is in.</li></ul><table class=\"pr-table\"><tr><th>Time, t (minutes)</th><th>Frequency</th></tr><tr><td>0 &lt; t ≤ 5</td><td>4</td></tr><tr><td>5 &lt; t ≤ 10</td><td>9</td></tr><tr><td>10 &lt; t ≤ 15</td><td>6</td></tr><tr><td>15 &lt; t ≤ 20</td><td>2</td></tr></table><p class=\"pr-note\">Table A: the time 21 students took to walk to school (used in the next four questions).</p>"
+    },
+    {
+     "type": "mc",
+     "id": "g1",
+     "h": "Which class?",
+     "q": "Table A. Sam took exactly 10 minutes. Which class is Sam in?",
+     "o": ["5 &lt; t ≤ 10", "10 &lt; t ≤ 15"],
+     "c": 0,
+     "why": "≤ 10 means “up to and including 10”, so 10 goes in 5 &lt; t ≤ 10. The next class starts <b>after</b> 10."
+    },
+    {
+     "type": "num",
+     "id": "g2",
+     "h": "Total",
+     "q": "Table A. Check the total: how many students are in the table?",
+     "answer": "21",
+     "why": "4 + 9 + 6 + 2 = 21."
+    },
+    {
+     "type": "mc",
+     "id": "g3",
+     "h": "Modal class",
+     "q": "Table A. What is the modal class?",
+     "o": ["15 &lt; t ≤ 20 (the biggest times)", "5 &lt; t ≤ 10 (frequency 9)", "9"],
+     "c": 1,
+     "why": "Modal = most common, so look for the <b>highest frequency</b> (9). The answer is the class, not the number 9."
+    },
+    {
+     "type": "steps",
+     "id": "g4",
+     "h": "Median class, with working",
+     "q": "Table A. Which class contains the median?",
+     "steps": [
+      {"p": "21 students: the middle one is the ?th", "answer": "11", "hint": "(21 + 1) ÷ 2"},
+      {"p": "Running total: the first class has 4. The first two classes have 4 + 9 = ?", "answer": "13", "hint": "4 + 9"},
+      {"p": "The 11th student is in the second class, which ends at t ≤ ?", "answer": "10", "hint": "The 5th to 13th students are in 5 &lt; t ≤ 10."}
+     ],
+     "why": "The 11th value is in <b>5 &lt; t ≤ 10</b>. Write the running totals as your working: 4, 13 → the 11th is in the second class."
+    }
+   ]
+  },
+  {
+   "h": "4. A real AQA question",
+   "time": "5 min",
+   "sub": "GCSE Higher. You have every step you need.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p class=\"pr-note\">AQA Maths 8300/2H, June 2019, Q9</p><p>In a sport, injury time is added time played at the end of a match.<br>The table shows the injury time, <i>t</i> (minutes) played in 380 matches.</p><table class=\"pr-table\"><tr><th>Injury time, <i>t</i> (minutes)</th><th>Frequency</th></tr><tr><td>0 &lt; <i>t</i> ≤ 2</td><td>59</td></tr><tr><td>2 &lt; <i>t</i> ≤ 4</td><td>158</td></tr><tr><td>4 &lt; <i>t</i> ≤ 6</td><td>106</td></tr><tr><td>6 &lt; <i>t</i> ≤ 8</td><td>45</td></tr><tr><td>8 &lt; <i>t</i> ≤ 10</td><td>12</td></tr></table>"
+    },
+    {
+     "type": "mc",
+     "id": "q1",
+     "h": "Q9 (a)",
+     "source": "AQA Maths 8300/2H, June 2019, Q9(a)",
+     "marks": 1,
+     "stem": "On paper the four words are continuous, discrete, grouped, ungrouped. On screen, choose the pair.",
+     "q": "Circle the <b>two</b> words that describe the data.",
+     "o": ["discrete and grouped", "continuous and grouped", "continuous and ungrouped", "discrete and ungrouped"],
+     "c": 1,
+     "why": "Time is <b>measured</b>, so continuous. It is in classes, so grouped.",
+     "ms": "continuous <b>and</b> grouped <b>B1</b><br><i>Our working: the official mark scheme for this paper is not in our archive.</i>"
+    },
+    {
+     "type": "steps",
+     "id": "q2",
+     "h": "Q9 (b)",
+     "source": "AQA Maths 8300/2H, June 2019, Q9(b)",
+     "marks": 2,
+     "q": "Which class interval contains the median?<br>You <b>must</b> show your working.",
+     "steps": [
+      {"p": "380 matches: half of 380 = ? (the median is about the 190th value)", "answer": ["190", "190.5"], "marks": 1, "hint": "380 ÷ 2"},
+      {"p": "Running total: 59 + 158 = ?", "answer": "217", "hint": "59 is less than 190, so keep adding"},
+      {"p": "217 is past 190, so the median is in the class that ends at t ≤ ?", "answer": "4", "marks": 1, "hint": "The second class"}
+     ],
+     "why": "Answer: 2 &lt; t ≤ 4. Working to write: 380 ÷ 2 = 190; 59, 59 + 158 = 217, so the 190th is in the second class.",
+     "ms": "Working that finds the middle position (190 or 190.5) and a running total (59, 217) <b>M1</b><br>2 &lt; t ≤ 4 <b>A1</b><br><i>Our working: the official mark scheme for this paper is not in our archive. “You must show your working”: an answer with no working may score 0.</i>"
+    },
+    {
+     "type": "steps",
+     "id": "q3",
+     "h": "Q9 (c)",
+     "source": "AQA Maths 8300/2H, June 2019, Q9(c)",
+     "marks": 2,
+     "q": "What percentage of the matches had <b>more than</b> 6 minutes of injury time?",
+     "steps": [
+      {"p": "More than 6 minutes = the last two classes: 45 + 12 = ?", "answer": "57", "marks": 1, "hint": "6 &lt; t ≤ 8 and 8 &lt; t ≤ 10", "traps": [{"value": "163", "msg": "“More than 6” starts <b>after</b> 6: only the last two classes (45 and 12)."}]},
+      {"p": "57 out of 380 as a percentage: 57 ÷ 380 × 100 = ? %", "answer": "15", "marks": 1, "hint": "Calculator allowed on this paper"}
+     ],
+     "why": "57 ÷ 380 × 100 = 15%.",
+     "ms": "45 + 12 or 57, or 57 ÷ 380 <b>M1</b><br>15 <b>A1</b><br><i>Our working: the official mark scheme for this paper is not in our archive.</i>"
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {"type": "info", "tone": "big", "html": "Print the written paper and do it by hand. Every “why” answer is a full sentence with <b>because</b>; every table question shows its working (running totals). Answers on the last page: mark it yourself, then tell Papa your score."}
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I can say qualitative (words) or quantitative (numbers).",
+      "I can say discrete (counted) or continuous (measured), with a reason.",
+      "I know 0 &lt; t ≤ 2 includes 2 but not 0.",
+      "I find the modal class from the highest frequency.",
+      "I find the median class with a running total, and write the totals down."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Is your height discrete or continuous? Why? And what about the number of people in your family?”",
+     "note": "For the parent: listen for “continuous, because height is measured, so it can be any value” and “discrete, because people are counted”. If she says only “because it’s a number”, ask “counted or measured?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Maths Week 8: types of data and grouped tables (written)",
+  "sub": "Ember · Calculator allowed · about 20 minutes · 20 marks",
+  "intro": "<b>Skill: written method and checking.</b> “Why” answers are full sentences with <b>because</b>. Table answers show the working (totals, running totals).",
+  "blocks": [
+   {"marks": 4, "q": "1. Write the type of data for each: <b>qualitative</b>, <b>discrete</b> or <b>continuous</b>.<br>(a) the number of cars in a car park &nbsp; (b) the colour of each car &nbsp; (c) the length of each car &nbsp; (d) the number of doors on each car", "lines": 3},
+   {"marks": 2, "q": "2. Explain why the time a battery lasts is continuous data.", "lines": 3},
+   {"marks": 2, "q": "3. Ben counts the books each student read this term. He says this is continuous data. Is he right? Explain your answer.", "lines": 3},
+   {"marks": 5, "q": "4. The table shows the number of goals scored in 30 football matches.<br><br><table class=\"pr-table\"><tr><th>Goals</th><th>Frequency</th></tr><tr><td>0–1</td><td>11</td></tr><tr><td>2–3</td><td>12</td></tr><tr><td>4–5</td><td>5</td></tr><tr><td>6–7</td><td>2</td></tr></table><br>(a) Is this data discrete or continuous? Give a reason. <b>(1)</b><br>(b) Write down the modal class. <b>(1)</b><br>(c) Which class contains the median? Show your working. <b>(2)</b><br>(d) How many matches had more than 3 goals? <b>(1)</b>", "lines": 7, "pageBreak": true},
+   {"marks": 3, "q": "5. Here are the masses, in grams, of 12 apples.<br>&nbsp;&nbsp;142 &nbsp; 156 &nbsp; 160 &nbsp; 138 &nbsp; 171 &nbsp; 150 &nbsp; 165 &nbsp; 147 &nbsp; 160 &nbsp; 153 &nbsp; 144 &nbsp; 169<br>Complete the frequency table.<br><br><table class=\"pr-table\"><tr><th>Mass, m (grams)</th><th>Tally</th><th>Frequency</th></tr><tr><td>130 &lt; m ≤ 140</td><td style=\"min-width:40mm\"></td><td style=\"min-width:20mm\"></td></tr><tr><td>140 &lt; m ≤ 150</td><td></td><td></td></tr><tr><td>150 &lt; m ≤ 160</td><td></td><td></td></tr><tr><td>160 &lt; m ≤ 170</td><td></td><td></td></tr><tr><td>170 &lt; m ≤ 180</td><td></td><td></td></tr></table>", "lines": 1},
+   {"marks": 4, "source": "AQA Maths 8300/1H, June 2017, Q6", "q": "6. The table shows information about the times for 10 people to complete a task.<br><br><table class=\"pr-table\"><tr><th>Time, <i>t</i> (minutes)</th><th>Frequency</th></tr><tr><td>0 &lt; <i>t</i> ≤ 20</td><td>1</td></tr><tr><td>20 &lt; <i>t</i> ≤ 40</td><td>6</td></tr><tr><td>40 &lt; <i>t</i> ≤ 60</td><td>3</td></tr></table><br>These statements are about the mean and range of the actual times.<br>Tick the correct box for each statement.<br><br><table class=\"pr-table\"><tr><th></th><th>True</th><th>False</th></tr><tr><td>The mean could be less than 20 minutes</td><td style=\"min-width:15mm\"></td><td style=\"min-width:15mm\"></td></tr><tr><td>The mean could be more than 40 minutes</td><td></td><td></td></tr><tr><td>The mean could be less than 40 minutes</td><td></td><td></td></tr><tr><td>The range could be more than 40 minutes</td><td></td><td></td></tr><tr><td>The range could be less than 40 minutes</td><td></td><td></td></tr><tr><td>The range could be more than 60 minutes</td><td></td><td></td></tr></table>", "lines": 0}
+  ],
+  "selfcheck": [
+   "Q1: I asked the two questions (numbers? counted or measured?) for each one.",
+   "Q2, Q3: my reason uses the word measured or counted.",
+   "Q4: I wrote the running totals for the median.",
+   "Q5: 160 went in 150 &lt; m ≤ 160 (it includes 160), and my frequencies add up to 12.",
+   "Reflection: which do I still mix up, discrete and continuous, or the classes with &lt; and ≤?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1.</b> (a) discrete (b) qualitative (c) continuous (d) discrete <b>(1 each)</b>.</li><li><b>2.</b> Time is measured <b>(1)</b>, so it can take any value, e.g. 9.35 hours <b>(1)</b>.</li><li><b>3.</b> No, it is discrete <b>(1)</b>, because books are counted, so only whole numbers <b>(1)</b>.</li><li><b>4.</b> (a) Discrete, because goals are counted <b>(1)</b>. (b) 2–3 <b>(1)</b>. (c) Middle of 30 is the 15th/16th; running totals 11, 23 <b>(1)</b>, so 2–3 <b>(1)</b>. (d) 5 + 2 = 7 <b>(1)</b>.</li><li><b>5.</b> 130–140: 1 (138); 140–150: 4 (142, 147, 150, 144); 150–160: 4 (156, 160, 153, 160); 160–170: 2 (165, 169); 170–180: 1 (171). <b>3</b> marks all correct, <b>2</b> for 4 rows correct, <b>1</b> for 3 rows correct.</li><li><b>6. (AQA June 2017 1H Q6), official mark scheme:</b> False, True, True, True, True, False. <b>B4</b> for all 6 correct; B3 for 5 correct; B2 for 4 correct; B1 for 3 correct.<br><i>Why: the 1 person is somewhere 0–20, 6 are 20–40, 3 are 40–60, so the smallest possible mean is about (0 + 6×20 + 3×40) ÷ 10 = 24, and the biggest about (20 + 6×40 + 3×60) ÷ 10 = 44. The range is at least just over 20 and at most just under 60.</i></li></ul>Score: ____ / 20"
+   }
+  ],
+  "footer": "Written for Ember in AQA style. Includes AQA Mathematics 8300/1H June 2017 Q6; on screen 8300/2H June 2019 Q9(a)–(c). © AQA, used for private practice."
+ }
+}

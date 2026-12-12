@@ -1,0 +1,339 @@
+{
+ "kicker": "Ember · History · Week 8",
+ "title": "Why did Cortés win? Ships, steel and horses: So What?",
+ "sub": "On 7 Dec you wrote: “he built massive ships … then he defeated everyone and then his main thing to success was his technology, guns and horses and ships.” This week we check that sentence and turn the technology into real evidence. Your smallpox So What last week was your best yet (2/2): same habit again. After each Evidence sentence, what did people <b>want</b>, <b>fear</b> or <b>believe</b>? About 15 minutes on screen, then two paragraphs on paper.",
+ "skill": "So What? (one habit: after every Evidence sentence, one more sentence on what people wanted, feared or believed).",
+ "target": "AQA Level 3 needs developed explanation: the evidence, then what it shows. A grounded So What <b>names the group</b> (not just “they”), says what they wanted, feared or believed, and points back at the exact words of the evidence.",
+ "print": "week8-why-cortes-won-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: the Aztecs, from memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Who is “they”?",
+     "q": "You wrote: “This might have made them feel that they could have had a lot of power and maybe brought the disease there on purpose … They might have been scared of cortes and his army.” Which version makes it clear who is who?",
+     "o": [
+      "They might have thought they had power and brought it on purpose. They were scared of them.",
+      "This suggests the Aztecs feared the Spanish had a terrible power, and even believed the Spanish had brought the disease on purpose, because it killed even their ruler.",
+      "This shows smallpox was very bad."
+     ],
+     "c": 1,
+     "why": "Your idea was excellent (2/2). The only fix: “they” meant the Spanish in one place and the Aztecs in the next. Name the group every time."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Who took whom?",
+     "q": "You wrote: “cortes was welcomed by moctezuma. He was later taken prisoner by cortes.” What is the problem?",
+     "o": [
+      "Nothing: it is clear.",
+      "“He” sounds like Cortés, so it says Cortés took himself prisoner. Name him: “Moctezuma was later taken prisoner by Cortés.”",
+      "It needs more adjectives."
+     ],
+     "c": 1,
+     "why": "“He” points back to the last man named. When two people are in one sentence, use names. (And capitals: Cortés, Moctezuma.)"
+    }
+   ]
+  },
+  {
+   "h": "2. The facts you need",
+   "time": "4 min",
+   "sub": "Short facts, B1 to B7. Use them with last week’s A1–A8 and your class notes.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p>Check each fact against your exercise book. If your book says something different, trust your book and tell Papa.</p><ul class=\"pr-facts\">\n<li><b>B1</b> <i>(1519)</i> Cortés landed with about 500 soldiers, about <b>16 horses</b>, a few small <b>cannon</b> and some <b>guns</b> and crossbows.</li>\n<li><b>B2</b> The Spanish had <b>steel</b> swords, helmets and armour. Aztec warriors fought with wooden clubs edged with sharp <b>obsidian</b> (volcanic glass) and wore thick padded cotton armour.</li>\n<li><b>B3</b> The Aztecs had never seen horses before. On open ground a soldier on a horse could charge fast and see over the fighting; in the narrow streets and canals of Tenochtitlan horses were much less useful.</li>\n<li><b>B4</b> Spanish guns and cannon were few, slow to reload, and the gunpowder could run out. Their noise and smoke were terrifying at first.</li>\n<li><b>B5</b> <i>(1520–1521)</i> After the Sad Night, Cortés had about <b>13 small sailing ships</b> (called brigantines) built <b>in pieces</b> at Tlaxcala. Thousands of <b>Tlaxcalans</b> carried the pieces over the mountains to the lake, where the ships were put together and launched in 1521.</li>\n<li><b>B6</b> <i>(1521)</i> Tenochtitlan was an island. The ships controlled the lake, so canoes could not bring food and fresh water into the city, and they guarded the Spanish attacking along the causeways (roads across the lake).</li>\n<li><b>B7</b> Historians today argue that technology alone could not have beaten a city of perhaps 200,000 people: the tens of thousands of allies (A4) and smallpox (A7) mattered as much, or more.</li></ul>"
+    }
+   ]
+  },
+  {
+   "h": "3. Check your own sentence",
+   "time": "4 min",
+   "sub": "From your 7 Dec note. Good historians check their own claims first.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "k1",
+     "h": "“Massive ships”",
+     "q": "You wrote: “he built massive ships”. What does B5 say?",
+     "o": [
+      "Supported",
+      "Not quite: they were about 13 <b>small</b> ships, built in pieces so they could be carried. “Massive” would be wrong.",
+      "Source needed"
+     ],
+     "c": 1,
+     "why": "Check size words. The clever part is that they were small enough to carry over mountains in pieces."
+    },
+    {
+     "type": "mc",
+     "id": "k2",
+     "h": "Why the ships?",
+     "q": "You wrote that he built the ships “because he wanted to get to tenochtitlan from tlaxcala”. What do B5 and B6 say?",
+     "o": [
+      "Supported: the ships sailed from Tlaxcala to Tenochtitlan.",
+      "Partly: the ships were <b>built</b> at Tlaxcala, but they were carried to the lake. Their job was to control the lake around the island city and cut off its food and water.",
+      "Not supported: there were no ships."
+     ],
+     "c": 1,
+     "why": "Tlaxcala is in the mountains, not on the lake: the ships couldn’t sail from there. Your “because” needs the real reason: to cut off an island city."
+    },
+    {
+     "type": "mc",
+     "id": "k3",
+     "h": "“His main thing to success was his technology”",
+     "q": "Is this claim supported by B1–B7 and A4, A7?",
+     "o": [
+      "Supported: the Spanish had guns, so they won.",
+      "Check: technology helped (B2, B5, B6), but B7, A4 and A7 show allies and smallpox mattered as much or more. “Main” needs comparing reasons, not just one.",
+      "Not supported: technology did not matter at all."
+     ],
+     "c": 1,
+     "why": "Say exactly as much as the evidence shows. “Technology helped” is supported; “technology was the main thing” is a judgement that needs the other reasons weighed too."
+    },
+    {
+     "type": "mc",
+     "id": "k4",
+     "h": "“He defeated everyone”",
+     "q": "You wrote: “then he defeated everyone”. What is wrong with it?",
+     "o": [
+      "Nothing.",
+      "It is sweeping and vague: who, when, where? Thousands of Tlaxcalans fought <b>with</b> him (A4). Better: “In August 1521 Tenochtitlan fell after a siege (A8).”",
+      "It is too long."
+     ],
+     "c": 1,
+     "why": "“Everyone” is almost never true. Replace it with a named group, a place and a date."
+    }
+   ]
+  },
+  {
+   "h": "4. So What? Wanted, feared, believed",
+   "time": "8 min",
+   "sub": "Pick the grounded So What, then write your own.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "e1",
+     "h": "Steel against obsidian",
+     "q": "Evidence (B2): “The Spanish had steel swords, helmets and armour. Aztec warriors fought with wooden clubs edged with obsidian.” Which So What is grounded?",
+     "o": [
+      "This shows the Spanish were better than the Aztecs.",
+      "This suggests the Spanish believed their steel armour would protect them, so a small army dared to fight much bigger ones.",
+      "This led to the fall of Tenochtitlan."
+     ],
+     "c": 1,
+     "why": "It names a group, says what they believed, and points back at “steel armour”. “Better” is a sweeping judgement; “led to the fall” is a consequence (a later habit, the Domino)."
+    },
+    {
+     "type": "mc",
+     "id": "e2",
+     "h": "The ships",
+     "q": "Evidence (B5, B6): “Cortés had 13 small ships built in pieces … The ships controlled the lake, so canoes could not bring food and fresh water into the city.” Which So What is about what Cortés believed?",
+     "o": [
+      "This suggests Cortés believed he could not take an island city by attacking along the roads alone, so he planned to starve it out instead.",
+      "This shows Cortés liked boats.",
+      "This shows the Aztecs were hungry."
+     ],
+     "c": 0,
+     "why": "After the Sad Night (A6), Cortés knew a straight attack had failed. The ships show a new plan: cut the city off. That is a belief about how to win, pointing back at “food and fresh water”."
+    },
+    {
+     "type": "mc",
+     "id": "e3",
+     "h": "Horses",
+     "q": "Evidence (B3): “The Aztecs had never seen horses before.” Which So What stays close to the evidence?",
+     "o": [
+      "This proves the Aztecs were scared of everything.",
+      "This suggests that, at first, Aztec warriors feared horses as something new and unknown that they did not yet know how to fight.",
+      "This shows horses are fast."
+     ],
+     "c": 1,
+     "why": "“At first” and “suggests” are honest: B3 also says horses were less useful in the city, so the fear may not have lasted. “Scared of everything” goes far beyond the evidence."
+    },
+    {
+     "type": "write",
+     "id": "e4",
+     "marks": 2,
+     "rows": 3,
+     "h": "Your So What: the Tlaxcalan carriers",
+     "q": "Evidence (B5): “Thousands of Tlaxcalans carried the pieces of 13 ships over the mountains to the lake.” Write <b>one</b> So What: what does this suggest the <b>Tlaxcalans</b> wanted, feared or believed?",
+     "starters": [
+      "This suggests the Tlaxcalans…",
+      "They were willing to carry ships over mountains because…"
+     ],
+     "minWords": 15,
+     "mark": {
+      "points": [
+       {
+        "t": "it points back at the evidence: carrying ships, heavy work, over the mountains, thousands of them",
+        "m": 1
+       },
+       {
+        "t": "it says what the Tlaxcalans wanted, feared or believed (e.g. wanted the Aztecs beaten so badly they would do the hardest work; believed the Spanish could free them from the Aztecs and their tribute), naming the Tlaxcalans",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your own words, counts. Point to the words in your answer before you tick. Last week you earned 2 and ticked 0."
+     }
+    },
+    {
+     "type": "write",
+     "id": "e5",
+     "marks": 3,
+     "rows": 4,
+     "h": "Your 7 Dec sentence, rebuilt",
+     "q": "Rewrite your 7 Dec sentence about Cortés’s ships as one Evidence sentence with a <b>date</b> and the right size and purpose of the ships, in your own words. Then add a So What about what Cortés <b>or</b> the Aztecs wanted, feared or believed.",
+     "starters": [
+      "In 1521 Cortés…",
+      "This suggests that…"
+     ],
+     "minWords": 30,
+     "mark": {
+      "points": [
+       {
+        "t": "a date (1520 or 1521) and the ships described correctly (small, built in pieces, about 13)",
+        "m": 1
+       },
+       {
+        "t": "the real purpose: to control the lake and cut off the island city’s food and water, in your own words (not copied from B5–B6)",
+        "m": 1
+       },
+       {
+        "t": "a So What naming Cortés or the Aztecs and what they wanted, feared or believed, pointing back at the ships",
+        "m": 1
+       }
+      ],
+      "note": "Point to each part before you tick. Last week your dates tick was exactly right: well done."
+     }
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "20 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper. Write two paragraphs: one on Spanish technology, one on another reason (allies or smallpox). Each needs two Evidence sentences with dates, and a So What after each. Then do the claim check table."
+    }
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "Every Evidence sentence has a date or a place.",
+      "Every Evidence sentence has a So What after it.",
+      "Each So What names the group (not just “they”) and what they wanted, feared or believed.",
+      "No sweeping words (“everyone”, “massive”, “the main thing”) unless the evidence proves it.",
+      "I ticked every mark I could point to in my answer."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Why did Cortés have ships built in pieces and carried over the mountains?”",
+     "note": "For the parent: listen for “Tenochtitlan was on an island in a lake, so ships could control the lake and stop food and water getting in; the first attack had failed (the Sad Night), so he needed a new plan.” Then ask “So what does that tell us about the Tlaxcalans, who carried them?” (they wanted the Aztecs beaten badly enough to do the hardest work). Ask without her answer in front of her (graduation rule)."
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "History Week 8: why did Cortés win? So What? (written)",
+  "sub": "Ember · Two paragraphs · about 20 minutes",
+  "intro": "<b>Skill: So What?</b> After every Evidence sentence, one more sentence: what did this show people <b>wanted</b>, <b>feared</b> or <b>believed</b>? Name the group. Use the facts A1–A8 (Week 7) and B1–B7 (on screen) or your class notes.",
+  "blocks": [
+   {
+    "type": "table",
+    "h": "Plan (5 min)",
+    "cols": [
+     "",
+     "Evidence, with a date (fact number)",
+     "So what? Who wanted, feared or believed what?"
+    ],
+    "rows": [
+     [
+      "Technology 1",
+      "",
+      ""
+     ],
+     [
+      "Technology 2",
+      "",
+      ""
+     ],
+     [
+      "Other reason 1",
+      "",
+      ""
+     ],
+     [
+      "Other reason 2",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "marks": 12,
+    "q": "Explain why the Spanish were able to conquer the Aztecs by 1521.<br><br>Paragraph 1: Spanish technology (steel, horses, guns or the ships).<br>Paragraph 2: one other reason (the allies or smallpox).<br>Each paragraph: a Point, two Evidence sentences with dates, a So What after each, and a last sentence back to the question.",
+    "lines": 24,
+    "pageBreak": true
+   },
+   {
+    "type": "table",
+    "h": "Claim check: is each claim in the facts?",
+    "cols": [
+     "Claim",
+     "Fact number, or “source needed”",
+     "Supported / check / source needed"
+    ],
+    "rows": [
+     [
+      "“Cortés built massive ships.”",
+      "",
+      ""
+     ],
+     [
+      "“The Spanish won because of their technology.”",
+      "",
+      ""
+     ],
+     [
+      "“Thousands of Tlaxcalans helped the Spanish.”",
+      "",
+      ""
+     ],
+     [
+      "“The Aztecs had never seen horses.”",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "selfcheck": [
+   "Each paragraph starts with one clear Point.",
+   "All four Evidence sentences have a date or a place.",
+   "Each So What names a group and says what they wanted, feared or believed, pointing back.",
+   "Each paragraph ends back at the question.",
+   "Capital letters for Spain, Mexico, Cortés, Moctezuma, Tenochtitlan, Tlaxcala and the Aztecs.",
+   "Reflection: which So What was easiest to add? Which claim was hardest to check?"
+  ],
+  "marking": [
+   {
+    "h": "What strong paragraphs do (AQA Level 3: developed explanation)",
+    "html": "<ul><li><b>Point 1:</b> e.g. “One reason the Spanish were able to conquer the Aztecs was their technology.”</li><li><b>Evidence + So What:</b> B2 steel armour, then what the Spanish <i>believed</i> (it would protect them, so a small army dared to fight); B5–B6 with “1521”: 13 small ships cut off the island’s food and water, then what Cortés <i>believed</i> (a straight attack had failed, so he planned to starve the city).</li><li><b>Point 2:</b> e.g. “However, the Spanish did not win on their own.” A4 with “1519”: the Tlaxcalans joined Cortés, then what they <i>wanted</i> (to be free of the Aztecs and their tribute); or A7 with “1520”: smallpox, then what the Aztecs <i>feared</i>.</li><li><b>Link:</b> back to the question each time.</li></ul><b>Claim check answers:</b> “massive ships”: not supported (B5: about 13 small ships, built in pieces). “Because of their technology”: check (B2, B5, B6 show it helped, but B7, A4, A7 show allies and disease mattered as much or more). “Thousands of Tlaxcalans helped”: supported (A4, B5). “Never seen horses”: supported (B3)."
+   }
+  ],
+  "footer": "Written for Ember. Facts summarised for this sheet; check them against your class notes. Question in AQA format (Explain why, developed explanation)."
+ }
+}

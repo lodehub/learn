@@ -1,5 +1,5 @@
 {
-  "currentWeek": 7,
+  "currentWeek": 8,
   "checkin": "weekly/check-in/",
   "daily": {
     "path": "weekly/today/",
@@ -140,11 +140,23 @@
       "path": "english/week7-cratchits/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Language analysis",
       "print": "english/week7-cratchits/week7-cratchits-written.pdf",
       "printTitle": "Week 7 written: real GCSE question, extract only",
-      "week": 7
+      "week": 7,
+      "term": "Autumn"
+    },
+    {
+      "title": "English Week 8: the deathbed, what Scrooge learns (Quote, effect, So What, A Christmas Carol)",
+      "path": "english/week8-yet-to-come/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Language analysis",
+      "print": "english/week8-yet-to-come/week8-yet-to-come-written.pdf",
+      "printTitle": "Week 8 written: real GCSE question, extract only",
+      "week": 8
     },
     {
       "title": "Algebra Quest",
@@ -279,11 +291,23 @@
       "path": "maths/week7-x-both-sides/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Equations",
       "print": "maths/week7-x-both-sides/week7-x-both-sides-written.pdf",
       "printTitle": "Week 7 written: with an AQA question",
-      "week": 7
+      "week": 7,
+      "term": "Autumn"
+    },
+    {
+      "title": "Maths Week 8: types of data and grouped tables",
+      "path": "maths/week8-types-of-data/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Representing data",
+      "print": "maths/week8-types-of-data/week8-types-of-data-written.pdf",
+      "printTitle": "Week 8 written: with an AQA question",
+      "week": 8
     },
     {
       "title": "Lungs and gas exchange",
@@ -501,11 +525,23 @@
       "path": "science/week7-periodic-table/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Chemistry",
       "print": "science/week7-periodic-table/week7-periodic-table-written.pdf",
       "printTitle": "Week 7 written: with an AQA question",
-      "week": 7
+      "week": 7,
+      "term": "Autumn"
+    },
+    {
+      "title": "Science Week 8: groups, trends and metalloids, the Because Chain",
+      "path": "science/week8-group-trends/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Chemistry",
+      "print": "science/week8-group-trends/week8-group-trends-written.pdf",
+      "printTitle": "Week 8 written: with an AQA question",
+      "week": 8
     },
     {
       "title": "Rome: the 14-day revision road",
@@ -633,11 +669,23 @@
       "path": "history/week7-aztecs/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Aztecs",
       "print": "history/week7-aztecs/week7-aztecs-written.pdf",
       "printTitle": "Week 7 written: one paragraph and a claim check",
-      "week": 7
+      "week": 7,
+      "term": "Autumn"
+    },
+    {
+      "title": "History Week 8: why did Cortés win? Ships, steel and horses, So What?",
+      "path": "history/week8-why-cortes-won/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Aztecs",
+      "print": "history/week8-why-cortes-won/week8-why-cortes-won-written.pdf",
+      "printTitle": "Week 8 written: two paragraphs and a claim check",
+      "week": 8
     },
     {
       "title": "Geography Week 1: megacities and case-study evidence",
@@ -727,10 +775,21 @@
       "path": "french/week5-films/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "print": "french/week5-films/week5-films-written.pdf",
       "printTitle": "Week 5 written: translation and 40 words",
-      "week": 5
+      "week": 5,
+      "term": "Autumn"
+    },
+    {
+      "title": "French Week 8: ça va être génial ! The near future",
+      "path": "french/week8-ca-va-etre/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "print": "french/week8-ca-va-etre/week8-ca-va-etre-written.pdf",
+      "printTitle": "Week 8 written: translation and 40 words",
+      "week": 8
     },
     {
       "title": "Mandarin Lab: build Mandarin one sentence pattern at a time",

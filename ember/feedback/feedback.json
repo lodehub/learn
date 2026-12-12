@@ -915,6 +915,174 @@
         }
       ],
       "next": "Before you tick, find the words in your answer. You earned marks you didn’t give yourself."
+    },
+    {
+      "id": "2026-12-12-maths-week7",
+      "date": "2026-12-12",
+      "subject": "Maths",
+      "tool": "maths/week7-x-both-sides/",
+      "title": "Equations with x on both sides",
+      "mark": "8 / 19 first try (every one right in the end)",
+      "summary": "You finished every equation, including all three AQA questions, and your check on Sam’s answer earned 2/2, and you ticked it 2/2: an exact self-mark. Most first tries slipped on one thing: moving a minus number across.",
+      "items": [
+        {
+          "block": "a2",
+          "q": "Solve 7x − 4 = 3x + 20",
+          "mark": "0 / 1 first try",
+          "good": "You got x = 6 on the second go.",
+          "fix": "First try 4 means you did 20 − 4. The −4 moves across as <b>+4</b>.",
+          "model": "7x − 3x = 4x; 20 + 4 = 24; 4x = 24, so x = 6. Check: 38 = 38 ✓"
+        },
+        {
+          "block": "a3",
+          "q": "Solve 6x + 1 = 2x − 11",
+          "mark": "0 / 1 first try",
+          "good": "You kept the minus sign in the end: x = −3.",
+          "fix": "First try 2.5: the +1 moves across as <b>−1</b>, so −11 − 1 = −12, not 10.",
+          "model": "4x = −12, so x = −3. Check: −17 = −17 ✓"
+        },
+        {
+          "block": "w3",
+          "q": "Gradient of 3y = 6x + 4",
+          "mark": "0 / 1 first try",
+          "good": "Right on the second try (2).",
+          "fix": "Same slip as Week 6: divide <b>everything</b> by 3 first so it starts “y =”.",
+          "model": "y = 2x + [[4/3]], so the gradient is 2."
+        },
+        {
+          "block": "w1",
+          "q": "(−2, 5), (0, 5), (7, 5)",
+          "mark": "0 / 1 first try",
+          "good": "Right on 8 Dec: y = 5.",
+          "fix": "Circle the number that stays the same, then name <b>its</b> letter. Here every y is 5.",
+          "model": "Every y-coordinate is 5, so the line is y = 5."
+        },
+        {
+          "block": "x1",
+          "q": "Explain your check",
+          "mark": "2 / 2",
+          "good": "“3 − 5 is a minus number … 1 + 7 is not a minus number”: a clear check that shows the two sides can’t be equal, then 4x = 12, x = 3.",
+          "fix": "Write the actual numbers: left = −2, right = 8.",
+          "model": "If x = 0.5, the left side is 3 − 5 = −2 and the right side is 1 + 7 = 8, so Sam is wrong. 4x = 12, so x = 3."
+        }
+      ],
+      "next": "Before you move a number across the =, say its sign out loud: “minus 4, so I add 4.”"
+    },
+    {
+      "id": "2026-12-12-science-week7",
+      "date": "2026-12-12",
+      "subject": "Science",
+      "tool": "science/week7-periodic-table/",
+      "title": "Elements and the periodic table",
+      "mark": "9 / 17",
+      "summary": "All three warm-up fixes from last time are now right: pressure at right angles, amino acids, and the independent variable. The new part (the trends in Groups 1 and 7) needs another go, and you ticked 0 on three answers that earned marks.",
+      "items": [
+        {
+          "block": "p2",
+          "q": "Lithium, sodium, potassium: same column",
+          "mark": "0 / 1",
+          "good": "You knew they have similar properties.",
+          "fix": "A <b>column</b> is a <b>group</b>. A row is a period.",
+          "model": "They are in the same group, so they have similar properties."
+        },
+        {
+          "block": "g2",
+          "q": "Caesium in water",
+          "mark": "0 / 1",
+          "good": "You knew caesium reacts.",
+          "fix": "Group 1 gets <b>more</b> reactive going <b>down</b>. Caesium is below potassium, so it reacts even more violently.",
+          "model": "Caesium is further down Group 1 than potassium, so it is more reactive and reacts more violently."
+        },
+        {
+          "block": "g3",
+          "q": "Chlorine or iodine?",
+          "mark": "0 / 1",
+          "good": "You remembered both are in Group 7.",
+          "fix": "Group 7 is the opposite way round: <b>less</b> reactive going down. Chlorine is above iodine, so chlorine is more reactive.",
+          "model": "Chlorine is higher up Group 7, so it is more reactive than iodine."
+        },
+        {
+          "block": "g4",
+          "q": "Two observations: potassium in water",
+          "mark": "0 / 2",
+          "good": "You linked it to Group 1.",
+          "fix": "An observation is something you <b>see or hear</b>. “It reacts a lot” is not one.",
+          "model": "It floats and fizzes, and it burns with a lilac flame."
+        },
+        {
+          "block": "g5",
+          "q": "Rubidium vs potassium",
+          "mark": "1 / 1 (you ticked 0)",
+          "good": "“The rubidium would fizz more”: that is “more vigorous bubbling” on the mark scheme.",
+          "fix": "Your idea, your words, still counts. Tick it.",
+          "model": "The rubidium would fizz more."
+        },
+        {
+          "block": "g6",
+          "q": "Sodium is stored under oil. Explain why.",
+          "mark": "1 / 3 (you ticked 0)",
+          "good": "“Sodium is in group one so … it would react vigorously”: the first link is there.",
+          "fix": "The danger is the <b>air</b>, not just water. Finish the chain with what the oil does.",
+          "model": "Sodium is a Group 1 metal, so it is very reactive. It would react with oxygen and water vapour in the air. The oil keeps the air away, so it can’t react."
+        },
+        {
+          "block": "p4",
+          "q": "Where are the non-metals?",
+          "mark": "1 / 1 (you ticked 0)",
+          "good": "“On the right, and hydrogen”: right, and you remembered hydrogen.",
+          "fix": "Tick it when the idea is there.",
+          "model": "Towards the right and the top of the periodic table."
+        }
+      ],
+      "next": "Learn the two arrows: Group 1 down = MORE reactive; Group 7 down = LESS reactive. Week 8 practises exactly this."
+    },
+    {
+      "id": "2026-12-12-english-week7",
+      "date": "2026-12-12",
+      "subject": "English",
+      "tool": "english/week7-cratchits/",
+      "title": "The Cratchits’ Christmas",
+      "mark": "8 / 9",
+      "summary": "All six analysis questions right, including Belle (last week’s misreading is fixed). Your own paragraph picked a brilliant quote, the turning point of Chapter 3, and read it correctly. You ticked 0 but earned 2.",
+      "items": [
+        {
+          "block": "own",
+          "q": "Your quote, effect, So What",
+          "mark": "2 / 3 (you ticked 0)",
+          "good": "“‘hung his head’ shows that he looked down in shame”: you explained what the body language shows. That is the effect of a method.",
+          "fix": "You said the same idea three times (remorse, ashamed, regrets). And “whatever he said” is vague: name his words, “surplus population”, and say what Dickens is showing.",
+          "model": "Hearing his own words about the “surplus population” aimed at Tiny Tim makes Scrooge hang his head, which shows Dickens beginning Scrooge’s change: cruelty to “the poor” feels different when it has a child’s face."
+        }
+      ],
+      "next": "Say each idea once, then go one step further: what is Dickens trying to teach us?"
+    },
+    {
+      "id": "2026-12-12-history-week7",
+      "date": "2026-12-12",
+      "subject": "History",
+      "tool": "history/week7-aztecs/",
+      "title": "The Aztecs and Cortés",
+      "mark": "11 / 13",
+      "summary": "Every choosing and claim-check question right, including checking your own sentences about Columbus and “the best farmers”. Your smallpox So What is your best yet. You ticked 1/3 on the dates rewrite, which was exactly right.",
+      "items": [
+        {
+          "block": "e4",
+          "q": "So What: smallpox",
+          "mark": "2 / 2 (you ticked 0)",
+          "good": "“They might have been scared of cortes and his army as the disease even took out their ruler”: what the Aztecs <b>feared</b>, pointing straight back at the evidence (their ruler died of a disease they had never met). That is a grounded So What.",
+          "fix": "Your first “they” means the Spanish and the second means the Aztecs. Name the group each time.",
+          "model": "This suggests the Aztecs feared the Spanish had a terrible power, because a disease they had never seen killed even their ruler."
+        },
+        {
+          "block": "e5",
+          "q": "Succeeded, failed, succeeded: with dates",
+          "mark": "1 / 3 (you ticked 1: exactly right)",
+          "good": "All three steps now have dates: November 1519, June 1520, August 1521.",
+          "fix": "Two sentences are copied from A6 and A8, and there is no So What yet. Also “He was later taken prisoner by cortes” says Cortés took himself prisoner: name Moctezuma.",
+          "model": "In June 1520 the Aztecs drove the Spanish out of Tenochtitlan. This suggests they no longer believed the Spanish were guests, and were angry their ruler had been taken prisoner."
+        }
+      ],
+      "next": "After each event, add one sentence: what did that group want, fear or believe?"
     }
   ]
 }

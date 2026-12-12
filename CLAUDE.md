@@ -51,7 +51,7 @@ Owner account: lodehub (anonymous by design).
 - Mobile-first, big tap targets, works on iPad Safari. Add a web manifest and service worker per child folder so each can be installed as a PWA (scoped to that folder).
 - Before pushing: open each page locally, check for broken links, then commit with a clear message.
 
-# Part 2: What exists (state as of 9 Dec 2026)
+# Part 2: What exists (state as of 12 Dec 2026)
 
 ## What it is
 
@@ -78,7 +78,7 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 - **Subject pages** show up to three sections: **Explore** (first-principles journeys, `"strand": "explore"`), **Practise** (HTML tools) and **Print** (PDFs and worksheets attached to a tool via `"print"`).
 - **All printables** shelf on each child's page, grouped by subject.
 - **Archive** toggle: `"status": "archived"` hides finished work without moving files (URLs and saved progress keep working). Grouped by year, then `topic`. Older items were archived to keep the latest two per subject for ember, ninja and bingo.
-- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 7`).
+- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 8`).
 - **Print all this week** (`assets/print-week/?child=<slug>`): when two or more This-week items have a worksheet, the box shows a "Print all N worksheets" row. The page joins every current-week PDF (`print` or type "pdf") into one PDF in the browser (pdf-lib 1.17.1, MIT, vendored), in subject order, with ticks to leave sheets out and an optional blank page so each subject starts on a fresh sheet when printing double-sided. Reads the manifest, so nothing to update week to week.
 - **Back button** on every tool via `back.js` (needed when installed as an app).
 - **Offline and slow wifi** (`<slug>/sw.js`, one identical copy per child, cache `learn-v2`): pages and data wait at most 3 s for the network, then use the saved copy. After install, every current tool in the manifest (page, scripts, styles and the JSON its engine loads) is saved in the background, so it opens offline without being visited first. When changing it, edit one copy and copy it to the other three; bump `CACHE` only if old caches must be thrown away.
@@ -87,14 +87,19 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 
 ## Content by learner
 
-### Ember (secondary, weekly homework rhythm, currently Week 7)
-Current (Week 7, all on the Practice engine with a `?print` written paper):
-- English Week 7: the Cratchits' Christmas, Quote, effect, So What (AQA 8702/1 June 2025 Q08 *A Christmas Carol* Chapter 3 extract, importance of kindness; extract-only version) (`english/week7-cratchits/`)
-- Maths Week 7: equations with x on both sides, answering her own "more practice" request (balance method, signs, brackets, fraction answers, checking in both sides; AQA 8300/3H June 2023 Q3, 2H Nov 2021 Q5, 1H June 2024 Q8 on screen; 2H June 2022 Q5 on paper) (`maths/week7-x-both-sides/`)
-- Science Week 7: elements and the periodic table, the Because Chain (teach-first "Learn it" boxes; original SVG of periods 1–4 coloured metal/non-metal; Groups 1, 7, 0; AQA 8462/1H June 2025 Q01.1–Q01.2, Nov 2021 Q04.1, June 2022 Q05.1 on screen; June 2024 Q02.2 on paper) (`science/week7-periodic-table/`)
-- History Week 7: the Aztecs and Cortés 1519–1521, So What? (fact bank A1–A8, a claim check on her own daily sentences) (`history/week7-aztecs/`)
-- Geography Week 5 (`geography/week5-curitiba/`) and French Week 5 (`french/week5-films/`) stay current (week 5 tag, outside the This-week box) until a new topic arrives.
+### Ember (secondary, weekly homework rhythm, currently Week 8)
+Current (Week 8, all on the Practice engine with a `?print` written paper):
+- English Week 8: the deathbed, what Scrooge learns, Quote, effect, So What (AQA 8702/1 June 2024 Q08 *A Christmas Carol* Chapter 4 extract, lessons Scrooge learns; extract-only version) (`english/week8-yet-to-come/`)
+- Maths Week 8: types of data (qualitative/quantitative, discrete/continuous, with "why" sentences) and grouped frequency tables (classes, < and ≤, modal and median class); teach-first. AQA 8300/2H June 2019 Q9(a)–(c) on screen; 1H June 2017 Q6 on paper (`maths/week8-types-of-data/`)
+- Science Week 8: group trends (Group 1 more reactive going down, Group 7 less), displacement, observations, metalloids, the Because Chain; teach-first. AQA 8462/1H June 2024 Q02.6–Q02.7, June 2019 Q01.6, June 2018 Q02.3 on screen; June 2025 Q03.4 on paper (`science/week8-group-trends/`)
+- History Week 8: why did Cortés win? Ships, steel and horses, So What? (fact bank B1–B7 continuing Week 7's A1–A8; claim check on her own daily sentence) (`history/week8-why-cortes-won/`)
+- French Week 8: ça va être + adjective and the near future (aller + infinitive), with an agreement warm-up (`french/week8-ca-va-etre/`)
+- Geography Week 5 (`geography/week5-curitiba/`) stays current (week 5 tag, outside the This-week box) until a new topic arrives.
 - **History reading shelf** (`history/reading/`, always current, also a "Read" row in her home links): Reading shelf engine. Peasants' Revolt (World History Encyclopedia, full text, CC BY-NC-SA, credited) plus reading guides with links for three History Today Black Death articles (Ziegler Parts I and II, Benedictow).
+
+Archived at the start of Week 8 (Autumn):
+- English Week 7: the Cratchits; Maths Week 7: x on both sides; Science Week 7: periodic table; History Week 7: the Aztecs (all + PDFs)
+- French Week 5: les films (+ PDF)
 
 Archived at the start of Week 7 (Autumn; Week 6 ran two weeks, 23 Nov–4 Dec):
 - English Week 6: Belle; Maths Week 6: gradient; Science Week 6: liquid pressure; History Week 6: Peasants' Revolt (all + PDFs)
