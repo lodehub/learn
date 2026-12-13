@@ -310,6 +310,17 @@
       "week": 8
     },
     {
+      "title": "Maths test revision: coordinates, gradient, data, graphs and charts",
+      "path": "maths/test-graphs-data/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Autumn assessment",
+      "print": "maths/test-graphs-data/test-graphs-data-written.pdf",
+      "printTitle": "Test revision: written paper with AQA questions",
+      "week": 8
+    },
+    {
       "title": "Lungs and gas exchange",
       "path": "science/lungs-gas-exchange/",
       "type": "html",

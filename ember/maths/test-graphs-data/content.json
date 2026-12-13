@@ -1,0 +1,647 @@
+{
+ "kicker": "Ember · Maths · Test revision",
+ "title": "Test revision: coordinates, gradient, data, graphs and charts",
+ "sub": "Your Maths assessment is on Tuesday. Four parts, each opening with a <b>Learn it</b> box: coordinates (and the x = 5 / y = 5 trap), gradient and y = mx + c, types of data, then pie charts, scatter graphs and time series. About 35 minutes on screen (split it over two days if you like), then the written paper.",
+ "skill": "Written method and checking: show the working, then check the sign and the letter.",
+ "target": "AQA gives marks for working (“M1”) even when the final answer is wrong. Write each step: the two points, up ÷ across, 360 ÷ total.",
+ "print": "test-graphs-data-written.pdf",
+ "sections": [
+  {
+   "h": "1. Coordinates and the lines x = a, y = b",
+   "time": "8 min",
+   "sub": "You have called a line like x = 5 “y = 5” four times. This part fixes that for good.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: coordinates</b><ul class=\"pr-facts\"><li>A point is written (<b>x</b>, <b>y</b>): <b>across first, then up or down</b>. “Along the corridor, then up the stairs.”</li><li>Negative <i>x</i> = left of the <i>y</i>-axis. Negative <i>y</i> = below the <i>x</i>-axis.</li><li><b>The line x = 4</b> is every point whose <b>x is 4</b>: (4, −2), (4, 0), (4, 5)… It is a <b>vertical</b> line (straight up and down).</li><li><b>The line y = −2</b> is every point whose <b>y is −2</b>: a <b>horizontal</b> line (flat).</li><li><b>The trick:</b> list two points on the line and <b>circle the number that stays the same</b>. Its letter names the line.</li><li>Two lines cross where <b>both</b> are true: x = 4 and y = −2 cross at (4, −2).</li><li><b>Midpoint</b> of two points: add the two <i>x</i>s and halve, add the two <i>y</i>s and halve. Watch the minus signs.</li></ul><div class=\"pr-fig\" style=\"text-align:center\"><svg viewBox=\"0 0 260 260\" width=\"260\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><line x1=\"20\" y1=\"240\" x2=\"20\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"240\" x2=\"240\" y2=\"240\" stroke=\"#d9d9d9\"/><line x1=\"42\" y1=\"240\" x2=\"42\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"218\" x2=\"240\" y2=\"218\" stroke=\"#d9d9d9\"/><line x1=\"64\" y1=\"240\" x2=\"64\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"196\" x2=\"240\" y2=\"196\" stroke=\"#d9d9d9\"/><line x1=\"86\" y1=\"240\" x2=\"86\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"174\" x2=\"240\" y2=\"174\" stroke=\"#d9d9d9\"/><line x1=\"108\" y1=\"240\" x2=\"108\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"152\" x2=\"240\" y2=\"152\" stroke=\"#d9d9d9\"/><line x1=\"130\" y1=\"240\" x2=\"130\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"130\" x2=\"240\" y2=\"130\" stroke=\"#d9d9d9\"/><line x1=\"152\" y1=\"240\" x2=\"152\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"108\" x2=\"240\" y2=\"108\" stroke=\"#d9d9d9\"/><line x1=\"174\" y1=\"240\" x2=\"174\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"86\" x2=\"240\" y2=\"86\" stroke=\"#d9d9d9\"/><line x1=\"196\" y1=\"240\" x2=\"196\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"64\" x2=\"240\" y2=\"64\" stroke=\"#d9d9d9\"/><line x1=\"218\" y1=\"240\" x2=\"218\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"42\" x2=\"240\" y2=\"42\" stroke=\"#d9d9d9\"/><line x1=\"240\" y1=\"240\" x2=\"240\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"20\" x2=\"240\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"130\" x2=\"248\" y2=\"130\" stroke=\"#000\" stroke-width=\"1.4\"/><line x1=\"130\" y1=\"240\" x2=\"130\" y2=\"12\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"246\" y=\"144\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"136\" y=\"18\" font-style=\"italic\" font-size=\"13\">y</text><text x=\"20\" y=\"143\" text-anchor=\"middle\">−5</text><text x=\"125\" y=\"244\" text-anchor=\"end\">−5</text><text x=\"42\" y=\"143\" text-anchor=\"middle\">−4</text><text x=\"125\" y=\"222\" text-anchor=\"end\">−4</text><text x=\"64\" y=\"143\" text-anchor=\"middle\">−3</text><text x=\"125\" y=\"200\" text-anchor=\"end\">−3</text><text x=\"86\" y=\"143\" text-anchor=\"middle\">−2</text><text x=\"125\" y=\"178\" text-anchor=\"end\">−2</text><text x=\"108\" y=\"143\" text-anchor=\"middle\">−1</text><text x=\"125\" y=\"156\" text-anchor=\"end\">−1</text><text x=\"152\" y=\"143\" text-anchor=\"middle\">1</text><text x=\"125\" y=\"112\" text-anchor=\"end\">1</text><text x=\"174\" y=\"143\" text-anchor=\"middle\">2</text><text x=\"125\" y=\"90\" text-anchor=\"end\">2</text><text x=\"196\" y=\"143\" text-anchor=\"middle\">3</text><text x=\"125\" y=\"68\" text-anchor=\"end\">3</text><text x=\"218\" y=\"143\" text-anchor=\"middle\">4</text><text x=\"125\" y=\"46\" text-anchor=\"end\">4</text><text x=\"240\" y=\"143\" text-anchor=\"middle\">5</text><text x=\"125\" y=\"24\" text-anchor=\"end\">5</text><text x=\"125\" y=\"143\" text-anchor=\"end\">0</text><line x1=\"218\" y1=\"240\" x2=\"218\" y2=\"20\" stroke=\"#c0392b\" stroke-width=\"2\"/><text x=\"222\" y=\"32\" fill=\"#c0392b\" font-weight=\"bold\">x = 4</text><line x1=\"20\" y1=\"174\" x2=\"240\" y2=\"174\" stroke=\"#2471a3\" stroke-width=\"2\"/><text x=\"238\" y=\"170\" text-anchor=\"end\" fill=\"#2471a3\" font-weight=\"bold\">y = −2</text><circle cx=\"196\" cy=\"86\" r=\"3.5\" fill=\"#000\"/><text x=\"202\" y=\"80\" font-weight=\"bold\" font-size=\"13\">A (3, 2)</text><circle cx=\"42\" cy=\"108\" r=\"3.5\" fill=\"#000\"/><text x=\"48\" y=\"102\" font-weight=\"bold\" font-size=\"13\">B (−4, 1)</text><circle cx=\"86\" cy=\"196\" r=\"3.5\" fill=\"#000\"/><text x=\"92\" y=\"190\" font-weight=\"bold\" font-size=\"13\">C (−2, −3)</text></svg><div style=\"font-size:.85em;color:#666\">Red: the line x = 4 (vertical). Blue: the line y = −2 (horizontal).</div></div>"
+    },
+    {
+     "type": "mc",
+     "id": "c1",
+     "h": "Read the grid",
+     "q": "Look at the grid above. Which point is C?",
+     "o": [
+      "(−3, −2)",
+      "(−2, −3)",
+      "(2, 3)"
+     ],
+     "c": 1,
+     "why": "Across first: C is 2 to the <b>left</b> (x = −2), then 3 <b>down</b> (y = −3). (−3, −2) has them the wrong way round."
+    },
+    {
+     "type": "mc",
+     "id": "c2",
+     "h": "Which letter stays the same?",
+     "q": "The points (6, −3), (6, 1) and (6, 8) are on a straight line. What is its equation?",
+     "o": [
+      "y = 6",
+      "x = 6",
+      "y = 6x"
+     ],
+     "c": 1,
+     "why": "Circle what stays the same: every <b>x</b> is 6, so the line is <b>x = 6</b>. It is vertical."
+    },
+    {
+     "type": "mc",
+     "id": "c3",
+     "h": "Flat or upright?",
+     "q": "Which of these lines is <b>horizontal</b>?",
+     "o": [
+      "x = −3",
+      "y = −3",
+      "y = −3x"
+     ],
+     "c": 1,
+     "why": "y = −3 means every point has y = −3: (0, −3), (5, −3)… all at the same height, so it is flat (horizontal). x = −3 is vertical."
+    },
+    {
+     "type": "steps",
+     "id": "c4",
+     "marks": 2,
+     "h": "Where do they cross?",
+     "q": "Where do the lines <b>x = −2</b> and <b>y = 4</b> cross?",
+     "steps": [
+      {
+       "p": "On x = −2, the x-coordinate is always ?",
+       "answer": "-2"
+      },
+      {
+       "p": "On y = 4, the y-coordinate is always ?",
+       "answer": "4",
+       "hint": "So the crossing point is (−2, 4)."
+      }
+     ]
+    },
+    {
+     "type": "mc",
+     "id": "c5",
+     "h": "AQA",
+     "source": "AQA Maths 8300/1H, November 2019, Q3",
+     "marks": 1,
+     "q": "A is (2, 13) and B is (10, 1)<br>Circle the midpoint of AB.",
+     "o": [
+      "(4, 6)",
+      "(5, 6.5)",
+      "(6, 7)",
+      "(8, 12)"
+     ],
+     "c": 2,
+     "why": "Mark scheme answer: (6, 7). x: (2 + 10) ÷ 2 = 6. y: (13 + 1) ÷ 2 = 7. (4, 6) halves the <i>differences</i>, not the totals."
+    },
+    {
+     "type": "mc",
+     "id": "c6",
+     "h": "AQA",
+     "source": "AQA Maths 8300/2H, June 2017, Q3",
+     "marks": 1,
+     "q": "A is (2, 12) and B is (8, 2)<br>Circle the midpoint of AB.",
+     "o": [
+      "(3, 5)",
+      "(4, 6)",
+      "(5, 7)",
+      "(6, 10)"
+     ],
+     "c": 2,
+     "why": "Mark scheme answer: (5, 7). (2 + 8) ÷ 2 = 5 and (12 + 2) ÷ 2 = 7."
+    },
+    {
+     "type": "steps",
+     "id": "c7",
+     "marks": 2,
+     "h": "Midpoint with minus signs",
+     "q": "Find the midpoint of P (−4, 3) and Q (6, −5).",
+     "steps": [
+      {
+       "p": "x: (−4 + 6) ÷ 2 = ?",
+       "answer": "1"
+      },
+      {
+       "p": "y: (3 + −5) ÷ 2 = ?",
+       "answer": "-1",
+       "hint": "3 + −5 = −2, and −2 ÷ 2 = −1. The midpoint is (1, −1)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "2. Gradient and y = mx + c",
+   "time": "10 min",
+   "sub": "Two slips to beat: swapping m and c, and forgetting to divide when the equation starts 2y = or 3y =.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: gradient</b><ul class=\"pr-facts\"><li>Gradient = how steep. <b>Gradient = up ÷ across</b> = change in <i>y</i> ÷ change in <i>x</i>.</li><li>From (1, 2) to (4, 8): up 8 − 2 = 6, across 4 − 1 = 3, gradient = 6 ÷ 3 = <b>2</b>.</li><li>Uphill (left to right) = <b>positive</b>. Downhill = <b>negative</b>. Keep the minus sign!</li><li>Always subtract <b>in the same order</b>: (second y − first y) ÷ (second x − first x).</li></ul><div class=\"pr-fig\" style=\"text-align:center\"><svg viewBox=\"0 0 220 270\" width=\"220\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"12\"><line x1=\"40\" y1=\"250\" x2=\"209.0\" y2=\"250\" stroke=\"#000\"/><line x1=\"40\" y1=\"250\" x2=\"40\" y2=\"16\" stroke=\"#000\"/><line x1=\"40\" y1=\"250\" x2=\"157.0\" y2=\"16\" stroke=\"#1e8449\" stroke-width=\"2.5\"/><line x1=\"66\" y1=\"198\" x2=\"144\" y2=\"198\" stroke=\"#2471a3\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><line x1=\"144\" y1=\"198\" x2=\"144\" y2=\"42\" stroke=\"#c0392b\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"66\" cy=\"198\" r=\"4\"/><circle cx=\"144\" cy=\"42\" r=\"4\"/><text x=\"32\" y=\"192\">(1, 2)</text><text x=\"106\" y=\"38\">(4, 8)</text><text x=\"105.0\" y=\"214\" text-anchor=\"middle\" fill=\"#2471a3\" font-weight=\"bold\">across 3</text><text x=\"150\" y=\"120\" fill=\"#c0392b\" font-weight=\"bold\">up 6</text><text x=\"48\" y=\"266\">x</text><text x=\"26\" y=\"26\">y</text></svg></div><b>Learn it: y = mx + c</b><ul class=\"pr-facts\"><li><b>m</b> (the number <b>with</b> x) is the gradient. <b>c</b> (the number <b>on its own</b>) is where the line crosses the <i>y</i>-axis: the point <b>(0, c)</b>.</li><li>y = 3x − 6: gradient 3, crosses the <i>y</i>-axis at (0, −6). Not (0, 3)!</li><li>y = 5 − 2x is the same as y = −2x + 5: gradient <b>−2</b>, intercept (0, 5).</li><li><b>If it starts 2y = or 3y =, divide everything by that number first.</b> 3y = 6x + 9 → y = 2x + 3.</li><li>Crossing the <i>x</i>-axis: <b>put y = 0</b> and solve. Crossing the <i>y</i>-axis: put x = 0.</li><li>Parallel lines have the <b>same gradient</b>.</li></ul>"
+    },
+    {
+     "type": "num",
+     "id": "g1",
+     "h": "Up ÷ across",
+     "q": "Work out the gradient of the line through (1, 3) and (4, 15).",
+     "answer": "4",
+     "traps": [
+      {
+       "value": "0.25",
+       "msg": "You did across ÷ up. Gradient is <b>up ÷ across</b>: 12 ÷ 3."
+      }
+     ],
+     "why": "Up: 15 − 3 = 12. Across: 4 − 1 = 3. 12 ÷ 3 = 4."
+    },
+    {
+     "type": "num",
+     "id": "g2",
+     "h": "Downhill",
+     "q": "Work out the gradient of the line through (−2, 7) and (2, −1).",
+     "answer": "-2",
+     "traps": [
+      {
+       "value": "2",
+       "msg": "Right size, wrong sign. y goes from 7 down to −1, so the line goes <b>downhill</b>: −8 ÷ 4."
+      }
+     ],
+     "why": "Change in y: −1 − 7 = −8. Change in x: 2 − (−2) = 4. −8 ÷ 4 = −2."
+    },
+    {
+     "type": "mc",
+     "id": "g3",
+     "h": "Which number is m?",
+     "q": "What is the gradient of y = 5 − 3x?",
+     "o": [
+      "5",
+      "3",
+      "−3"
+     ],
+     "c": 2,
+     "why": "The gradient is the number <b>with x</b>, sign included: −3x, so −3. The 5 is the y-intercept."
+    },
+    {
+     "type": "num",
+     "id": "g4",
+     "h": "AQA",
+     "source": "AQA Maths 8300/3H, June 2023, Q1",
+     "marks": 1,
+     "q": "The line with equation y = 2x + 7 intersects the <i>y</i>-axis at A.<br>Complete the coordinates of A.<br>Answer ( 0 , ___ )",
+     "answer": "7",
+     "traps": [
+      {
+       "value": "2",
+       "msg": "2 is the gradient (the number with x). Where it crosses the y-axis is the number on its own."
+      }
+     ],
+     "why": "Mark scheme: 7. At the y-axis x = 0, so y = 2 × 0 + 7 = 7. A is (0, 7)."
+    },
+    {
+     "type": "mc",
+     "id": "g5",
+     "h": "AQA",
+     "source": "AQA Maths 8300/3H, November 2021, Q3",
+     "marks": 1,
+     "q": "A line has equation 3y = 3x – 2<br>Circle the coordinates of the intercept of the line with the <i>y</i>-axis.",
+     "o": [
+      "(0, 1)",
+      "(0, –1)",
+      "(0, [[2/3]])",
+      "(0, –[[2/3]])"
+     ],
+     "c": 3,
+     "why": "Divide everything by 3 first: y = x − [[2/3]]. So it crosses at (0, −[[2/3]]). (This mark scheme isn't in our archive; the answer is worked out.)"
+    },
+    {
+     "type": "steps",
+     "id": "g6",
+     "h": "AQA",
+     "source": "AQA Maths 8300/2H, June 2024, Q5(a)",
+     "marks": 2,
+     "stem": "Here is a sketch of the graph y = –2<i>x</i> + 6",
+     "fig": {
+      "src": "fig/2024_2H_Q5a_sketch.png",
+      "alt": "Sketch of a straight line sloping down from C on the y-axis to D on the x-axis.",
+      "label": "June 2024, Paper 2, Q5(a)"
+     },
+     "q": "Complete the coordinates of C and D.<br>C ( 0 , ___ ) &nbsp;&nbsp; D ( ___ , 0 )",
+     "steps": [
+      {
+       "p": "C is on the y-axis, so x = 0: y = −2 × 0 + 6 = ?",
+       "answer": "6",
+       "mark": "B1"
+      },
+      {
+       "p": "D is on the x-axis, so y = 0: 0 = −2x + 6, so x = ?",
+       "answer": "3",
+       "mark": "B1",
+       "hint": "2x = 6, so x = 3."
+      }
+     ],
+     "why": "Mark scheme: C (0, 6) B1, D (3, 0) B1."
+    },
+    {
+     "type": "num",
+     "id": "g7",
+     "h": "Which number do you divide by?",
+     "q": "The line 4x + 2y = 12 crosses the <i>x</i>-axis at (?, 0). What is the x-coordinate?",
+     "answer": "3",
+     "traps": [
+      {
+       "value": "6",
+       "msg": "You divided by the 2 from 2y. On the x-axis y = 0, so 4x = 12: divide by the <b>x</b> number."
+      }
+     ],
+     "why": "Put y = 0: 4x + 0 = 12, so x = 3."
+    },
+    {
+     "type": "write",
+     "id": "g8",
+     "marks": 2,
+     "rows": 3,
+     "h": "Say why",
+     "q": "Explain why the lines y = 2x + 1 and y = 2x − 5 never meet.",
+     "starters": [
+      "The lines never meet because…",
+      "Both gradients are…"
+     ],
+     "mark": {
+      "points": [
+       {
+        "t": "Both have gradient 2 (the same gradient)",
+        "m": 1
+       },
+       {
+        "t": "so they are parallel (and they cross the y-axis at different points)",
+        "m": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "3. Qualitative and quantitative data",
+   "time": "5 min",
+   "sub": "From Week 8, cold. Then one “why” sentence.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Remember: the two questions</b><ul class=\"pr-facts\"><li><b>1. Is it numbers?</b> No (words, colours, types) → <b>qualitative</b>. Yes → <b>quantitative</b>.</li><li><b>2. Counted or measured?</b> Counted (people, goals, pets) → <b>discrete</b>. Measured (time, length, mass, temperature) → <b>continuous</b>, because it can take any value.</li><li>Write the reason with <b>because</b>: “Discrete, because goals are counted, so only whole numbers.”</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "d1",
+     "h": "Sort it",
+     "q": "The colour of each car in a car park.",
+     "o": [
+      "Qualitative",
+      "Quantitative and discrete",
+      "Quantitative and continuous"
+     ],
+     "c": 0,
+     "why": "Red, blue, silver: words, not numbers. Qualitative."
+    },
+    {
+     "type": "mc",
+     "id": "d2",
+     "h": "Sort it",
+     "q": "The number of goals scored in each match.",
+     "o": [
+      "Qualitative",
+      "Quantitative and discrete",
+      "Quantitative and continuous"
+     ],
+     "c": 1,
+     "why": "Numbers that you <b>count</b>: 0, 1, 2… never 1.5 goals. Discrete."
+    },
+    {
+     "type": "mc",
+     "id": "d3",
+     "h": "Sort it",
+     "q": "The height of each student in a class.",
+     "o": [
+      "Qualitative",
+      "Quantitative and discrete",
+      "Quantitative and continuous"
+     ],
+     "c": 2,
+     "why": "Height is <b>measured</b>, so it can be any value (152.3 cm). Continuous."
+    },
+    {
+     "type": "mc",
+     "id": "d4",
+     "h": "Which chart?",
+     "q": "Which chart is <b>not</b> sensible for showing the favourite fruit of 30 students?",
+     "o": [
+      "Bar chart",
+      "Pie chart",
+      "Time series (line) graph"
+     ],
+     "c": 2,
+     "why": "Favourite fruit is qualitative, so use a bar chart or a pie chart. A time series graph shows how something changes <b>over time</b>."
+    },
+    {
+     "type": "write",
+     "id": "d5",
+     "marks": 2,
+     "rows": 3,
+     "h": "Say why",
+     "q": "Is the time it takes to walk to school discrete or continuous? Explain your answer.",
+     "starters": [
+      "It is … because time is…"
+     ],
+     "mark": {
+      "points": [
+       {
+        "t": "Continuous",
+        "m": 1
+       },
+       {
+        "t": "because time is measured, so it can take any value (e.g. 12.4 minutes)",
+        "m": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Graphs and charts",
+   "time": "12 min",
+   "sub": "Pie charts, scatter graphs and time series. Learn it first, then real AQA questions.",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: pie charts</b><ul class=\"pr-facts\"><li>The whole circle is <b>360°</b> = <b>everybody</b>.</li><li><b>Drawing one:</b> 360 ÷ total = degrees for <b>one</b> person. Then multiply. 30 pupils: 360 ÷ 30 = 12° each, so 12 walkers get 12 × 12 = 144°.</li><li><b>Reading one:</b> find what <b>1°</b> (or 1 person) is worth from a slice you know, then use it for the slice you want.</li><li>A straight line through the centre makes a half: <b>180°</b>. A right angle is <b>90°</b>, a quarter.</li><li>Check: your angles must add up to 360°.</li></ul><div class=\"pr-fig\" style=\"text-align:center\"><svg viewBox=\"0 0 160 160\" width=\"160\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><path d=\"M80 80L80.0 10.0A70 70 0 0 1 121.1 136.6Z\" fill=\"#f5b7b1\" stroke=\"#000\"/><text x=\"119.9\" y=\"71.0\" text-anchor=\"middle\">Walk 144°</text><path d=\"M80 80L121.1 136.6A70 70 0 0 1 13.4 101.6Z\" fill=\"#aed6f1\" stroke=\"#000\"/><text x=\"67.0\" y=\"123.9\" text-anchor=\"middle\">Bus 108°</text><path d=\"M80 80L13.4 101.6A70 70 0 0 1 38.9 23.4Z\" fill=\"#abebc6\" stroke=\"#000\"/><text x=\"40.1\" y=\"71.0\" text-anchor=\"middle\">Car 72°</text><path d=\"M80 80L38.9 23.4A70 70 0 0 1 80.0 10.0Z\" fill=\"#f9e79f\" stroke=\"#000\"/><text x=\"67.0\" y=\"44.1\" text-anchor=\"middle\">Bike 36°</text></svg><div style=\"font-size:.85em;color:#666\">30 pupils: Walk 12, Bus 9, Car 6, Bike 3 (12° each)</div></div>"
+    },
+    {
+     "type": "num",
+     "id": "p1",
+     "h": "Drawing",
+     "q": "In a survey of 40 students, 15 said football was their favourite sport. What angle is the football slice on a pie chart?",
+     "answer": "135",
+     "unit": "°",
+     "traps": [
+      {
+       "value": "15",
+       "msg": "15 is the number of students. Each student gets 360 ÷ 40 = 9°."
+      }
+     ],
+     "why": "360 ÷ 40 = 9° for each student. 15 × 9 = 135°."
+    },
+    {
+     "type": "steps",
+     "id": "p2",
+     "h": "AQA",
+     "source": "AQA Maths 8300/3H, June 2025, Q5",
+     "marks": 3,
+     "stem": "The pie chart represents the results of matches played by a team.",
+     "fig": {
+      "src": "fig/2025_3H_Q5_pie.png",
+      "alt": "Pie chart split by a vertical diameter: Won is the left half; on the right, Lost has angle 132° and Drew has angle 48°.",
+      "label": "June 2025, Paper 3, Q5"
+     },
+     "q": "30 matches were <b>won</b>.<br>How many matches were lost?",
+     "steps": [
+      {
+       "p": "Won is half the circle. How many degrees is that?",
+       "answer": "180",
+       "marks": 0,
+       "hint": "The straight line through the centre makes two halves."
+      },
+      {
+       "p": "180° stands for 30 matches. How many degrees for 1 match?",
+       "answer": "6",
+       "mark": "M1"
+      },
+      {
+       "p": "Lost is 132°. 132 ÷ 6 = ?",
+       "answer": "22",
+       "mark": "M1dep A1",
+       "marks": 2
+      }
+     ],
+     "why": "Mark scheme: M1 180 ÷ 30 or 6; M1dep 132 ÷ their 6; A1 <b>22</b>."
+    },
+    {
+     "type": "info",
+     "html": "<b>Learn it: scatter graphs</b><ul class=\"pr-facts\"><li>A scatter graph checks whether two things are linked. Each cross is one person or thing.</li><li><b>Positive correlation</b>: crosses go uphill. As one goes up, the other goes up.</li><li><b>Negative correlation</b>: crosses go downhill. As one goes up, the other goes down.</li><li><b>No correlation</b>: crosses all over the place, no pattern.</li><li><b>Strong</b> = the crosses are close to a straight line. <b>Weak</b> = spread out, but you can still see the direction.</li><li>To describe it <b>in words</b>, use the labels: “As the temperature goes up, fewer hot drinks are sold.”</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "s1",
+     "h": "AQA (Graph A)",
+     "source": "AQA Maths 8300/1H, November 2020, Q6",
+     "marks": 1,
+     "stem": "A and B are scatter graphs.",
+     "fig": {
+      "src": "fig/2020_1H_Q6_scatter.png",
+      "alt": "Graph A: crosses lying close to a straight line going down from left to right. Graph B: crosses scattered with no pattern.",
+      "label": "November 2020, Paper 1, Q6"
+     },
+     "q": "What type of correlation is shown by <b>Graph A</b>?",
+     "o": [
+      "Weak positive",
+      "Strong positive",
+      "Weak negative",
+      "Strong negative",
+      "No correlation"
+     ],
+     "c": 3,
+     "why": "Mark scheme: Graph A Strong negative (B1). Downhill, and the crosses are close to a straight line."
+    },
+    {
+     "type": "mc",
+     "id": "s2",
+     "h": "AQA (Graph B)",
+     "source": "AQA Maths 8300/1H, November 2020, Q6",
+     "marks": 1,
+     "q": "What type of correlation is shown by <b>Graph B</b>?",
+     "o": [
+      "Weak positive",
+      "Strong positive",
+      "Weak negative",
+      "Strong negative",
+      "No correlation"
+     ],
+     "c": 4,
+     "why": "Mark scheme: Graph B No correlation (B1). The crosses make no uphill or downhill pattern."
+    },
+    {
+     "type": "mc",
+     "id": "s3",
+     "h": "Read it",
+     "q": "This scatter graph shows students’ hours of revision and their test scores. What type of correlation does it show?<br><svg viewBox=\"0 0 300 230\" width=\"300\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><line x1=\"48.0\" y1=\"190.0\" x2=\"48.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"48.0\" y=\"204.0\" text-anchor=\"middle\">0</text><line x1=\"96.0\" y1=\"190.0\" x2=\"96.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"96.0\" y=\"204.0\" text-anchor=\"middle\">2</text><line x1=\"144.0\" y1=\"190.0\" x2=\"144.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"144.0\" y=\"204.0\" text-anchor=\"middle\">4</text><line x1=\"192.0\" y1=\"190.0\" x2=\"192.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"192.0\" y=\"204.0\" text-anchor=\"middle\">6</text><line x1=\"240.0\" y1=\"190.0\" x2=\"240.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"240.0\" y=\"204.0\" text-anchor=\"middle\">8</text><line x1=\"288.0\" y1=\"190.0\" x2=\"288.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"288.0\" y=\"204.0\" text-anchor=\"middle\">10</text><line x1=\"48.0\" y1=\"190.0\" x2=\"288.0\" y2=\"190.0\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"194.0\" text-anchor=\"end\">0</text><line x1=\"48.0\" y1=\"154.4\" x2=\"288.0\" y2=\"154.4\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"158.4\" text-anchor=\"end\">20</text><line x1=\"48.0\" y1=\"118.8\" x2=\"288.0\" y2=\"118.8\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"122.8\" text-anchor=\"end\">40</text><line x1=\"48.0\" y1=\"83.2\" x2=\"288.0\" y2=\"83.2\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"87.2\" text-anchor=\"end\">60</text><line x1=\"48.0\" y1=\"47.6\" x2=\"288.0\" y2=\"47.6\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"51.6\" text-anchor=\"end\">80</text><line x1=\"48.0\" y1=\"12.0\" x2=\"288.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"16.0\" text-anchor=\"end\">100</text><line x1=\"48.0\" y1=\"190.0\" x2=\"288.0\" y2=\"190.0\" stroke=\"#000\"/><line x1=\"48.0\" y1=\"190.0\" x2=\"48.0\" y2=\"12.0\" stroke=\"#000\"/><path d=\"M68.0 111.2L76.0 119.2M68.0 119.2L76.0 111.2\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M92.0 118.4L100.0 126.4M92.0 126.4L100.0 118.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M92.0 88.1L100.0 96.1M92.0 96.1L100.0 88.1\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M116.0 95.2L124.0 103.2M116.0 103.2L124.0 95.2\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M140.0 102.3L148.0 110.3M140.0 110.3L148.0 102.3\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M140.0 68.5L148.0 76.5M140.0 76.5L148.0 68.5\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M164.0 82.8L172.0 90.8M164.0 90.8L172.0 82.8\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M188.0 61.4L196.0 69.4M188.0 69.4L196.0 61.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M188.0 89.9L196.0 97.9M188.0 97.9L196.0 89.9\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M212.0 52.5L220.0 60.5M212.0 60.5L220.0 52.5\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M236.0 65.0L244.0 73.0M236.0 73.0L244.0 65.0\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M260.0 41.8L268.0 49.8M260.0 49.8L268.0 41.8\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M284.0 48.9L292.0 56.9M284.0 56.9L292.0 48.9\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"168.0\" y=\"224\" text-anchor=\"middle\">Hours of revision</text><text transform=\"translate(12 101.0) rotate(-90)\" text-anchor=\"middle\">Test score (%)</text></svg>",
+     "o": [
+      "Positive",
+      "Negative",
+      "No correlation"
+     ],
+     "c": 0,
+     "why": "The crosses go uphill: more hours of revision, higher scores. Positive correlation (fairly strong)."
+    },
+    {
+     "type": "write",
+     "id": "s4",
+     "marks": 1,
+     "rows": 2,
+     "h": "In words",
+     "q": "Describe the relationship in the revision graph <b>in words</b>, using the labels.",
+     "starters": [
+      "As the hours of revision increase, …"
+     ],
+     "mark": {
+      "points": [
+       {
+        "t": "The more hours of revision, the higher the test score (uses both labels)",
+        "m": 1
+       }
+      ]
+     }
+    },
+    {
+     "type": "info",
+     "html": "<b>Learn it: time series graphs</b><ul class=\"pr-facts\"><li>A time series graph shows how something changes <b>over time</b>. Time goes along the bottom (<i>x</i>-axis).</li><li>Plot each point, then <b>join them with straight lines</b> (with a ruler), in order.</li><li>The steepest part of the line shows the biggest change.</li></ul><table class=\"pr-table\"><tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Number of views</th><td>49 000</td><td>95 000</td><td>87 000</td><td>77 000</td><td>64 000</td><td>48 000</td></tr></table><p class=\"pr-note\">Table from AQA Maths 8300/2H, June 2025, Q3. You draw its graph on the written paper.</p>"
+    },
+    {
+     "type": "mc",
+     "id": "t1",
+     "h": "Read the table",
+     "q": "Between which two days did the number of views go <b>down</b> the most?",
+     "o": [
+      "Day 1 to day 2",
+      "Day 2 to day 3",
+      "Day 4 to day 5",
+      "Day 5 to day 6"
+     ],
+     "c": 3,
+     "why": "The falls are 8 000, 10 000, 13 000 and then 64 000 − 48 000 = <b>16 000</b> from day 5 to day 6. (Day 1 to 2 went <b>up</b>.)"
+    }
+   ]
+  },
+  {
+   "h": "5. Written paper",
+   "time": "30 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "Print the written paper and do it by hand with a ruler, a protractor and a calculator. Show your working on every question. Answers are on the last page: mark it yourself, then tell Papa your score and which question you lost marks on."
+    }
+   ]
+  },
+  {
+   "h": "6. Check yourself",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I write coordinates across first: (x, y).",
+      "For a line, I circle the number that stays the same: x = 6 is vertical, y = 6 is flat.",
+      "I find a midpoint by adding and halving, and I keep the minus signs.",
+      "Gradient = up ÷ across, and downhill means negative.",
+      "In y = mx + c, m is the number with x; the line crosses the y-axis at (0, c).",
+      "If it says 2y = or 3y =, I divide everything first.",
+      "Qualitative = words; discrete = counted; continuous = measured.",
+      "Pie chart: 360 ÷ total = degrees each, and my angles add to 360.",
+      "I can name positive, negative and no correlation, and describe it in words."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“What does the line x = 3 look like, and why? And where does y = 2x − 4 cross the y-axis?”",
+     "note": "For the parent: listen for “vertical (up and down), because every point on it has x = 3” and “(0, −4), the number on its own”. If she says y = 3 or (0, 2), ask her to list two points on the line."
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Maths test revision: coordinates, gradient, data, graphs and charts (written)",
+  "sub": "Ember · Calculator, ruler and protractor · about 30 minutes · 31 marks",
+  "intro": "<b>Skill: written method and checking.</b> Show your working. For every line, ask “which number stays the same?” For every equation, ask “is y on its own?”",
+  "blocks": [
+   {
+    "marks": 5,
+    "q": "1. The grid shows five points.<br><svg viewBox=\"0 0 300 300\" width=\"300\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><line x1=\"20\" y1=\"280\" x2=\"20\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"280\" x2=\"280\" y2=\"280\" stroke=\"#d9d9d9\"/><line x1=\"46\" y1=\"280\" x2=\"46\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"254\" x2=\"280\" y2=\"254\" stroke=\"#d9d9d9\"/><line x1=\"72\" y1=\"280\" x2=\"72\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"228\" x2=\"280\" y2=\"228\" stroke=\"#d9d9d9\"/><line x1=\"98\" y1=\"280\" x2=\"98\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"202\" x2=\"280\" y2=\"202\" stroke=\"#d9d9d9\"/><line x1=\"124\" y1=\"280\" x2=\"124\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"176\" x2=\"280\" y2=\"176\" stroke=\"#d9d9d9\"/><line x1=\"150\" y1=\"280\" x2=\"150\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"150\" x2=\"280\" y2=\"150\" stroke=\"#d9d9d9\"/><line x1=\"176\" y1=\"280\" x2=\"176\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"124\" x2=\"280\" y2=\"124\" stroke=\"#d9d9d9\"/><line x1=\"202\" y1=\"280\" x2=\"202\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"98\" x2=\"280\" y2=\"98\" stroke=\"#d9d9d9\"/><line x1=\"228\" y1=\"280\" x2=\"228\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"72\" x2=\"280\" y2=\"72\" stroke=\"#d9d9d9\"/><line x1=\"254\" y1=\"280\" x2=\"254\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"46\" x2=\"280\" y2=\"46\" stroke=\"#d9d9d9\"/><line x1=\"280\" y1=\"280\" x2=\"280\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"20\" x2=\"280\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"150\" x2=\"288\" y2=\"150\" stroke=\"#000\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"280\" x2=\"150\" y2=\"12\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"286\" y=\"164\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"156\" y=\"18\" font-style=\"italic\" font-size=\"13\">y</text><text x=\"20\" y=\"163\" text-anchor=\"middle\">−5</text><text x=\"145\" y=\"284\" text-anchor=\"end\">−5</text><text x=\"46\" y=\"163\" text-anchor=\"middle\">−4</text><text x=\"145\" y=\"258\" text-anchor=\"end\">−4</text><text x=\"72\" y=\"163\" text-anchor=\"middle\">−3</text><text x=\"145\" y=\"232\" text-anchor=\"end\">−3</text><text x=\"98\" y=\"163\" text-anchor=\"middle\">−2</text><text x=\"145\" y=\"206\" text-anchor=\"end\">−2</text><text x=\"124\" y=\"163\" text-anchor=\"middle\">−1</text><text x=\"145\" y=\"180\" text-anchor=\"end\">−1</text><text x=\"176\" y=\"163\" text-anchor=\"middle\">1</text><text x=\"145\" y=\"128\" text-anchor=\"end\">1</text><text x=\"202\" y=\"163\" text-anchor=\"middle\">2</text><text x=\"145\" y=\"102\" text-anchor=\"end\">2</text><text x=\"228\" y=\"163\" text-anchor=\"middle\">3</text><text x=\"145\" y=\"76\" text-anchor=\"end\">3</text><text x=\"254\" y=\"163\" text-anchor=\"middle\">4</text><text x=\"145\" y=\"50\" text-anchor=\"end\">4</text><text x=\"280\" y=\"163\" text-anchor=\"middle\">5</text><text x=\"145\" y=\"24\" text-anchor=\"end\">5</text><text x=\"145\" y=\"163\" text-anchor=\"end\">0</text><circle cx=\"254\" cy=\"72\" r=\"3.5\" fill=\"#000\"/><text x=\"260\" y=\"66\" font-weight=\"bold\" font-size=\"13\">A</text><circle cx=\"72\" cy=\"98\" r=\"3.5\" fill=\"#000\"/><text x=\"78\" y=\"92\" font-weight=\"bold\" font-size=\"13\">B</text><circle cx=\"46\" cy=\"202\" r=\"3.5\" fill=\"#000\"/><text x=\"52\" y=\"196\" font-weight=\"bold\" font-size=\"13\">C</text><circle cx=\"150\" cy=\"254\" r=\"3.5\" fill=\"#000\"/><text x=\"156\" y=\"248\" font-weight=\"bold\" font-size=\"13\">D</text><circle cx=\"202\" cy=\"150\" r=\"3.5\" fill=\"#000\"/><text x=\"208\" y=\"144\" font-weight=\"bold\" font-size=\"13\">E</text></svg><br>(a) Write down the coordinates of A, B and C. <b>(3)</b><br>(b) Which point is on the line <i>y</i> = 0? <b>(1)</b><br>(c) Write down the equation of the straight line through B and the point (−3, −4). <b>(1)</b>",
+    "lines": 4
+   },
+   {
+    "marks": 2,
+    "q": "2. Work out the midpoint of the points (−3, 8) and (5, −2).",
+    "lines": 3,
+    "answerLine": "( ____ , ____ )"
+   },
+   {
+    "marks": 4,
+    "source": "AQA Maths 8300/3H, November 2024, Q8",
+    "q": "3. A triangle is drawn using the lines<br>&nbsp;&nbsp;&nbsp;&nbsp;<i>y</i> = <i>x</i><br>&nbsp;&nbsp;&nbsp;&nbsp;<i>x</i> = –2<br>&nbsp;&nbsp;&nbsp;&nbsp;<i>y</i> = 4<br>Work out the coordinates of the three vertices of the triangle.<br><span style=\"font-size:.9em;color:#555\">You may draw the lines on this grid.</span><br><svg viewBox=\"0 0 300 300\" width=\"300\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><line x1=\"20\" y1=\"280\" x2=\"20\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"280\" x2=\"280\" y2=\"280\" stroke=\"#d9d9d9\"/><line x1=\"46\" y1=\"280\" x2=\"46\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"254\" x2=\"280\" y2=\"254\" stroke=\"#d9d9d9\"/><line x1=\"72\" y1=\"280\" x2=\"72\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"228\" x2=\"280\" y2=\"228\" stroke=\"#d9d9d9\"/><line x1=\"98\" y1=\"280\" x2=\"98\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"202\" x2=\"280\" y2=\"202\" stroke=\"#d9d9d9\"/><line x1=\"124\" y1=\"280\" x2=\"124\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"176\" x2=\"280\" y2=\"176\" stroke=\"#d9d9d9\"/><line x1=\"150\" y1=\"280\" x2=\"150\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"150\" x2=\"280\" y2=\"150\" stroke=\"#d9d9d9\"/><line x1=\"176\" y1=\"280\" x2=\"176\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"124\" x2=\"280\" y2=\"124\" stroke=\"#d9d9d9\"/><line x1=\"202\" y1=\"280\" x2=\"202\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"98\" x2=\"280\" y2=\"98\" stroke=\"#d9d9d9\"/><line x1=\"228\" y1=\"280\" x2=\"228\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"72\" x2=\"280\" y2=\"72\" stroke=\"#d9d9d9\"/><line x1=\"254\" y1=\"280\" x2=\"254\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"46\" x2=\"280\" y2=\"46\" stroke=\"#d9d9d9\"/><line x1=\"280\" y1=\"280\" x2=\"280\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"20\" x2=\"280\" y2=\"20\" stroke=\"#d9d9d9\"/><line x1=\"20\" y1=\"150\" x2=\"288\" y2=\"150\" stroke=\"#000\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"280\" x2=\"150\" y2=\"12\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"286\" y=\"164\" font-style=\"italic\" font-size=\"13\">x</text><text x=\"156\" y=\"18\" font-style=\"italic\" font-size=\"13\">y</text><text x=\"20\" y=\"163\" text-anchor=\"middle\">−5</text><text x=\"145\" y=\"284\" text-anchor=\"end\">−5</text><text x=\"46\" y=\"163\" text-anchor=\"middle\">−4</text><text x=\"145\" y=\"258\" text-anchor=\"end\">−4</text><text x=\"72\" y=\"163\" text-anchor=\"middle\">−3</text><text x=\"145\" y=\"232\" text-anchor=\"end\">−3</text><text x=\"98\" y=\"163\" text-anchor=\"middle\">−2</text><text x=\"145\" y=\"206\" text-anchor=\"end\">−2</text><text x=\"124\" y=\"163\" text-anchor=\"middle\">−1</text><text x=\"145\" y=\"180\" text-anchor=\"end\">−1</text><text x=\"176\" y=\"163\" text-anchor=\"middle\">1</text><text x=\"145\" y=\"128\" text-anchor=\"end\">1</text><text x=\"202\" y=\"163\" text-anchor=\"middle\">2</text><text x=\"145\" y=\"102\" text-anchor=\"end\">2</text><text x=\"228\" y=\"163\" text-anchor=\"middle\">3</text><text x=\"145\" y=\"76\" text-anchor=\"end\">3</text><text x=\"254\" y=\"163\" text-anchor=\"middle\">4</text><text x=\"145\" y=\"50\" text-anchor=\"end\">4</text><text x=\"280\" y=\"163\" text-anchor=\"middle\">5</text><text x=\"145\" y=\"24\" text-anchor=\"end\">5</text><text x=\"145\" y=\"163\" text-anchor=\"end\">0</text></svg>",
+    "lines": 1,
+    "answerLine": "( ___ , ___ )    ( ___ , ___ )    ( ___ , ___ )",
+    "pageBreak": true
+   },
+   {
+    "marks": 3,
+    "source": "AQA Maths 8300/2H, November 2021, Q13",
+    "q": "4. A straight line<br>&nbsp;&nbsp;&nbsp;&nbsp;has gradient 6<br>and<br>&nbsp;&nbsp;&nbsp;&nbsp;passes through the point (3, 19)<br>Work out the equation of the line.<br>Give your answer in the form &nbsp;<i>y</i> = <i>mx</i> + <i>c</i>",
+    "lines": 4,
+    "answerLine": "__________________"
+   },
+   {
+    "marks": 3,
+    "q": "5. A line has equation 3<i>y</i> = 6<i>x</i> − 12<br>(a) Write down the gradient of the line. <b>(1)</b><br>(b) Write down the coordinates where it crosses the <i>y</i>-axis. <b>(1)</b><br>(c) Work out the coordinates where it crosses the <i>x</i>-axis. <b>(1)</b>",
+    "lines": 5
+   },
+   {
+    "marks": 3,
+    "q": "6. Mia records the <b>mass</b> of each parcel she posts and the <b>country</b> it goes to.<br>(a) Which of these is qualitative data? <b>(1)</b><br>(b) Is the mass discrete or continuous? Explain your answer. <b>(2)</b>",
+    "lines": 4,
+    "pageBreak": true
+   },
+   {
+    "marks": 3,
+    "source": "AQA Maths 8300/2H, June 2017, Q10",
+    "stem": "7. The pie chart shows information about voters in an election.",
+    "fig": {
+     "src": "fig/2017_2H_Q10_pie.png",
+     "alt": "Pie chart titled Voters, with two sectors: Men with angle 110° and Women.",
+     "label": "June 2017, Paper 2, Q10"
+    },
+    "q": "3360 <b>more</b> women voted than men.<br>Work out the total number of voters.",
+    "lines": 5,
+    "answerLine": "__________"
+   },
+   {
+    "marks": 3,
+    "q": "8. 36 students were asked how they travel to school.<br><table class=\"pr-table\"><tr><th>Walk</th><th>Bus</th><th>Car</th><th>Bike</th></tr><tr><td>15</td><td>12</td><td>6</td><td>3</td></tr></table><br>(a) Work out the angle for each slice. <b>(2)</b><br>(b) Draw the pie chart. <b>(1)</b><br><svg viewBox=\"0 0 230 230\" width=\"230\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"115\" cy=\"115\" r=\"105\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.4\"/><line x1=\"115\" y1=\"115\" x2=\"115\" y2=\"10\" stroke=\"#000\" stroke-width=\"1.4\"/><circle cx=\"115\" cy=\"115\" r=\"2\"/></svg>",
+    "lines": 3,
+    "pageBreak": true
+   },
+   {
+    "marks": 2,
+    "source": "AQA Maths 8300/2H, June 2025, Q3(a)",
+    "q": "9. Youssuf posted an advert on his social media channel.<br>The table shows the number of views of the advert during its first 6 days.<br><table class=\"pr-table\"><tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><th>Number of views</th><td>49 000</td><td>95 000</td><td>87 000</td><td>77 000</td><td>64 000</td><td>48 000</td></tr></table><br>On the grid, draw a time series graph to represent the data.<br><img src=\"fig/2025_2H_Q3_grid.png\" alt=\"Blank grid: Day 1 to 7 across, Number of views 0 to 100 000 up.\" style=\"width:150mm;max-width:100%;display:block;margin:4mm auto 0\"><div style=\"text-align:center;font-size:.8em;color:#666\">June 2025, Paper 2, Q3</div>",
+    "lines": 0,
+    "pageBreak": true
+   },
+   {
+    "marks": 3,
+    "q": "10. The scatter graph shows the temperature and the number of hot drinks sold at a café on 12 days.<br><svg viewBox=\"0 0 300 230\" width=\"300\" style=\"max-width:100%;height:auto\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\" font-size=\"11\"><line x1=\"48.0\" y1=\"190.0\" x2=\"48.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"48.0\" y=\"204.0\" text-anchor=\"middle\">0</text><line x1=\"88.0\" y1=\"190.0\" x2=\"88.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"88.0\" y=\"204.0\" text-anchor=\"middle\">5</text><line x1=\"128.0\" y1=\"190.0\" x2=\"128.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"128.0\" y=\"204.0\" text-anchor=\"middle\">10</text><line x1=\"168.0\" y1=\"190.0\" x2=\"168.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"168.0\" y=\"204.0\" text-anchor=\"middle\">15</text><line x1=\"208.0\" y1=\"190.0\" x2=\"208.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"208.0\" y=\"204.0\" text-anchor=\"middle\">20</text><line x1=\"248.0\" y1=\"190.0\" x2=\"248.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"248.0\" y=\"204.0\" text-anchor=\"middle\">25</text><line x1=\"288.0\" y1=\"190.0\" x2=\"288.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"288.0\" y=\"204.0\" text-anchor=\"middle\">30</text><line x1=\"48.0\" y1=\"190.0\" x2=\"288.0\" y2=\"190.0\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"194.0\" text-anchor=\"end\">0</text><line x1=\"48.0\" y1=\"154.4\" x2=\"288.0\" y2=\"154.4\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"158.4\" text-anchor=\"end\">20</text><line x1=\"48.0\" y1=\"118.8\" x2=\"288.0\" y2=\"118.8\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"122.8\" text-anchor=\"end\">40</text><line x1=\"48.0\" y1=\"83.2\" x2=\"288.0\" y2=\"83.2\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"87.2\" text-anchor=\"end\">60</text><line x1=\"48.0\" y1=\"47.6\" x2=\"288.0\" y2=\"47.6\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"51.6\" text-anchor=\"end\">80</text><line x1=\"48.0\" y1=\"12.0\" x2=\"288.0\" y2=\"12.0\" stroke=\"#e5e5e5\"/><text x=\"43.0\" y=\"16.0\" text-anchor=\"end\">100</text><line x1=\"48.0\" y1=\"190.0\" x2=\"288.0\" y2=\"190.0\" stroke=\"#000\"/><line x1=\"48.0\" y1=\"190.0\" x2=\"48.0\" y2=\"12.0\" stroke=\"#000\"/><path d=\"M60.0 29.4L68.0 37.4M60.0 37.4L68.0 29.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M84.0 43.6L92.0 51.6M84.0 51.6L92.0 43.6\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M100.0 57.8L108.0 65.8M100.0 65.8L108.0 57.8\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M116.0 61.4L124.0 69.4M116.0 69.4L124.0 61.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M140.0 77.4L148.0 85.4M140.0 85.4L148.0 77.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M156.0 88.1L164.0 96.1M156.0 96.1L164.0 88.1\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M164.0 82.8L172.0 90.8M164.0 90.8L172.0 82.8\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M188.0 107.7L196.0 115.7M188.0 115.7L196.0 107.7\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M212.0 118.4L220.0 126.4M212.0 126.4L220.0 118.4\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M228.0 125.5L236.0 133.5M228.0 133.5L236.0 125.5\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M244.0 139.7L252.0 147.7M244.0 147.7L252.0 139.7\" stroke=\"#000\" stroke-width=\"1.4\"/><path d=\"M260.0 146.8L268.0 154.8M260.0 154.8L268.0 146.8\" stroke=\"#000\" stroke-width=\"1.4\"/><text x=\"168.0\" y=\"224\" text-anchor=\"middle\">Temperature (°C)</text><text transform=\"translate(12 101.0) rotate(-90)\" text-anchor=\"middle\">Hot drinks sold</text></svg><br>(a) What type of correlation does the graph show? <b>(1)</b><br>(b) Describe the relationship between the temperature and the number of hot drinks sold. <b>(1)</b><br>(c) Is the temperature qualitative or quantitative data? <b>(1)</b>",
+    "lines": 4
+   }
+  ],
+  "selfcheck": [
+   "Q1, Q3: for each line I listed two points and circled the number that stays the same.",
+   "Q2: I kept the minus signs when adding.",
+   "Q4, Q5: I divided by 3 before reading the gradient; I put y = 0 for the x-axis.",
+   "Q7, Q8: I found degrees for 1 person first, and my angles add to 360°.",
+   "Q9: I joined the points with straight lines, with a ruler.",
+   "Q6, Q10: my reasons use “because” and the words in the question.",
+   "Reflection: which one would I still get wrong in the test, and what will I check?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1.</b> (a) A (4, 3), B (−3, 2), C (−4, −2) <b>(1 each)</b>. (b) E <b>(1)</b>: on <i>y</i> = 0 the y-coordinate is 0. (c) <i>x</i> = −3 <b>(1)</b> (both have x = −3; not y = −3).</li><li><b>2.</b> (1, 3): x (−3 + 5) ÷ 2 = 1 <b>(1)</b>, y (8 + −2) ÷ 2 = 3 <b>(1)</b>.</li><li><b>3. (AQA Nov 2024 3H Q8), official mark scheme:</b> (–2, –2) and (–2, 4) and (4, 4). <b>B4</b>; B3 for 2 correct coordinates or the 3 correct lines drawn; B2 for 1 correct coordinate or 2 correct lines drawn; B1 for 1 correct line drawn.<br><i>Why: x = −2 meets y = 4 at (−2, 4); y = x meets y = 4 where x = 4, so (4, 4); y = x meets x = −2 where y = −2, so (−2, −2).</i></li><li><b>4. (AQA Nov 2021 2H Q13), official mark scheme:</b> M1 6 × 3 + <i>c</i> = 19; M1dep (<i>c</i> =) 19 – 6 × 3 or <i>c</i> = 1; A1 <b><i>y</i> = 6<i>x</i> + 1</b>. (SC1 <i>y</i> = 6<i>x</i> + <i>c</i> with <i>c</i> ≠ 1.)</li><li><b>5.</b> Divide by 3: <i>y</i> = 2<i>x</i> − 4. (a) 2 <b>(1)</b> (b) (0, −4) <b>(1)</b> (c) 0 = 2<i>x</i> − 4, so (2, 0) <b>(1)</b>.</li><li><b>6.</b> (a) The country <b>(1)</b>. (b) Continuous <b>(1)</b>, because mass is measured, so it can take any value, e.g. 1.37 kg <b>(1)</b>.</li><li><b>7. (AQA June 2017 2H Q10), official mark scheme:</b> M1 360 – 110 or 250, or 360 – 110 – 110 or 140; M1dep 3360 ÷ their 140 or 24 (or 2640 men or 6000 women); A1 <b>8640</b>.<br><i>Why: women 250°, men 110°, so the difference is 140° = 3360 voters. 1° = 24 voters, so 360° = 8640.</i></li><li><b>8.</b> (a) 360 ÷ 36 = 10° each <b>(1)</b>: Walk 150°, Bus 120°, Car 60°, Bike 30° <b>(1)</b> (they add to 360°). (b) Drawn within 2° and labelled <b>(1)</b>.</li><li><b>9. (AQA June 2025 2H Q3(a)), official mark scheme:</b> All six given points plotted correctly (± half square) and joined with straight lines <b>B2</b>; B1 at least four of the given points plotted correctly.</li><li><b>10.</b> (a) Negative (strong) <b>(1)</b>. (b) As the temperature goes up, fewer hot drinks are sold <b>(1)</b>. (c) Quantitative (it is a number; measured, so continuous) <b>(1)</b>.</li></ul>Score: ____ / 31"
+   }
+  ],
+  "footer": "Written for Ember in AQA style. Includes AQA Mathematics 8300/3H Nov 2024 Q8, 8300/2H Nov 2021 Q13, 8300/2H June 2017 Q10, 8300/2H June 2025 Q3(a); on screen 8300/1H Nov 2019 Q3, 8300/2H June 2017 Q3, 8300/3H June 2023 Q1, 8300/3H Nov 2021 Q3, 8300/2H June 2024 Q5(a), 8300/3H June 2025 Q5, 8300/1H Nov 2020 Q6. © AQA, used for private practice."
+ }
+}
