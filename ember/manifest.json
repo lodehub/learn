@@ -1,5 +1,5 @@
 {
-  "currentWeek": 8,
+  "currentWeek": 9,
   "checkin": "weekly/check-in/",
   "daily": {
     "path": "weekly/today/",
@@ -148,15 +148,60 @@
       "term": "Autumn"
     },
     {
-      "title": "English Week 8: the deathbed, what Scrooge learns (Quote, effect, So What, A Christmas Carol)",
-      "path": "english/week8-yet-to-come/",
+      "title": "Maths holiday review: signs, lines and data (optional)",
+      "path": "maths/week9-holiday-mix/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Holiday review",
+      "print": "maths/week9-holiday-mix/week9-holiday-mix-written.pdf",
+      "printTitle": "Holiday written: with an AQA question",
+      "week": 9
+    },
+    {
+      "title": "Science holiday review: the Group 7 arrow and the term's chains (optional)",
+      "path": "science/week9-holiday-chains/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Holiday review",
+      "print": "science/week9-holiday-chains/week9-holiday-chains-written.pdf",
+      "printTitle": "Holiday written: with an AQA question",
+      "week": 9
+    },
+    {
+      "title": "English holiday review: Fezziwig's party, joy and happiness (A Christmas Carol, optional)",
+      "path": "english/week9-fezziwig/",
       "type": "html",
       "year": 2026,
       "status": "current",
       "topic": "Language analysis",
+      "print": "english/week9-fezziwig/week9-fezziwig-written.pdf",
+      "printTitle": "Holiday written: real GCSE question, extract only",
+      "week": 9
+    },
+    {
+      "title": "History holiday review: why did the Spanish win? So What? (optional)",
+      "path": "history/week9-holiday-why-cortes/",
+      "type": "html",
+      "year": 2026,
+      "status": "current",
+      "topic": "Aztecs",
+      "print": "history/week9-holiday-why-cortes/week9-holiday-why-cortes-written.pdf",
+      "printTitle": "Holiday written: three paragraphs and a claim check",
+      "week": 9
+    },
+    {
+      "title": "English Week 8: the deathbed, what Scrooge learns (Quote, effect, So What, A Christmas Carol)",
+      "path": "english/week8-yet-to-come/",
+      "type": "html",
+      "year": 2026,
+      "status": "archived",
+      "topic": "Language analysis",
       "print": "english/week8-yet-to-come/week8-yet-to-come-written.pdf",
       "printTitle": "Week 8 written: real GCSE question, extract only",
-      "week": 8
+      "week": 8,
+      "term": "Autumn"
     },
     {
       "title": "Algebra Quest",
@@ -303,22 +348,24 @@
       "path": "maths/week8-types-of-data/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Representing data",
       "print": "maths/week8-types-of-data/week8-types-of-data-written.pdf",
       "printTitle": "Week 8 written: with an AQA question",
-      "week": 8
+      "week": 8,
+      "term": "Autumn"
     },
     {
       "title": "Maths test revision: coordinates, gradient, data, graphs and charts",
       "path": "maths/test-graphs-data/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Autumn assessment",
       "print": "maths/test-graphs-data/test-graphs-data-written.pdf",
       "printTitle": "Test revision: written paper with AQA questions",
-      "week": 8
+      "week": 8,
+      "term": "Autumn"
     },
     {
       "title": "Lungs and gas exchange",
@@ -548,11 +595,12 @@
       "path": "science/week8-group-trends/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Chemistry",
       "print": "science/week8-group-trends/week8-group-trends-written.pdf",
       "printTitle": "Week 8 written: with an AQA question",
-      "week": 8
+      "week": 8,
+      "term": "Autumn"
     },
     {
       "title": "Rome: the 14-day revision road",
@@ -692,11 +740,12 @@
       "path": "history/week8-why-cortes-won/",
       "type": "html",
       "year": 2026,
-      "status": "current",
+      "status": "archived",
       "topic": "Aztecs",
       "print": "history/week8-why-cortes-won/week8-why-cortes-won-written.pdf",
       "printTitle": "Week 8 written: two paragraphs and a claim check",
-      "week": 8
+      "week": 8,
+      "term": "Autumn"
     },
     {
       "title": "Geography Week 1: megacities and case-study evidence",

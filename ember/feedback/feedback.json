@@ -1083,6 +1083,181 @@
         }
       ],
       "next": "After each event, add one sentence: what did that group want, fear or believe?"
+    },
+    {
+      "id": "2026-12-19-history-week8",
+      "date": "2026-12-19",
+      "subject": "History",
+      "tool": "history/week8-why-cortes-won/",
+      "title": "Why did Cortés win?",
+      "mark": "11 / 11",
+      "summary": "Every claim check right, including spotting the problems in your own 7 Dec sentence (“massive ships”, “defeated everyone”, “main thing”). Your Tlaxcalan So What is grounded: that is three tools in a row now.",
+      "items": [
+        {
+          "block": "e4",
+          "q": "So What: the Tlaxcalans carry the ships",
+          "mark": "2 / 2 (you ticked 0)",
+          "good": "“It shows how much they wanted the Aztecs to be defeated as they willingly took the pieces over … a long distance”: what they <b>wanted</b>, and it points back at the evidence (carrying the pieces a long way). Same idea as the mark scheme, in your own words, so tick it.",
+          "fix": "Name the group: “they” could be the Spanish or the Tlaxcalans. And add <b>why</b> they wanted it: the Aztecs had made them pay tribute.",
+          "model": "This suggests the Tlaxcalans wanted the Aztecs beaten so badly that they did the hardest work themselves, because they hated paying tribute to them."
+        }
+      ],
+      "next": "Over the holiday, if you have time: write the two paragraphs on the Week 8 paper (technology, then one other reason), naming the group in every So What."
+    },
+    {
+      "id": "2026-12-19-science-week8",
+      "date": "2026-12-19",
+      "subject": "Science",
+      "tool": "science/week8-group-trends/",
+      "title": "Groups, trends and metalloids",
+      "mark": "6 / 10",
+      "summary": "Your warm-up was all right: period, non-metal and the oil chain (air, not water) are fixed. The Group 1 arrow is fixed too. The Group 7 arrow still flips when it is asked on its own.",
+      "items": [
+        {
+          "block": "t2",
+          "q": "Fluorine or bromine?",
+          "mark": "0 / 1",
+          "good": "You picked the right statement about both arrows (t3).",
+          "fix": "When Group 7 comes up alone, you still pick the lower element. Say the hook before you answer: Group 1 gets <b>wilder</b> going down, Group 7 gets <b>calmer</b> going down.",
+          "model": "Fluorine is above bromine in Group 7, so fluorine is more reactive."
+        },
+        {
+          "block": "t5",
+          "q": "Group 7 boiling points",
+          "mark": "0 / 1",
+          "good": "You knew the molecules get heavier going down.",
+          "fix": "Boiling point goes <b>up</b> too: fluorine and chlorine are gases, bromine a liquid, iodine a solid. Something that stays solid needs more heat to boil.",
+          "model": "Going down Group 7, relative molecular mass increases and boiling point increases."
+        },
+        {
+          "block": "o1",
+          "q": "Sodium in chlorine: what would you see?",
+          "mark": "0 / 2",
+          "good": "You were honest and didn't tick anything you hadn't written.",
+          "fix": "Sodium doesn't only react with water: Group 1 metals react with chlorine and oxygen too. The question asks what you would <b>see</b>: name two things.",
+          "model": "You would see a bright flame, and a white solid (salt) forms as the green colour of the chlorine fades."
+        }
+      ],
+      "next": "Before any Group 1 or Group 7 question, write the two arrows in the margin first."
+    },
+    {
+      "id": "2026-12-19-maths-test-revision",
+      "date": "2026-12-19",
+      "subject": "Maths",
+      "tool": "maths/test-graphs-data/",
+      "title": "Test revision: graphs and data",
+      "mark": "23 / 32 first try",
+      "summary": "Big news: you named x = 6 and y = −3 right first time. After four slips this term, x = a lines are fixed. Data types, pie charts and scatter graphs were nearly all right, and your two explanations were full marks (self-marks exact).",
+      "items": [
+        {
+          "block": "c5",
+          "q": "Midpoint of (2, 13) and (10, 1)",
+          "mark": "0 / 1",
+          "good": "Your next midpoint (c6) and the one with negatives (c7) were right.",
+          "fix": "You chose (8, 12): those are the <b>differences</b>. A midpoint <b>adds</b> and halves.",
+          "model": "x: (2 + 10) ÷ 2 = 6, y: (13 + 1) ÷ 2 = 7, so the midpoint is (6, 7)."
+        },
+        {
+          "block": "g3",
+          "q": "Gradient of y = 5 − 3x",
+          "mark": "0 / 1",
+          "good": "You found the number with x in it.",
+          "fix": "The sign goes with it: −3x means the gradient is <b>−3</b>. Rewrite it as y = −3x + 5 first.",
+          "model": "y = −3x + 5, so m = −3 and the line slopes down."
+        },
+        {
+          "block": "g7",
+          "q": "Where 4x + 2y = 12 crosses the x-axis",
+          "mark": "0 / 1 (right on the second try)",
+          "good": "You got 3 in the end, and the y-axis crossings were right.",
+          "fix": "On the x-axis, <b>y = 0</b>. Cover the y term, then divide by the number in front of <b>x</b>.",
+          "model": "y = 0, so 4x = 12, so x = 3: the point is (3, 0)."
+        }
+      ],
+      "next": "Tell Papa how the test went, and which question was hardest."
+    },
+    {
+      "id": "2026-12-19-maths-week8",
+      "date": "2026-12-19",
+      "subject": "Maths",
+      "tool": "maths/week8-types-of-data/",
+      "title": "Types of data and grouped tables",
+      "mark": "12 / 18 first try",
+      "summary": "Your equations warm-up was right first time, including moving the minus terms: that slip from Week 7 is fixed. The AQA percentage question (q3) was right too.",
+      "items": [
+        {
+          "block": "d4",
+          "q": "Shoe size",
+          "mark": "0 / 1",
+          "good": "Time, mass and number of pets were all right.",
+          "fix": "Shoe sizes come in fixed steps (5, 5½, 6), with nothing in between, so they are <b>discrete</b>, even with halves.",
+          "model": "Shoe size is discrete, because it can only take set values like 5 or 5½."
+        },
+        {
+          "block": "g1",
+          "q": "Sam took exactly 10 minutes",
+          "mark": "0 / 1",
+          "good": "You read the frequencies and found the modal class correctly.",
+          "fix": "≤ means “up to <b>and including</b>”. 10 is included in 5 &lt; t ≤ 10, and not in 10 &lt; t ≤ 15.",
+          "model": "10 fits 5 &lt; t ≤ 10, because ≤ 10 includes 10."
+        },
+        {
+          "block": "d6",
+          "q": "Lily and temperature",
+          "mark": "1 / 2 (you ticked 1: exactly right)",
+          "good": "“It is measured” is exactly the reason.",
+          "fix": "Say the answer word too: it is <b>continuous</b>.",
+          "model": "No: temperature is continuous, because it is measured, so it can be any value, like 12.4 °C."
+        }
+      ],
+      "next": "When a question says “explain”, write the answer word first, then “because”."
+    },
+    {
+      "id": "2026-12-19-english-week8",
+      "date": "2026-12-19",
+      "subject": "English",
+      "tool": "english/week8-yet-to-come/",
+      "title": "The deathbed: what Scrooge learns",
+      "mark": "6 / 6",
+      "summary": "Every analysis question right, and you fixed both of last week's points: you picked the version that goes one step further, and you knew the exact words (“decrease the surplus population”). The written paragraph isn't done yet.",
+      "items": [],
+      "next": "Over the holiday, if you have time: write the paragraph on the Week 8 paper. Use one quotation, say its effect once, then So What: what does Scrooge learn?"
+    },
+    {
+      "id": "2026-12-19-french-week8",
+      "date": "2026-12-19",
+      "subject": "French",
+      "tool": "french/week8-ca-va-etre/",
+      "title": "Ça va être génial !",
+      "mark": "8 / 12",
+      "summary": "Ça va être, c’était and the aller part (nous allons, mon frère va, je ne vais pas) were all right. “Effrayants” now agrees: fixed from the films week. “Un comédie” came back, though.",
+      "items": [
+        {
+          "block": "w1",
+          "q": "a funny comedy",
+          "mark": "0 / 1",
+          "good": "Drôle after the noun is right.",
+          "fix": "Comédie is feminine (it ends in -ie), so it is <b>une</b> comédie. Second time this has caught you.",
+          "model": "une comédie drôle"
+        },
+        {
+          "block": "a3",
+          "q": "I am going to eat a pizza",
+          "mark": "0 / 1",
+          "good": "You picked je vais.",
+          "fix": "After the aller part, the second verb stays in the <b>infinitive</b> (-er): manger, not mange.",
+          "model": "Je vais manger une pizza."
+        },
+        {
+          "block": "a6",
+          "q": "Your holiday sentences",
+          "mark": "1 / 3",
+          "good": "“Pendant les vacances, je vais …” and “Ça va être ennuyeux” are both correct.",
+          "fix": "Finish the reason after parce que. “My cousins” is plural: <b>mes</b> cousins. For visiting people say voir (visiter is for places).",
+          "model": "Pendant les vacances, je vais voir mes cousins. Ça va être génial parce que j’adore les jeux."
+        }
+      ],
+      "next": "Finish your sentence after parce que!"
     }
   ]
 }

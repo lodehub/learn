@@ -1,0 +1,268 @@
+{
+ "kicker": "Ember · History · Holiday review",
+ "title": "Why did the Spanish win? Your So Whats, put together",
+ "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Your Tlaxcalan So What last week was grounded (2/2): that is <b>three in a row</b> (poll tax, smallpox, Tlaxcalans). The next step is to keep it up across a whole answer. Here you practise naming the group, then build one full paragraph on screen. The written paper asks for the whole answer: technology, allies and smallpox. About 15 minutes on screen.",
+ "skill": "So What? (one habit: after every Evidence sentence, one more sentence on what people wanted, feared or believed).",
+ "target": "AQA Level 3 needs developed explanation: evidence, then what it shows. A grounded So What names the group (not “they”), says what they wanted, feared or believed, and points back at the exact words of the evidence.",
+ "print": "week9-holiday-why-cortes-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: the Tlaxcalans carry the ships.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Name the group",
+     "q": "You wrote: “It shows how much they wanted the Aztecs to be defeated as they willingly took the pieces over…” Which version is clearest?",
+     "o": [
+      "It shows how much they wanted them to be defeated.",
+      "This suggests the Tlaxcalans wanted the Aztecs defeated so badly that they willingly carried the ships’ pieces over the mountains.",
+      "This shows the ships were heavy."
+     ],
+     "c": 1,
+     "why": "Same idea as yours (2/2), with the group named. “They” and “them” could mean anyone."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "One step deeper",
+     "q": "How could your Tlaxcalan So What go one step deeper?",
+     "o": [
+      "Add why they wanted it: the Aztecs had made them pay tribute for years (A4).",
+      "Add more adjectives about the mountains.",
+      "Add what happened in 1600."
+     ],
+     "c": 0,
+     "why": "“Because they hated paying tribute to the Aztecs” explains the want, and it comes from the facts (A4), not from nowhere."
+    }
+   ]
+  },
+  {
+   "h": "2. The facts",
+   "time": "3 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p>All the facts from Weeks 7 and 8 in one place. Check each against your exercise book. If your book says something different, trust your book and tell Papa.</p><ul class=\"pr-facts\">\n<li><b>A4</b> <i>(1519)</i> The Aztecs made many conquered peoples pay them <b>tribute</b> (goods and people). The <b>Tlaxcalans</b> had fought the Aztecs for years. They joined Cortés, and thousands of them fought on the Spanish side.</li>\n<li><b>A5</b> <i>(November 1519)</i> The Aztec ruler <b>Moctezuma</b> welcomed Cortés into Tenochtitlan with gifts. Soon afterwards Cortés took him prisoner.</li>\n<li><b>A6</b> <i>(June 1520)</i> The Aztecs rose up and drove the Spanish out of the city. Many Spaniards were killed: the “Sad Night”.</li>\n<li><b>A7</b> <i>(1520)</i> <b>Smallpox</b>, a disease brought from Europe, killed huge numbers of people in Tenochtitlan, including the new Aztec ruler. The Aztecs had never met it before.</li>\n<li><b>A8</b> <i>(1521)</i> Cortés came back with tens of thousands of allies and boats built to sail on the lake. They surrounded the city and cut off its food and water. Tenochtitlan fell in <b>August 1521</b>.</li>\n<li><b>B2</b> The Spanish had <b>steel</b> swords, helmets and armour. Aztec warriors fought with wooden clubs edged with <b>obsidian</b> (volcanic glass).</li>\n<li><b>B5</b> <i>(1520–1521)</i> About <b>13 small ships</b> were built <b>in pieces</b> at Tlaxcala. Thousands of Tlaxcalans carried them over the mountains to the lake.</li>\n<li><b>B6</b> <i>(1521)</i> The ships controlled the lake, so canoes could not bring food and fresh water into the island city.</li>\n<li><b>B7</b> Historians today argue that technology alone could not have beaten a city of perhaps 200,000 people: the allies (A4) and smallpox (A7) mattered as much, or more.</li></ul>"
+    }
+   ]
+  },
+  {
+   "h": "3. So What? Wanted, feared, believed",
+   "time": "9 min",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "e1",
+     "h": "Moctezuma’s welcome",
+     "q": "Evidence (A5): “In November 1519 Moctezuma welcomed Cortés into Tenochtitlan with gifts.” Which So What is grounded?",
+     "o": [
+      "This shows Moctezuma was stupid.",
+      "This suggests Moctezuma believed he could keep the Spanish friendly, or impress them with Aztec wealth, rather than fight them straight away.",
+      "This led to the Sad Night."
+     ],
+     "c": 1,
+     "why": "It names Moctezuma and says what he may have believed, pointing back at “welcomed” and “gifts”. “Stupid” is a judgement with hindsight; “led to” is a consequence (a later habit)."
+    },
+    {
+     "type": "mc",
+     "id": "e2",
+     "h": "The Sad Night",
+     "q": "Evidence (A6): “In June 1520 the Aztecs rose up and drove the Spanish out of the city.” Which So What stays close to the evidence?",
+     "o": [
+      "This suggests that by 1520 the Aztecs no longer saw the Spanish as guests, and were angry that their ruler had been taken prisoner.",
+      "This proves the Aztecs were the best fighters in the world.",
+      "This shows that the Spanish were always going to lose."
+     ],
+     "c": 0,
+     "why": "It names the Aztecs, says what they believed and felt, and points back at “rose up” (and A5, Moctezuma taken prisoner). The other two go far beyond the evidence."
+    },
+    {
+     "type": "write",
+     "id": "e3",
+     "marks": 2,
+     "rows": 3,
+     "h": "Your So What: the siege",
+     "q": "Evidence (A8): “In 1521 Cortés came back with tens of thousands of allies. They surrounded the city and cut off its food and water.” Write <b>one</b> So What: what does this suggest <b>Cortés</b> believed, or what the <b>allies</b> wanted?",
+     "starters": [
+      "This suggests Cortés believed…",
+      "This suggests the allies wanted…"
+     ],
+     "minWords": 15,
+     "mark": {
+      "points": [
+       {
+        "t": "it points back at the evidence: surrounding the city, cutting off food and water, tens of thousands of allies",
+        "m": 1
+       },
+       {
+        "t": "it names Cortés or the allies and says what they believed or wanted (e.g. Cortés believed a straight attack would fail again after the Sad Night, so he would starve the city; the allies wanted the Aztecs’ power over them ended)",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your words, counts. Last week you earned 2 and ticked 0: point to the words, then tick."
+     }
+    },
+    {
+     "type": "write",
+     "id": "e4",
+     "marks": 4,
+     "rows": 8,
+     "h": "One whole paragraph: the allies",
+     "q": "Write <b>one</b> paragraph: “One reason the Spanish were able to conquer the Aztecs was their allies.” Then two Evidence sentences, each with a date, in your own words, each followed by a So What. End with a sentence back to the question.",
+     "starters": [
+      "One reason the Spanish were able to conquer the Aztecs was their allies.",
+      "In 1519…",
+      "This suggests the Tlaxcalans…",
+      "In 1521…",
+      "This suggests…",
+      "So the allies helped the Spanish win because…"
+     ],
+     "minWords": 70,
+     "mark": {
+      "points": [
+       {
+        "t": "two Evidence sentences, each with a date (1519, 1520 or 1521), in your own words (not copied from the facts)",
+        "m": 1
+       },
+       {
+        "t": "a So What after the first Evidence sentence, naming the group and what they wanted, feared or believed",
+        "m": 1
+       },
+       {
+        "t": "a So What after the second Evidence sentence, naming the group and what they wanted, feared or believed",
+        "m": 1
+       },
+       {
+        "t": "a last sentence linking back to the question (why this helped the Spanish win)",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your words, counts. Capital letters: Cortés, Tlaxcalans, Aztecs, Tenochtitlan."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "25 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "If you have time over the holiday, print the written paper. It asks for the whole answer in three paragraphs: technology, the allies and smallpox. You can reuse your paragraph from above. Then do the claim check table."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "2 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "Every Evidence sentence has a date or a place.",
+      "Every Evidence sentence has a So What after it.",
+      "Each So What names the group, not just “they”.",
+      "No sweeping words (“everyone”, “massive”, “the main thing”) unless the evidence proves it.",
+      "I ticked every mark I could point to in my answer."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Moctezuma welcomed Cortés with gifts. So what does that tell us about what Moctezuma believed?”",
+     "note": "For the parent: ask without her answer in front of her (graduation rule). Listen for a named person and a belief pointing back at the gifts: he hoped to keep the Spanish friendly, or to show Aztec wealth and power, rather than fight at once. If she says “he was stupid”, ask “what might he have believed at the time, before he knew what would happen?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "History holiday review: why did the Spanish win? (written)",
+  "sub": "Ember · Three paragraphs · about 25 minutes",
+  "intro": "<b>Skill: So What?</b> After every Evidence sentence, one more sentence: what did this show people <b>wanted</b>, <b>feared</b> or <b>believed</b>? Name the group. Use the facts on screen (A4–A8, B2–B7) or your class notes.",
+  "blocks": [
+   {
+    "type": "table",
+    "h": "Plan (5 min)",
+    "cols": [
+     "",
+     "Evidence, with a date (fact number)",
+     "So what? Who wanted, feared or believed what?"
+    ],
+    "rows": [
+     [
+      "Technology",
+      "",
+      ""
+     ],
+     [
+      "Allies",
+      "",
+      ""
+     ],
+     [
+      "Smallpox",
+      "",
+      ""
+     ]
+    ]
+   },
+   {
+    "marks": 12,
+    "q": "Explain why the Spanish were able to conquer the Aztecs by 1521.<br><br>Paragraph 1: Spanish technology (steel or the ships).<br>Paragraph 2: the allies.<br>Paragraph 3: smallpox.<br>Each paragraph: a Point, Evidence with a date, a So What after each piece of Evidence, and a last sentence back to the question.",
+    "lines": 30,
+    "pageBreak": true
+   },
+   {
+    "type": "table",
+    "h": "Claim check: is each claim in the facts?",
+    "cols": [
+     "Claim",
+     "Fact number, or “source needed”",
+     "Supported / check / source needed"
+    ],
+    "rows": [
+     [
+      "“The Aztecs welcomed the Spanish with gifts.”",
+      "",
+      ""
+     ],
+     [
+      "“Smallpox killed the Aztec ruler.”",
+      "",
+      ""
+     ],
+     [
+      "“The Spanish won on their own.”",
+      "",
+      ""
+     ],
+     [
+      "“The Aztecs had never seen guns or steel.”",
+      "",
+      ""
+     ]
+    ]
+   }
+  ],
+  "selfcheck": [
+   "Each paragraph starts with one clear Point.",
+   "Every Evidence sentence has a date or a place.",
+   "Each So What names a group and says what they wanted, feared or believed, pointing back.",
+   "Each paragraph ends back at the question.",
+   "Capital letters for Spain, Mexico, Cortés, Moctezuma, Tenochtitlan, Tlaxcala and the Aztecs.",
+   "Reflection: which So What was easiest to add? Which claim was hardest to check?"
+  ],
+  "marking": [
+   {
+    "h": "What strong paragraphs do (AQA Level 3: developed explanation)",
+    "html": "<ul><li><b>Technology:</b> B2 steel armour, then what the Spanish <i>believed</i> (it would protect them, so a small army dared to fight); B5–B6 with “1521”: 13 small ships cut off the island’s food and water, then what Cortés <i>believed</i> (after the Sad Night a straight attack would fail, so he planned to starve the city).</li><li><b>Allies:</b> A4 with “1519”: the Tlaxcalans joined Cortés, then what they <i>wanted</i> (an end to Aztec tribute and power over them); A8 / B5 with “1521”: thousands carried the ships and joined the siege, then how badly they wanted the Aztecs beaten.</li><li><b>Smallpox:</b> A7 with “1520”: smallpox killed huge numbers, including the new ruler, then what the Aztecs <i>feared</i> (a terrible power on the Spanish side; who would lead them).</li><li><b>Claim check:</b> gifts: supported (A5); smallpox killed the ruler: supported (A7, the <i>new</i> ruler); “won on their own”: not supported (A4, A8, B7); “never seen guns or steel”: source needed (B3 only says horses).</li></ul>Level 2 = facts with “this shows they were bad/good”. Level 3 = every piece of evidence followed by a grounded So What, every paragraph back to the question."
+   }
+  ],
+  "footer": "Written for Ember. Original question in the style of a 12-mark “Explain why” answer. Facts: summarised for practice; check them against your class notes."
+ }
+}

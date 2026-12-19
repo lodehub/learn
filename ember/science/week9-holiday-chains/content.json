@@ -1,0 +1,273 @@
+{
+ "kicker": "Ember · Science · Holiday review",
+ "title": "Holiday chains: the arrows, and the term’s best chains",
+ "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Your warm-up last week was all right, and the Group 1 arrow is fixed. One thing still flips: the <b>Group 7</b> arrow when it is asked on its own. Then a look back at the chains from this term (breathing, divers, jacks, spanners), each finished with the quantity the question asks about. About 15 minutes on screen.",
+ "skill": "The Because Chain: cause → so → effect → so → the thing the question asks about.",
+ "target": "AQA “explain” marks (AO2) come from linked steps. Level 3 answers are “detailed and logically linked”. Each link starts “so…”, and the last link names the quantity in the question (pressure, force, reactivity).",
+ "print": "week9-holiday-chains-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: group trends. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "The Group 7 arrow",
+     "q": "Iodine is near the bottom of Group 7. Fluorine is at the top. Which is <b>more</b> reactive?",
+     "o": [
+      "Iodine",
+      "Fluorine"
+     ],
+     "c": 1,
+     "why": "Group 7 gets <b>calmer</b> going down, so the top one, fluorine, is the most reactive. Say the hook before you answer: Group 1 wilder going down, Group 7 calmer going down."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "What is an observation?",
+     "q": "Which of these is an observation?",
+     "o": [
+      "It reacts a lot.",
+      "It is in Group 1.",
+      "Bubbles of gas are given off."
+     ],
+     "c": 2,
+     "why": "An observation is something you can <b>see or hear</b>: bubbles, a flame, a colour change, a solid forming."
+    },
+    {
+     "type": "mc",
+     "id": "w3",
+     "h": "Only water?",
+     "q": "Last week you wrote that sodium “only reacts with water”. Which is right?",
+     "o": [
+      "Sodium only reacts with water.",
+      "Group 1 metals react with water, oxygen and chlorine.",
+      "Sodium does not react with anything."
+     ],
+     "c": 1,
+     "why": "Sodium burns in chlorine with a bright flame, making a white solid (salt). It tarnishes in air (oxygen) too: that is why it is kept under oil."
+    }
+   ]
+  },
+  {
+   "h": "2. Using the Group 7 arrow",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it: going down Group 7</b><ul class=\"pr-facts\"><li>Reactivity goes <b>down</b>: fluorine &gt; chlorine &gt; bromine &gt; iodine.</li><li>Boiling point goes <b>up</b>, so the state changes: fluorine and chlorine are <b>gases</b>, bromine a <b>liquid</b>, iodine a <b>solid</b>. Below iodine is <b>astatine</b>.</li><li>Halogens go round in pairs of atoms: F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub>, I<sub>2</sub>. So the formula has a small 2.</li><li>Displacement: the more reactive halogen takes the place of the less reactive one. Chlorine + potassium iodide → potassium chloride + iodine.</li></ul>"
+    },
+    {
+     "type": "write",
+     "id": "t1",
+     "source": "AQA Chemistry 8462/1H, June 2019, Q01.5",
+     "marks": 2,
+     "rows": 2,
+     "h": "Real AQA question",
+     "stem": "Chlorine, iodine and astatine are in Group 7 of the modern periodic table.",
+     "q": "Astatine (At) is below iodine in Group 7.<br>Predict:<br>• the formula of an astatine molecule<br>• the state of astatine at room temperature.",
+     "starters": [
+      "Formula: …",
+      "State: …"
+     ],
+     "minWords": 2,
+     "mark": {
+      "points": [
+       {
+        "t": "(formula) At<sub>2</sub>",
+        "m": 1
+       },
+       {
+        "t": "(state) solid (allow (s))",
+        "m": 1
+       }
+      ],
+      "note": "Official mark scheme. Use the trend: iodine is already a solid, and boiling points go up going down the group."
+     }
+    },
+    {
+     "type": "write",
+     "id": "t2",
+     "source": "AQA Chemistry 8462/1H, June 2018, Q07.1",
+     "marks": 1,
+     "rows": 2,
+     "h": "Real AQA question",
+     "stem": "This question is about Group 7 elements.<br>Chlorine is more reactive than iodine.",
+     "q": "Name the products formed when chlorine solution reacts with potassium iodide solution.",
+     "starters": [
+      "… and …"
+     ],
+     "minWords": 3,
+     "mark": {
+      "points": [
+       {
+        "t": "potassium chloride and iodine (either order; allow KCl and I<sub>2</sub>)",
+        "m": 1
+       }
+      ],
+      "note": "Official mark scheme: both products for the mark."
+     }
+    }
+   ]
+  },
+  {
+   "h": "3. The term’s chains, finished properly",
+   "time": "7 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it again: end with the quantity</b><br>Every chain this term lost marks in the same place: the last link. Finish with the exact thing the question asks about: “…so the <b>pressure</b> inside the chest decreases”, “…so a <b>smaller force</b> is needed”."
+    },
+    {
+     "type": "order",
+     "id": "c1",
+     "h": "Breathing in",
+     "q": "Why does air flow into the lungs when you breathe in? Tap the links in order.",
+     "items": [
+      "The diaphragm contracts and moves down, and the ribs move up and out.",
+      "So the volume of the chest increases.",
+      "So the pressure inside the chest decreases, below the air pressure outside.",
+      "So air flows in, from higher pressure to lower pressure."
+     ],
+     "done": "On your mock you got the volume and pressure right but put “air rushes in” first. It is the <b>last</b> link."
+    },
+    {
+     "type": "order",
+     "id": "c2",
+     "h": "Diving deeper",
+     "q": "Why is the pressure greater on a diver deeper down? Tap the links in order.",
+     "items": [
+      "Deeper down, there is a taller column of water above the diver.",
+      "So there is a greater weight of water pushing down.",
+      "So the pressure on the diver is greater."
+     ],
+     "done": "Water, not air: the column above the diver is water."
+    },
+    {
+     "type": "order",
+     "id": "c3",
+     "h": "The long spanner",
+     "q": "Why is a nut easier to undo with a longer spanner? Tap the links in order.",
+     "items": [
+      "A longer spanner means a bigger distance from the pivot (the nut).",
+      "Moment = force × distance.",
+      "So the same moment can be made with a smaller force.",
+      "So a smaller force is needed to undo the nut."
+     ],
+     "done": "End with “a smaller force is needed”, not “the moment is bigger”."
+    },
+    {
+     "type": "write",
+     "id": "c4",
+     "marks": 3,
+     "rows": 5,
+     "h": "The jack chain, with the word “pressure”",
+     "q": "A hydraulic jack has a small piston and a large piston joined by oil. Explain how a small force on the small piston can lift a heavy car on the large piston.",
+     "starters": [
+      "The small force on the small area makes a pressure…",
+      "The pressure is the same…",
+      "So the force on the large piston…"
+     ],
+     "minWords": 25,
+     "mark": {
+      "points": [
+       {
+        "t": "the force on the small piston makes a pressure in the oil (pressure = force ÷ area)",
+        "m": 1
+       },
+       {
+        "t": "the pressure is the same all through the liquid (it is passed on to the large piston)",
+        "m": 1
+       },
+       {
+        "t": "the large piston has a bigger area, so the force on it is bigger (force = pressure × area)",
+        "m": 1
+       }
+      ],
+      "note": "Twice this term your jack chain never used the word “pressure”. Every mark here needs it. Same idea, your words, counts."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "15 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "If you have time over the holiday, print the written paper: one real AQA prediction and three chains. Write each chain with “so” at the start of every link."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "2 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "Before a group question I wrote the two arrows in the margin.",
+      "My observations are things you can see or hear.",
+      "Every link in my chains starts with “so”.",
+      "My last link names the quantity in the question.",
+      "I ticked marks I earned in my own words, not only exact matches."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Astatine is at the bottom of Group 7. Is it more or less reactive than chlorine, and why?”",
+     "note": "For the parent: listen for “less reactive, because it is lower down Group 7, and Group 7 gets less reactive going down”. If she says “more”, ask “which way does the Group 7 arrow go?” and then “and Group 1?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Science holiday review (written)",
+  "sub": "Ember · optional · about 15 minutes",
+  "intro": "<b>Skill: the Because Chain.</b> Start every link with “so”. Finish with the thing the question asks about.",
+  "blocks": [
+   {
+    "marks": 1,
+    "source": "AQA Chemistry 8462/1H, June 2022, Q05.1",
+    "stem": "1. This question is about groups in the periodic table.<br>The elements in Group 1 become more reactive going down the group.<br>Rubidium is below potassium in Group 1.",
+    "q": "Rubidium and potassium are added to water.<br>Predict <b>one</b> observation you would see that shows that rubidium is more reactive than potassium.",
+    "lines": 3
+   },
+   {
+    "marks": 3,
+    "q": "2. A student adds bromine water to potassium iodide solution. Then she adds iodine solution to potassium bromide solution. Predict what happens in each test. Explain your answer using the Group 7 trend.",
+    "lines": 6
+   },
+   {
+    "marks": 4,
+    "q": "3. Explain how breathing in makes air enter the lungs.",
+    "lines": 7,
+    "pageBreak": true
+   },
+   {
+    "marks": 2,
+    "q": "4. Sodium is heated and put into a jar of chlorine gas. Describe <b>two</b> things you would see.",
+    "lines": 4
+   }
+  ],
+  "selfcheck": [
+   "Q1 is something you can see or hear, and it says “faster”, “more” or “bigger” for rubidium.",
+   "Q2 says which halogen is higher up the group, so which is more reactive, so whether it displaces.",
+   "Q3 has four links in order, with “air flows in” last.",
+   "Q4 names two different observations.",
+   "Reflection: which chain was hardest to finish? What was the last word of each chain?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1. (AQA June 2022 1H Q05.1), official mark scheme</b>, any one from: more vigorous bubbling (for rubidium); bigger / brighter flame (for rubidium). Allow (rubidium) catches fire more quickly, moves around more quickly, explodes, disappears more quickly, melts more quickly. Allow the converse for potassium. <b>(1)</b></li><li><b>2.</b> Bromine is above iodine in Group 7, so bromine is more reactive than iodine <b>(1)</b>, so bromine displaces iodine from potassium iodide: potassium bromide + iodine form (the solution turns brown) <b>(1)</b>. Iodine is below bromine, so it is less reactive and cannot displace bromine: no reaction <b>(1)</b>.</li><li><b>3.</b> The diaphragm contracts and moves down and the ribs move up and out <b>(1)</b>, so the volume of the chest increases <b>(1)</b>, so the pressure inside the chest decreases, below atmospheric pressure <b>(1)</b>, so air flows into the lungs from higher to lower pressure <b>(1)</b>.</li><li><b>4.</b> Any two (AQA June 2019 1H Q01.6 points): a (bright yellow) flame / it burns <b>(1)</b>; a white solid forms (white smoke) <b>(1)</b>; the green-yellow colour of the chlorine fades <b>(1)</b>. Max 2.</li></ul>Score: ____ / 10"
+   }
+  ],
+  "footer": "Written for Ember. Question 1: AQA GCSE Chemistry 8462/1H, June 2022, Q05.1 (© AQA, used for private practice). Questions 2–4 are original (Q4 marked with the points from AQA June 2019 Q01.6)."
+ }
+}

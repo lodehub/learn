@@ -1,0 +1,255 @@
+{
+ "kicker": "Ember · English · Holiday review",
+ "title": "Fezziwig’s party: joy and happiness (A Christmas Carol)",
+ "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Last week all six analysis questions were right, and you fixed both of the week before’s points. You’ve just watched the film, so here is the happiest scene in the book: Chapter 2, young Scrooge at Mr Fezziwig’s Christmas party. The big idea is <b>joy and happiness</b>: where does Dickens say it really comes from? About 15 minutes on screen.",
+ "skill": "Quote, effect, So What.",
+ "target": "AQA Literature Level 3 needs “explained comments on the writer’s methods”; Level 4 “clear explanation”. Each paragraph: a short exact quote, the effect of one word or method, then So What: what Dickens shows about where happiness comes from. Say each idea once.",
+ "print": "week9-fezziwig-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "Last week: the deathbed.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "One step further",
+     "q": "Which comment on ‘unwept, uncared for’ goes one step further?",
+     "o": [
+      "It shows nobody cried. Nobody cared. He was lonely.",
+      "The list of “un-” words shows everything the dead man lacked; Dickens is warning Scrooge that a life without kindness ends with nobody to mourn you.",
+      "It uses the prefix “un”."
+     ],
+     "c": 1,
+     "why": "The first says one idea three times; the third names a feature with no effect. The second gives the effect once, then So What: the lesson."
+    },
+    {
+     "type": "mc",
+     "id": "w2",
+     "h": "Who is speaking?",
+     "q": "In this week’s extract, who says ‘A small matter … to make these silly folks so full of gratitude’?",
+     "o": [
+      "Fezziwig",
+      "Young Scrooge",
+      "The Ghost of Christmas Past"
+     ],
+     "c": 2,
+     "why": "The Ghost says it to test Scrooge: is a few pounds really so little? Always check who is speaking before you analyse a line."
+    }
+   ]
+  },
+  {
+   "h": "2. Read the extract",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<p class=\"pr-note\">AQA English Literature 8702/1N, November 2021, extract for Q02 (Charles Dickens, A Christmas Carol, Chapter 2)</p><p><i>In this extract, the Ghost of Christmas Past shows Scrooge the Christmas party he attended at Mr Fezziwig’s warehouse when he was a young man.</i></p><p>But if they had been twice as many—ah, four times—old Fezziwig would have been a match for them, and so would Mrs. Fezziwig. As to her, she was worthy to be his partner in every sense of the term. If that’s not high praise, tell me higher, and I’ll use it. A positive light appeared to issue from Fezziwig’s calves. They shone in every part of the dance like moons. You couldn’t have predicted, at any given time, what would have become of them next. And when old Fezziwig and Mrs. Fezziwig had gone all through the dance; advance and retire, both hands to your partner, bow and curtsey, corkscrew, thread-the-needle, and back again to your place; Fezziwig “cut”—cut so deftly, that he appeared to wink with his legs, and came upon his feet again without a stagger.</p><p>When the clock struck eleven, this domestic ball broke up. Mr. and Mrs. Fezziwig took their stations, one on either side of the door, and shaking hands with every person individually as he or she went out, wished him or her a Merry Christmas. When everybody had retired but the two ’prentices, they did the same to them; and thus the cheerful voices died away, and the lads were left to their beds; which were under a counter in the back-shop.</p><p>During the whole of this time, Scrooge had acted like a man out of his wits. His heart and soul were in the scene, and with his former self. He corroborated everything, remembered everything, enjoyed everything, and underwent the strangest agitation. It was not until now, when the bright faces of his former self and Dick were turned from them, that he remembered the Ghost, and became conscious that it was looking full upon him, while the light upon its head burnt very clear.</p><p>“A small matter,” said the Ghost, “to make these silly folks so full of gratitude.”</p><p>“Small!” echoed Scrooge.</p><p>The Spirit signed to him to listen to the two apprentices, who were pouring out their hearts in praise of Fezziwig: and when he had done so, said, “Why! Is it not? He has spent but a few pounds of your mortal money: three or four perhaps. Is that so much that he deserves this praise?”</p><p>“It isn’t that,” said Scrooge, heated by the remark, and speaking unconsciously like his former, not his latter, self. “It isn’t that, Spirit. He has the power to render us happy or unhappy; to make our service light or burdensome; a pleasure or a toil. Say that his power lies in words and looks; in things so slight and insignificant that it is impossible to add and count ’em up: what then? The happiness he gives, is quite as great as if it cost a fortune.”</p><p class=\"pr-note\">Words: <b>calves</b> = the backs of his lower legs; <b>“cut”</b> = a jump in the dance, clicking the feet; <b>’prentices</b> = apprentices, young workers learning a trade; <b>corroborated</b> = agreed with; <b>render</b> = make; <b>burdensome</b> = heavy, a struggle; <b>toil</b> = hard, joyless work.</p>"
+    }
+   ]
+  },
+  {
+   "h": "3. Quote, effect, So What",
+   "time": "10 min",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "c1",
+     "h": "Light",
+     "q": "‘A positive light appeared to issue from Fezziwig’s calves. They shone in every part of the dance like moons.’ What is the main effect?",
+     "o": [
+      "Fezziwig has shiny trousers.",
+      "The simile makes Fezziwig glow with joy as he dances: Dickens links light with goodness and happiness, as he does with the Ghost’s bright head and the Cratchits’ fire.",
+      "It is a simile."
+     ],
+     "c": 1,
+     "why": "“It is a simile” names a method with no effect (Level 2). The effect: joy shines out of him. So What: in this novel light goes with kindness, darkness with meanness (Scrooge’s dark house)."
+    },
+    {
+     "type": "mc",
+     "id": "c2",
+     "h": "Every person",
+     "q": "‘shaking hands with every person individually as he or she went out, wished him or her a Merry Christmas.’ Why does this matter?",
+     "o": [
+      "It shows they were polite.",
+      "“Every person individually” shows the Fezziwigs treat everyone, even the poorest apprentices, as important: the happiness comes from being noticed and valued, not from money.",
+      "It tells us the party ended at eleven."
+     ],
+     "c": 1,
+     "why": "“Individually” is the key word: nobody is left out. Compare old Scrooge, who wants nobody to notice him at all."
+    },
+    {
+     "type": "mc",
+     "id": "c3",
+     "h": "Contrast",
+     "q": "‘the lads were left to their beds; which were under a counter in the back-shop.’ What does this detail add?",
+     "o": [
+      "The apprentices are poor, yet they have just had the happiest night: Dickens shows that joy doesn’t need wealth.",
+      "The shop is untidy.",
+      "The apprentices are tired."
+     ],
+     "c": 0,
+     "why": "A <b>contrast</b>: a bed under a counter, straight after the joy. The happiness came from kindness, not comfort or money."
+    },
+    {
+     "type": "mc",
+     "id": "c4",
+     "h": "“Small!”",
+     "q": "‘“Small!” echoed Scrooge.’ How does Dickens use the word “small”?",
+     "o": [
+      "Scrooge thinks the party was small.",
+      "The Ghost calls the party “a small matter” in money; Scrooge repeats the word in disbelief, because to him the kindness was huge. One word, two meanings: cheap in pounds, priceless in happiness.",
+      "Scrooge is shouting."
+     ],
+     "c": 1,
+     "why": "AQA’s mark scheme for this question lists “ambiguity of ‘small’”: the word means two things at once. The Ghost is testing Scrooge, and young-Scrooge’s answer is the lesson old Scrooge has forgotten."
+    },
+    {
+     "type": "mc",
+     "id": "c5",
+     "h": "Scrooge’s own words",
+     "q": "‘The happiness he gives, is quite as great as if it cost a fortune.’ Why is it powerful that <b>Scrooge</b> says this?",
+     "o": [
+      "Because Scrooge likes parties.",
+      "Because the man who now values only money says, “speaking unconsciously like his former … self”, that happiness can’t be counted in money: Dickens lets Scrooge condemn his own greed.",
+      "Because it is the last line."
+     ],
+     "c": 1,
+     "why": "Dickens’ message comes out of Scrooge’s own mouth, before he realises it. So What: Scrooge already knew the lesson once; the ghosts are helping him remember it."
+    },
+    {
+     "type": "order",
+     "id": "ladder",
+     "h": "Climb the levels",
+     "q": "Four comments on ‘to make our service light or burdensome; a pleasure or a toil’. Tap them from weakest to strongest.",
+     "items": [
+      "It says work can be good or bad.",
+      "Dickens uses contrasting pairs: “light or burdensome”, “a pleasure or a toil”.",
+      "The contrasting pairs show a boss has the power to make work feel light or crushing, just by how he treats people.",
+      "The contrasting pairs show a boss has the power to make work feel light or crushing, just by how he treats people. So What: Dickens reminds Scrooge, now a boss himself, that Bob Cratchit’s happiness is in his hands."
+     ],
+     "labels": [
+      "Level 1: retells",
+      "Level 2: names a method",
+      "Level 3: method + effect",
+      "Level 4: effect + So What"
+     ],
+     "done": "The top step links the extract to the rest of the novel (Bob Cratchit): that is what “the novel as a whole” means."
+    },
+    {
+     "type": "write",
+     "id": "own",
+     "marks": 3,
+     "rows": 5,
+     "h": "Your paragraph",
+     "q": "Choose one short quote from the extract. Write: the quote, the effect of a word or method in it, and So What: what Dickens shows about where joy and happiness come from.",
+     "starters": [
+      "Dickens writes “…”.",
+      "The word “…” suggests…",
+      "This shows that happiness comes from…"
+     ],
+     "minWords": 40,
+     "mark": {
+      "points": [
+       {
+        "t": "a short, exact quote, read correctly (check who is speaking and what they mean)",
+        "m": 1
+       },
+       {
+        "t": "the effect of a word or method, saying something new (not repeating the quote or the same idea again)",
+        "m": 1
+       },
+       {
+        "t": "a So What about where happiness comes from (kindness, generosity, being valued, not money) or Dickens’ message",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your own words, counts. Point to the words in your answer, then tick."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "25 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "If you have time over the holiday, print the written paper. It is the real GCSE question. Write about the <b>extract only</b>: two or three Quote, effect, So What paragraphs, by hand. Then mark it against AQA’s levels on the last page."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "2 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "I checked who is speaking before analysing a line.",
+      "Every quote is short and exact.",
+      "Each effect says something new: no idea said twice.",
+      "Every So What is about where happiness comes from, or Dickens’ message.",
+      "I pointed to the words in my answer before each tick."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“Fezziwig only spent three or four pounds. Why does young Scrooge say his happiness is worth a fortune?”",
+     "note": "For the parent: listen for “because a boss’s kindness, his words and looks, makes work a pleasure, and you can’t count that in money”, plus the link: old Scrooge is now a boss who makes Bob Cratchit’s work a toil. Ask for one word from the extract that shows it (“small”, “light or burdensome”, “a fortune”)."
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "English holiday review: Fezziwig’s party (written)",
+  "sub": "Ember · Real GCSE question, extract only · about 25 minutes",
+  "intro": "<b>Skill: Quote, effect, So What.</b> Each paragraph: a short quote, the effect of one word or method, then what it shows about where happiness comes from. Say each idea once.",
+  "blocks": [
+   {
+    "type": "info",
+    "h": "The extract (Chapter 2)",
+    "html": "<div style=\"font-size:0.84em\"><p style=\"margin:0 0 4px\">But if they had been twice as many—ah, four times—old Fezziwig would have been a match for them, and so would Mrs. Fezziwig. As to her, she was worthy to be his partner in every sense of the term. If that’s not high praise, tell me higher, and I’ll use it. A positive light appeared to issue from Fezziwig’s calves. They shone in every part of the dance like moons. You couldn’t have predicted, at any given time, what would have become of them next. And when old Fezziwig and Mrs. Fezziwig had gone all through the dance; advance and retire, both hands to your partner, bow and curtsey, corkscrew, thread-the-needle, and back again to your place; Fezziwig “cut”—cut so deftly, that he appeared to wink with his legs, and came upon his feet again without a stagger.</p><p style=\"margin:0 0 4px\">When the clock struck eleven, this domestic ball broke up. Mr. and Mrs. Fezziwig took their stations, one on either side of the door, and shaking hands with every person individually as he or she went out, wished him or her a Merry Christmas. When everybody had retired but the two ’prentices, they did the same to them; and thus the cheerful voices died away, and the lads were left to their beds; which were under a counter in the back-shop.</p><p style=\"margin:0 0 4px\">During the whole of this time, Scrooge had acted like a man out of his wits. His heart and soul were in the scene, and with his former self. He corroborated everything, remembered everything, enjoyed everything, and underwent the strangest agitation. It was not until now, when the bright faces of his former self and Dick were turned from them, that he remembered the Ghost, and became conscious that it was looking full upon him, while the light upon its head burnt very clear.</p><p style=\"margin:0 0 4px\">“A small matter,” said the Ghost, “to make these silly folks so full of gratitude.”</p><p style=\"margin:0 0 4px\">“Small!” echoed Scrooge.</p><p style=\"margin:0 0 4px\">The Spirit signed to him to listen to the two apprentices, who were pouring out their hearts in praise of Fezziwig: and when he had done so, said, “Why! Is it not? He has spent but a few pounds of your mortal money: three or four perhaps. Is that so much that he deserves this praise?”</p><p style=\"margin:0 0 4px\">“It isn’t that,” said Scrooge, heated by the remark, and speaking unconsciously like his former, not his latter, self. “It isn’t that, Spirit. He has the power to render us happy or unhappy; to make our service light or burdensome; a pleasure or a toil. Say that his power lies in words and looks; in things so slight and insignificant that it is impossible to add and count ’em up: what then? The happiness he gives, is quite as great as if it cost a fortune.”</p></div>"
+   },
+   {
+    "type": "plan",
+    "h": "Plan (5 min): one row per paragraph",
+    "cols": [
+     "Quote",
+     "Effect (word or method)",
+     "So What (where happiness comes from)"
+    ],
+    "pageBreak": true
+   },
+   {
+    "marks": 30,
+    "source": "AQA English Literature 8702/1N, November 2021, Q02",
+    "stem": "Your version this week: write about the extract only, two or three paragraphs. (The full GCSE answer also covers the novel as a whole.)",
+    "q": "Starting with this extract, explore how Dickens presents ideas about joy and happiness in <i>A Christmas Carol</i>.<br><br>Write about:<br>• how Dickens presents joy and happiness in this extract<br>• how Dickens presents ideas about joy and happiness in the novel as a whole.",
+    "lines": 22
+   }
+  ],
+  "selfcheck": [
+   "Each paragraph has a short, exact quote, read correctly.",
+   "Each paragraph explains the effect of one word or method, without repeating the quote.",
+   "Each paragraph ends with So What: where happiness comes from, or Dickens’ message.",
+   "I used at least one method name (simile, light imagery, contrast, repetition, the two meanings of “small”) <b>and</b> said what it does.",
+   "Reflection: which So What was hardest to write? Where would you put yourself on the levels below?"
+  ],
+  "marking": [
+   {
+    "h": "AQA’s levels (8702 mark scheme, AO2: the writer’s methods)",
+    "html": "<ul><li><b>Level 2</b> (supported, relevant comments): “Identification of writers’ methods. Some reference to subject terminology.”</li><li><b>Level 3</b> (explained, structured comments): “Explained/relevant comments on writer’s methods with some relevant use of subject terminology. Identification of effects of writer’s methods to create meanings.”</li><li><b>Level 4</b> (clear understanding): “Clear explanation of writer’s methods with appropriate use of relevant subject terminology. Understanding of effects of writer’s methods to create meanings.”</li></ul>Naming “a simile” with no effect = Level 2. Quote + effect = Level 3. Quote + effect + So What, every time = heading for Level 4."
+   },
+   {
+    "h": "AQA’s indicative content for this question (November 2021)",
+    "html": "<b>AO1:</b> Fezziwig’s generosity, friendliness and inclusiveness; the Cratchit family’s care for each other; the charity collectors; Fred’s attitude to Christmas and Scrooge; Scrooge’s generosity at end of novel.<br><b>AO2:</b> imagery of dancing, movement and celebration, idea of the ball; imagery of light; positive language and details, eg ‘cheerful voices’; ambiguity of ‘small’; contrast with misery.<br><b>AO3:</b> ideas of what constitutes happiness – generosity, magnanimity, kindness; different views on what generates happiness/unhappiness – money and wealth v compassion and kindness; Scrooge’s appreciation of values that lead to redemption; Dickens’ message about what is of most value for society as a whole."
+   }
+  ],
+  "footer": "Written for Ember. Question and extract: AQA English Literature 8702/1N, November 2021, Q02 (extract-only version for practice). © AQA, used for private practice. Text of A Christmas Carol is in the public domain."
+ }
+}

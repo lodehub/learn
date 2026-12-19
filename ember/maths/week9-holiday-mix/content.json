@@ -1,0 +1,346 @@
+{
+ "kicker": "Ember · Maths · Holiday review",
+ "title": "Holiday mix: signs, lines and data",
+ "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Great news first: in your test revision you named <b>x = 6</b> and <b>y = −3</b> right first time, and moving minus terms across is fixed. This mix goes back over the slips that are left: adding (not subtracting) for a midpoint, the minus sign that belongs to the gradient, which letter is 0 on an axis, and ≤ in grouped tables. Two real AQA questions on screen, one on paper. About 15 minutes on screen.",
+ "skill": "Written method and checking: write the rule first, then the numbers, then check the sign.",
+ "target": "AQA method marks (M1) come from working you write down. Write the rule (midpoint = add and halve; on the x-axis y = 0) before the numbers, so even a slip keeps the method mark.",
+ "print": "week9-holiday-mix-written.pdf",
+ "sections": [
+  {
+   "h": "1. Warm-up",
+   "time": "3 min",
+   "sub": "From the term. From memory.",
+   "blocks": [
+    {
+     "type": "mc",
+     "id": "w1",
+     "h": "Which line?",
+     "q": "The points (−2, 4), (−2, 0) and (−2, −7) are on a straight line. What is its equation?",
+     "o": [
+      "y = −2",
+      "x = −2",
+      "y = x − 2"
+     ],
+     "c": 1,
+     "why": "Every point has <b>x</b> = −2, so the line is x = −2 (a vertical line)."
+    },
+    {
+     "type": "num",
+     "id": "w2",
+     "h": "x on both sides",
+     "q": "Solve 5x − 3 = 2x + 9",
+     "answer": "4",
+     "traps": [
+      {
+       "value": "2",
+       "msg": "You took 3 from 9. Moving −3 across makes it <b>+3</b>: 3x = 12."
+      }
+     ],
+     "why": "5x − 2x = 3x and 9 + 3 = 12, so 3x = 12 and x = 4. Check: 5 × 4 − 3 = 17 and 2 × 4 + 9 = 17."
+    },
+    {
+     "type": "num",
+     "id": "w3",
+     "h": "Gradient",
+     "q": "Work out the gradient of the line through (0, 1) and (2, 7).",
+     "answer": "3",
+     "why": "Change in y ÷ change in x = (7 − 1) ÷ (2 − 0) = 6 ÷ 2 = 3."
+    }
+   ]
+  },
+  {
+   "h": "2. Signs, and which letter is 0",
+   "time": "7 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it again: the four rules that caught you</b><ul class=\"pr-facts\"><li><b>Midpoint: add, then halve.</b> (2, 13) and (10, 1): (2 + 10) ÷ 2 = 6 and (13 + 1) ÷ 2 = 7, so (6, 7). Taking them away gives the <i>difference</i>, not the middle.</li><li><b>The sign goes with the x.</b> y = 5 − 3x is the same as y = −3x + 5, so the gradient is <b>−3</b> (it slopes down).</li><li><b>On the x-axis, y = 0.</b> 4x + 2y = 12: cover the y part, so 4x = 12, so x = 3. Divide by the number in front of <b>x</b>.</li><li><b>Reflecting in x = 1:</b> stay at the same height, and land the same distance on the other side of the line. A point 3 to the left of x = 1 lands 3 to the right of it.</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "m1",
+     "h": "Midpoint",
+     "q": "Find the midpoint of (3, 9) and (11, 1).",
+     "o": [
+      "(8, 8)",
+      "(4, 4)",
+      "(7, 5)",
+      "(14, 10)"
+     ],
+     "c": 2,
+     "why": "Add, then halve: (3 + 11) ÷ 2 = 7 and (9 + 1) ÷ 2 = 5. (8, 8) are the differences; (4, 4) halves the differences; (14, 10) forgot to halve."
+    },
+    {
+     "type": "mc",
+     "id": "m2",
+     "h": "The minus belongs to the x",
+     "q": "What is the gradient of y = 8 − 4x?",
+     "o": [
+      "8",
+      "4",
+      "−4",
+      "−8"
+     ],
+     "c": 2,
+     "why": "Rewrite it: y = −4x + 8. The number in front of x, with its sign, is the gradient: −4."
+    },
+    {
+     "type": "num",
+     "id": "m3",
+     "h": "Crossing the x-axis",
+     "q": "The line 6x + 3y = 18 crosses the <i>x</i>-axis at (?, 0). What is the x-coordinate?",
+     "answer": "3",
+     "traps": [
+      {
+       "value": "6",
+       "msg": "You divided by the 3 from 3y. On the x-axis y = 0, so 6x = 18: divide by the <b>x</b> number."
+      }
+     ],
+     "why": "y = 0, so 6x = 18, so x = 3. The point is (3, 0)."
+    },
+    {
+     "type": "steps",
+     "id": "m4",
+     "h": "Real AQA question",
+     "source": "AQA Maths 8300/1H, November 2021, Q9",
+     "marks": 2,
+     "stem": "The diagram shows an octagon.",
+     "fig": {
+      "src": "fig/2021_1H_Q9_octagon.png",
+      "alt": "An octagon on axes, not drawn accurately. Dashed lines x = 1 (vertical) and y = 5 (horizontal). P(−2, −6) is the bottom-left corner; Q is the top-right corner.",
+      "label": "November 2021, Paper 1, Q9"
+     },
+     "q": "<i>x</i> = 1 and <i>y</i> = 5 are lines of symmetry.<br>Work out the coordinates of point <i>Q</i>.",
+     "steps": [
+      {
+       "p": "P has x = −2. How far is that from the line x = 1?",
+       "answer": "3",
+       "marks": 0,
+       "hint": "From −2 to 1 is 3 steps."
+      },
+      {
+       "p": "Q is the same distance on the other side of x = 1. So Q’s x-coordinate is 1 + 3 = ?",
+       "answer": "4",
+       "mark": "B1"
+      },
+      {
+       "p": "P has y = −6. How far is that below the line y = 5?",
+       "answer": "11",
+       "marks": 0,
+       "hint": "From −6 up to 5 is 11 steps."
+      },
+      {
+       "p": "Q is the same distance above y = 5. So Q’s y-coordinate is 5 + 11 = ?",
+       "answer": "16",
+       "mark": "B1"
+      }
+     ],
+     "why": "Mark scheme: <b>(4, 16)</b> B2; B1 one correct coordinate. (SC1 for (16, 4): coordinates the wrong way round.)"
+    },
+    {
+     "type": "steps",
+     "id": "m5",
+     "h": "Real AQA question",
+     "source": "AQA Maths 8300/2H, June 2023, Q16",
+     "marks": 3,
+     "q": "Line A has equation <i>y</i> = <i>ax</i> – 1<br>passes through the point (7, 13)<br><br>Line B has equation 5<i>y</i> – 3<i>x</i> = 4<br><br>Show that line A has a greater gradient than line B.",
+     "steps": [
+      {
+       "p": "Put the point (7, 13) into line A: 13 = 7a − 1. So a = ?",
+       "answer": "2",
+       "mark": "M1",
+       "hint": "Add 1 to both sides: 14 = 7a."
+      },
+      {
+       "p": "Line B: 5y − 3x = 4, so 5y = 3x + 4. Divide everything by 5. What is the gradient of B? (a fraction or a decimal)",
+       "answer": [
+        "3/5",
+        "0.6"
+       ],
+       "mark": "M1",
+       "hint": "y = (3/5)x + 4/5. Don’t forget to divide by 5: last term you kept the 3 from 3y."
+      },
+      {
+       "p": "Gradient A = 2 and gradient B = 0.6. How much greater is A’s gradient?",
+       "answer": "1.4",
+       "mark": "A1 (both gradients stated and compared)"
+      }
+     ],
+     "why": "Mark scheme: M1 13 = 7a – 1 or (a =) 2; M1 (y =) 3/5 x … or (gradient B =) 3/5; A1 gradient A = 2 and gradient B = 3/5 (e.g. 2 &gt; 3/5). The values must be used to answer the question."
+    }
+   ]
+  },
+  {
+   "h": "3. Data: answer word first",
+   "time": "5 min",
+   "blocks": [
+    {
+     "type": "info",
+     "html": "<b>Learn it again</b><ul class=\"pr-facts\"><li><b>Discrete</b> = fixed steps you <i>count</i>, with nothing in between: people, goals, shoe sizes (5, 5½, 6), dress sizes.</li><li><b>Continuous</b> = <i>measured</i>, so any value: time, height, mass, temperature, length.</li><li><b>&lt; and ≤ in a class:</b> 5 &lt; t ≤ 10 means bigger than 5, up to <b>and including</b> 10. So exactly 10 goes in 5 &lt; t ≤ 10.</li><li><b>Explain questions:</b> write the answer word first, then “because”.</li></ul>"
+    },
+    {
+     "type": "mc",
+     "id": "d1",
+     "h": "Count or measure?",
+     "q": "Dress sizes in a shop: 8, 10, 12, 14…",
+     "o": [
+      "Qualitative",
+      "Quantitative and discrete",
+      "Quantitative and continuous"
+     ],
+     "c": 1,
+     "why": "They are numbers (quantitative) that come in fixed steps, with no size 9.3, so discrete."
+    },
+    {
+     "type": "mc",
+     "id": "d2",
+     "h": "Count or measure?",
+     "q": "The favourite colour of each person in a class.",
+     "o": [
+      "Qualitative",
+      "Quantitative and discrete",
+      "Quantitative and continuous"
+     ],
+     "c": 0,
+     "why": "Colours are words, not numbers, so qualitative. (In Week 8 you called film genres quantitative: same trap.)"
+    },
+    {
+     "type": "mc",
+     "id": "d3",
+     "h": "Which class?",
+     "q": "Heights are grouped as 140 &lt; h ≤ 150 and 150 &lt; h ≤ 160. Ali is exactly 150 cm. Which class is Ali in?",
+     "o": [
+      "140 &lt; h ≤ 150",
+      "150 &lt; h ≤ 160"
+     ],
+     "c": 0,
+     "why": "≤ 150 includes 150. The next class starts <i>bigger than</i> 150, so 150 is not in it."
+    },
+    {
+     "type": "num",
+     "id": "d4",
+     "h": "Pie chart",
+     "q": "In a survey of 60 people, 25 chose pizza. What angle is the pizza slice on a pie chart?",
+     "answer": "150",
+     "unit": "°",
+     "why": "360 ÷ 60 = 6° per person, and 25 × 6 = 150°."
+    },
+    {
+     "type": "write",
+     "id": "d5",
+     "marks": 2,
+     "rows": 3,
+     "h": "Answer word first",
+     "q": "Is the length of a film discrete or continuous? Explain your answer.",
+     "starters": [
+      "It is … because…"
+     ],
+     "minWords": 10,
+     "mark": {
+      "points": [
+       {
+        "t": "continuous",
+        "m": 1
+       },
+       {
+        "t": "because time is measured, so it can take any value (e.g. 97.5 minutes)",
+        "m": 1
+       }
+      ],
+      "note": "Same idea, your words, counts. In Week 8 you wrote the reason but not the word: say the word first."
+     }
+    }
+   ]
+  },
+  {
+   "h": "4. Written paper",
+   "time": "15 min",
+   "blocks": [
+    {
+     "type": "info",
+     "tone": "big",
+     "html": "If you have time over the holiday, print the written paper: one real AQA pie-chart question and four short ones. Write the rule before the numbers. Answers and marks are on the last page."
+    }
+   ]
+  },
+  {
+   "h": "5. Check yourself",
+   "time": "2 min",
+   "blocks": [
+    {
+     "type": "checklist",
+     "id": "sc",
+     "h": "Self-check",
+     "items": [
+      "For midpoints I added, then halved.",
+      "I kept the minus sign with the x.",
+      "For an x-axis crossing I wrote “y = 0” first.",
+      "In explain questions I wrote the answer word first.",
+      "I pointed to the words in my answer before each tick."
+     ]
+    },
+    {
+     "type": "oral",
+     "q": "“The line 2x + 5y = 10. Where does it cross the x-axis, and how do you know?”",
+     "note": "For the parent: listen for “on the x-axis y is 0, so 2x = 10, so x = 5: (5, 0)”. If she divides by 5, ask “which letter is zero on the x-axis?”"
+    }
+   ]
+  }
+ ],
+ "paper": {
+  "title": "Maths holiday review (written)",
+  "sub": "Ember · optional · about 15 minutes",
+  "intro": "<b>Skill: written method and checking.</b> Write the rule first, then the numbers. Check every minus sign.",
+  "blocks": [
+   {
+    "marks": 3,
+    "source": "AQA Maths 8300/3H, June 2023, Q9",
+    "stem": "1. The pie chart shows information about people at a fair during three days.",
+    "fig": {
+     "src": "fig/2023_3H_Q9_pie.png",
+     "alt": "Pie chart, not drawn accurately: Thursday 25°, Friday 80°, Saturday the rest.",
+     "label": "June 2023, Paper 3, Q9"
+    },
+    "q": "There were 132 <b>more</b> people on Friday than on Thursday.<br>Work out the number of people on Saturday.",
+    "lines": 6,
+    "answerLine": "____________"
+   },
+   {
+    "marks": 2,
+    "q": "2. Work out the midpoint of (−5, 8) and (3, −2).",
+    "lines": 3,
+    "answerLine": "( ______ , ______ )"
+   },
+   {
+    "marks": 3,
+    "q": "3. A line has equation 2<i>y</i> = 8<i>x</i> − 12.<br>(a) Write down its gradient. (b) Write down where it crosses the <i>y</i>-axis. (c) Work out where it crosses the <i>x</i>-axis.",
+    "lines": 6,
+    "pageBreak": true
+   },
+   {
+    "marks": 2,
+    "q": "4. The point (5, 2) is reflected in the line <i>x</i> = 1. Then the point (5, 2) is reflected in the line <i>y</i> = −1.<br>Write down the coordinates of each new point.",
+    "lines": 4
+   },
+   {
+    "marks": 2,
+    "q": "5. Ben says, “Shoe size is continuous, because you can have size 5½.” Is he right? Explain your answer.",
+    "lines": 3
+   }
+  ],
+  "selfcheck": [
+   "I wrote the rule before the numbers in every question.",
+   "My midpoint adds, then halves.",
+   "I divided every term by 2 in Question 3 before reading off the gradient.",
+   "My explain answer starts with the answer word.",
+   "Reflection: which question would you have got wrong in September? What changed?"
+  ],
+  "marking": [
+   {
+    "h": "Answers and marks",
+    "html": "<ul><li><b>1. (AQA June 2023 3H Q9), official mark scheme:</b> M1 80 – 25 or 55 (or 360 – 80 – 25 or 255; implied by 1 degree = 2.4 people); M1dep 132 ÷ their 55 × their 255 (or 132 ÷ 55 × 360 or 864, etc.); A1 <b>612</b>.<br><i>Why: Friday − Thursday = 55° = 132 people, so 1° = 2.4 people. Saturday = 360 − 105 = 255°, and 255 × 2.4 = 612.</i></li><li><b>2.</b> x: (−5 + 3) ÷ 2 = −1 <b>(1)</b>; y: (8 + −2) ÷ 2 = 3 <b>(1)</b>. Answer (−1, 3).</li><li><b>3.</b> Divide everything by 2: <i>y</i> = 4<i>x</i> − 6. (a) 4 <b>(1)</b> (b) (0, −6) <b>(1)</b> (c) y = 0, so 4x = 6, x = 1.5: (1.5, 0) <b>(1)</b>.</li><li><b>4.</b> In x = 1: (5, 2) is 4 to the right, so it lands 4 to the left: <b>(−3, 2)</b> <b>(1)</b>. In y = −1: (5, 2) is 3 above, so it lands 3 below: <b>(5, −4)</b> <b>(1)</b>.</li><li><b>5.</b> No: shoe size is <b>discrete</b> <b>(1)</b>, because sizes come in fixed steps (5, 5½, 6) with nothing in between; you can’t have size 5.37 <b>(1)</b>.</li></ul>Score: ____ / 12"
+   }
+  ],
+  "footer": "Written for Ember. Question 1: AQA GCSE Mathematics 8300/3H, June 2023, Q9 (© AQA, used for private practice). Questions 2–5 are original."
+ }
+}
