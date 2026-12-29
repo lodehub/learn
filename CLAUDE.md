@@ -88,6 +88,7 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 ## Content by learner
 
 ### Ember (secondary, weekly homework rhythm, currently Week 9 = Christmas holiday review)
+- Maths Challenge page (`ember/maths/jmc/`, home-page link "JMC"): countdown to the UKMT Junior Mathematical Challenge, links to UKMT's own paper PDFs (links only; papers, answers and solutions are never copied into the repo), and a hand-in form: 25 answers with a sure / not sure / guessed tag each, timed or not, sent through `send.js` (tool `jmc`). No answer key on the page. Feedback sheets for it may go in `ember/maths/jmc/feedback/`.
 Current (Week 9, optional holiday review, 21 Dec until term starts; all on the Practice engine with a `?print` written paper; topic "Holiday review" for Maths and Science):
 - Maths holiday mix: midpoint (add, then halve), the sign of the gradient, x-axis crossings (y = 0), reflecting in x = a / y = b, discrete vs continuous, ≤ class boundaries, pie charts. AQA 8300/1H Nov 2021 Q9 (octagon, lines of symmetry) and 2H June 2023 Q16 on screen; 3H June 2023 Q9 (pie chart) on paper (`maths/week9-holiday-mix/`)
 - Science holiday chains: the Group 7 arrow, observations, the term's Because Chains (breathing, diver, spanner, hydraulic jack with the word "pressure"). AQA 8462/1H June 2019 Q01.5 and June 2018 Q07.1 on screen; June 2022 Q05.1 on paper (`science/week9-holiday-chains/`)

@@ -16,6 +16,11 @@
       "badge": "Read",
       "title": "History reading shelf: articles by historians",
       "path": "history/reading/"
+    },
+    {
+      "badge": "JMC",
+      "title": "Maths Challenge: do a paper, hand in your answers",
+      "path": "maths/jmc/"
     }
   ],
   "subjects": [
