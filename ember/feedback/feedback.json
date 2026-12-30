@@ -1258,6 +1258,17 @@
         }
       ],
       "next": "Finish your sentence after parce que!"
+    },
+    {
+      "id": "2026-12-30-jmc-2020",
+      "date": "2026-12-30",
+      "subject": "Maths",
+      "title": "Maths Challenge 2020",
+      "tool": "maths/jmc/feedback/2026-12-30-2020.html",
+      "mark": "90 / 135",
+      "summary": "Q1 to Q10 all right, and Q17 (nine squares in a rectangle) sure and right. Three of the misses went wrong at the very last step: the right working, then an answer to a slightly different question.",
+      "next": "Open the sheet and do the five “try again” questions one at a time, before opening any hint. Then the twin questions.",
+      "items": []
     }
   ]
 }
