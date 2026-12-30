@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maths Challenge 2020: answers to your questions</title>
+<style>
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#222;max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.5em;margin:.2em 0} h2{font-size:1.15em;margin:0 0 .4em}
+.top{background:#fff4e8;border:1px solid #f0c9a0;border-radius:10px;padding:12px 16px;margin:12px 0}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 16px;margin:16px 0}
+.big{background:#eef8ee;border:1px solid #b9dcb9;border-radius:8px;padding:8px 12px;margin:10px 0}
+details{margin:6px 0;border:1px solid #e5e5e5;border-radius:8px;padding:6px 10px;background:#fafafa}
+summary{cursor:pointer;font-weight:600;color:#a04a00}
+.try{background:#f3f7ff;border-radius:8px;padding:10px 12px;margin-top:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0}
+select,input,textarea{font:inherit;padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+svg{max-width:100%;height:auto;display:block;margin:8px auto}
+#sendbar{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 0;display:flex;gap:12px;align-items:center}
+#sendbar button{font:inherit;font-weight:600;background:#c85d00;color:#fff;border:0;border-radius:8px;padding:8px 16px}
+.paper{display:none} .ans{margin-top:30px;font-size:.95em;color:#444}
+@media print{body{font-size:12pt;max-width:none;padding:0} .screen,#sendbar{display:none!important} .paper{display:block} details{border:0;background:none;padding:0} details>*{display:block} .card{page-break-inside:avoid} .ans{page-break-before:always} @page{size:A4;margin:16mm}}
+</style></head><body>
+<h1>Answers to your questions</h1>
+<div class="top">
+<p><b>Twins:</b> Q11, Q16 and Q18 all right. That means the wire grid, decimals from fractions and listing primes have clicked. Well done.</p>
+<p>You asked for help with <b>Q14</b>, and the <b>Q15</b> twin went wrong the same way as the real Q15. So here are both again, explained a different way.</p>
+</div>
+
+<section class="card"><h2>Q14: the angle outside a triangle</h2>
+<p>You asked: <i>“I’m not entirely sure about this one, I need help.”</i> Good call to ask. The whole question rests on one fact, so let’s build that fact first.</p>
+<svg viewBox="0 0 420 200" role="img" aria-label="A triangle with corners A, B and C. The side from B to C carries on past C. The outside angle at C is marked.">
+<polygon points="60,170 300,170 150,40" fill="#fff4e8" stroke="#333" stroke-width="2"/>
+<line x1="300" y1="170" x2="400" y2="170" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="40" y="188" font-size="18">B</text><text x="296" y="194" font-size="18">C</text><text x="142" y="30" font-size="18">A</text>
+<text x="80" y="160" font-size="16" fill="#a04a00">b</text><text x="143" y="70" font-size="16" fill="#a04a00">a</text><text x="268" y="160" font-size="16" fill="#a04a00">c</text>
+<path d="M 330 170 A 30 30 0 0 0 282 146" fill="none" stroke="#2a7a2a" stroke-width="2.5"/><text x="334" y="150" font-size="16" fill="#2a7a2a">outside</text>
+</svg>
+<ol>
+<li>Inside the triangle: a + b + c = 180°.</li>
+<li>On the straight line at C: c + outside = 180°.</li>
+<li>Both add up to 180 and both have c in them. Take c away from each and what is left must be equal: <b>outside = a + b</b>.</li>
+</ol>
+<div class="big"><b>The fact:</b> the outside angle of a triangle equals the two inside angles that are <i>not</i> next to it.</div>
+<div class="try"><b>Warm-up.</b> A triangle has inside angles 50° and 70°. One side next to the third corner is made longer. What is the outside angle at that third corner?
+<p class="paper">My answer: ______</p><div class="screen"><input data-id="r14-warm" data-q="2020 reply: Q14 warm-up" placeholder="degrees"></div>
+<details><summary>Check</summary><p>Two ways: the third angle is 180 − 50 − 70 = 60°, and the outside is 180 − 60 = 120°. Or straight from the fact: 50 + 70 = 120°. Same answer.</p></details></div>
+<p><b>Now Q14 again.</b> Open the paper at Q14. Find triangle KOL: the corners are K, O and L.</p>
+<details><summary>Step 1: what is inside the triangle at K?</summary><p>124° is <i>outside</i> the triangle, on the line through J and K. The inside angle at K is 180 − 124 = 56°.</p></details>
+<details><summary>Step 2: what is inside the triangle at O?</summary><p>Angle KOL is directly opposite angle PON where the two lines cross. Opposite angles are equal, so angle KOL is the same as angle PON. Call it x.</p></details>
+<details><summary>Step 3: use the fact</summary><p>Angle OLM is the outside angle at L. So OLM = (inside at K) + (inside at O) = 56 + x. The question says OLM is twice PON, so it is 2x. So 2x = 56 + x, which gives x = 56 and OLM = 112°.</p></details>
+<p class="paper">My answer to Q14: ______</p>
+<div class="screen"><label>My answer to Q14 now <select data-id="r14-retry" data-q="2020 reply: Q14 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div>
+<div class="try"><b>Then the twin from your first sheet.</b> In triangle PQR, angle P is 40°. The side QR is made longer, past R. The outside angle at R is three times as big as angle Q. What is angle Q?
+<div class="opts"><span><b>A</b> 20°</span><span><b>B</b> 30°</span><span><b>C</b> 40°</span><span><b>D</b> 60°</span><span><b>E</b> 120°</span></div>
+<p class="paper">My answer: ______</p><div class="screen"><select data-id="r14-twin" data-q="2020 reply: Q14 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div></div>
+</section>
+
+<section class="card"><h2>Q15: which group does the question want?</h2>
+<p>In the twin you chose 18. That is the number who study <b>both</b> languages, and in the real Q15 your 14 was also the “both” group. So your working is fine; the slip is the last step, every time.</p>
+<p>Try thinking of it as three boxes, not circles:</p>
+<svg viewBox="0 0 420 110" role="img" aria-label="Three boxes in a row: only French, both, only Spanish. A bracket over the first two says French.">
+<rect x="10" y="40" width="120" height="50" rx="8" fill="#fff4e8" stroke="#333"/><text x="70" y="70" font-size="15" text-anchor="middle">only French</text>
+<rect x="150" y="40" width="120" height="50" rx="8" fill="#eef8ee" stroke="#333"/><text x="210" y="70" font-size="15" text-anchor="middle">both</text>
+<rect x="290" y="40" width="120" height="50" rx="8" fill="#f3f7ff" stroke="#333"/><text x="350" y="70" font-size="15" text-anchor="middle">only Spanish</text>
+<path d="M 15 30 L 15 18 L 265 18 L 265 30" fill="none" stroke="#a04a00" stroke-width="2"/><text x="140" y="13" font-size="15" text-anchor="middle" fill="#a04a00">everyone who studies French</text>
+</svg>
+<div class="big"><b>The habit:</b> before you start, write down which boxes the question wants. “Study French” means <i>only French + both</i>. Then, at the end, add up exactly those boxes.</div>
+<details><summary>The twin, worked</summary><p>Only French + only Spanish + both = 48. Spanish students (only Spanish + both) = only French. So only French is half of 48 = 24, and only Spanish + both = 24. Both is 3 times only Spanish: 6 and 18. French = only French + both = 24 + 18 = 42. You had found the 18. One more step!</p></details>
+<div class="try"><b>New twin.</b> 30 children each have a cat or a dog, or both. The number who have a dog is the same as the number who have only a cat. Four times as many have both as have only a dog. How many children have a cat?
+<div class="opts"><span><b>A</b> 3</span><span><b>B</b> 12</span><span><b>C</b> 15</span><span><b>D</b> 18</span><span><b>E</b> 27</span></div>
+<p class="paper">Boxes the question wants: ______________ &nbsp; My answer: ______</p>
+<div class="screen"><label>Boxes the question wants <input data-id="r15-boxes" data-q="2020 reply: Q15 boxes she named" placeholder="e.g. only cat + both"></label>
+<label>My answer <select data-id="r15-twin" data-q="2020 reply: Q15 new twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+</section>
+
+<section class="card screen"><h2>Anything else?</h2>
+<label>Ask another question, or tell me if something here still doesn’t make sense.<textarea data-id="r-ask" data-q="2020 reply: her question" rows="3" placeholder="Type your question here"></textarea></label>
+<p>Also: you can still send your “try again” answers and “say it back” sentences from your first sheet. They tell me whether an idea has really stuck.</p>
+</section>
+
+<div class="ans"><h2>Answers</h2><p>Warm-up: 120°. Q14 twin: A (20°). New Q15 twin: E (27): only cat 15, only dog 3, both 12; cat = only cat + both = 15 + 12 = 27.</p></div>
+<div id="sendbar" class="screen"><button id="send">Send my answers and questions</button><span id="st">Your answers are kept on this device until you send them.</span></div>
+<script src="../../../../assets/send.js"></script>
+<script>
+(function(){
+  var KEY='ember:maths:jmc-fb', SAVE='ember:maths:jmc-fb:2020r:';
+  var els=[].slice.call(document.querySelectorAll('[data-id]'));
+  els.forEach(function(el){ var v=localStorage.getItem(SAVE+el.dataset.id); if(v) el.value=v;
+    el.addEventListener('input',function(){ localStorage.setItem(SAVE+el.dataset.id, el.value); }); el.addEventListener('change',function(){ localStorage.setItem(SAVE+el.dataset.id, el.value); }); });
+  if(window.LearnSend) LearnSend.init({key:KEY, title:'Maths Challenge 2020: answers to your questions', kind:'practice'});
+  var st=document.getElementById('st');
+  document.getElementById('send').onclick=function(){
+    if(!window.LearnSend||!LearnSend.enabled()){ st.textContent='Sending only works on the hub on your own device. Show this page to Papa instead.'; return; }
+    var n=0; els.forEach(function(el){ if(el.value.trim()){ n++; LearnSend.put('y2020-'+el.dataset.id,{type:'jmc-fb',q:el.dataset.q,answer:el.value.trim(),source:'JMC 2020 reply sheet'}); } });
+    if(!n){ st.textContent='Nothing to send yet.'; return; }
+    st.textContent='Sending…';
+    LearnSend.flush().then(function(r){ st.textContent = r==='offline' ? 'No internet: it will send next time you open this page.' : 'Sent. Thank you!'; });
+  };
+})();
+</script>
+<script src="../../../../assets/back.js"></script>
+</body></html>
