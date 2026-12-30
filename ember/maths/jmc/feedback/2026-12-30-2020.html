@@ -10,8 +10,12 @@ summary{cursor:pointer;font-weight:600;color:#a04a00}
 .twin{background:#f3f7ff;border-radius:8px;padding:10px 12px;margin-top:10px}
 .opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px} .o b{margin-right:3px}
 .line{color:#555} .habit{background:#eef8ee;border:1px solid #b9dcb9;border-radius:10px;padding:12px 16px}
-.printonly{display:none} .ans{margin-top:30px;font-size:.95em;color:#444}
-@media print{body{font-size:12pt;max-width:none;padding:0} .help{display:none} .printonly{display:block;page-break-before:always}
+.printonly{display:none} .paper{display:none}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0} .send input{min-width:16em} select,input,textarea{font:inherit;padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+.ask{margin-top:10px} .ask textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+#sendbar{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px 0;display:flex;gap:12px;align-items:center}
+#sendbar button{font:inherit;font-weight:600;background:#c85d00;color:#fff;border:0;border-radius:8px;padding:8px 16px} .ans{margin-top:30px;font-size:.95em;color:#444}
+@media print{body{font-size:12pt;max-width:none;padding:0} .help,.screen,#sendbar{display:none!important} .paper{display:block} .printonly{display:block;page-break-before:always}
 .card,.habit{page-break-inside:avoid} h3{page-break-after:avoid} .ans{page-break-before:always} @page{size:A4;margin:16mm}}
 </style></head><body>
 <h1>Maths Challenge 2020: your feedback</h1>
@@ -23,64 +27,94 @@ summary{cursor:pointer;font-weight:600;color:#a04a00}
 <p>Five questions you nearly had. Do them one at a time. Try first, then open a hint only if you are stuck. The twin questions use the same idea somewhere new; their answers are at the very end.</p>
 <section class="card"><h2>1. Try again: 2020 Q11 (the wire grid)</h2>
 <p>Open the paper at question 11. Last time you chose <b>B</b>. Have another go before opening anything.</p>
-<p class="line">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<p class="line paper">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<div class="screen send"><label>My new answer <select data-id="q11-retry" data-q="2020 Q11 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>Because <input data-id="q11-because" data-q="2020 Q11 retry: because" placeholder="one sentence"></label></div>
 <div class="help">
 <details><summary>Hint 1</summary><p>Does the 3 by 3 grid only have wires going across?</p></details>
 <details><summary>Hint 2</summary><p>In the 3 by 3 grid, count the wires going across and how long each one is. Then do the same for the wires going down. Do they add up to 24 cm?</p></details>
 <details><summary>Walkthrough</summary><ol><li>3 by 3 grid: 4 wires across, each 3 cm long = 12 cm. 4 wires down, each 3 cm = 12 cm. Total 24 cm. Good, that matches.</li><li>Why 4 wires and not 3? Like fence posts: 3 squares need 4 lines.</li><li>20 by 20 grid: 21 wires across, each 20 cm = 420 cm.</li><li>The same again going down: another 420 cm.</li><li>Total: 420 + 420 = 840 cm.</li></ol></details>
 <details><summary>Why your answer was tempting</summary><p>420 cm is the wires going across only. You did the tricky part (21 wires, not 20) and then forgot the wires going down.</p></details>
 </div>
-<p><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
-<p class="line">What I did last time (if the guess above is wrong): ______________________________</p>
-<div class="twin"><b>Twin question.</b> A tiler makes a rectangle of 1 cm square tiles, 10 tiles long and 6 tiles wide. She puts a thin line of grout along every edge of every tile, including the outside edges. What length of grout does she need?<div class="opts"><span class='o'><b>A</b> 120 cm</span> <span class='o'><b>B</b> 128 cm</span> <span class='o'><b>C</b> 132 cm</span> <span class='o'><b>D</b> 136 cm</span> <span class='o'><b>E</b> 140 cm</span></div><p class="line">My answer: ______</p></div>
+<p class="paper"><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
+<p class="line paper">What I did last time (if the guess above is wrong): ______________________________</p>
+<div class="screen ask"><label><b>Say it back.</b> The key idea is … because …<textarea data-id="q11-sayback" data-q="2020 Q11 say it back" rows="2" placeholder="The key idea is … because …"></textarea></label></div>
+<div class="screen ask"><label>What I did last time (only if the guess in “why it was tempting” is wrong)<input data-id="q11-lasttime" data-q="2020 Q11 what she did last time" style="display:block;width:100%;box-sizing:border-box;margin-top:4px"></label></div>
+<div class="twin"><b>Twin question.</b> A tiler makes a rectangle of 1 cm square tiles, 10 tiles long and 6 tiles wide. She puts a thin line of grout along every edge of every tile, including the outside edges. What length of grout does she need?<div class="opts"><span class='o'><b>A</b> 120 cm</span> <span class='o'><b>B</b> 128 cm</span> <span class='o'><b>C</b> 132 cm</span> <span class='o'><b>D</b> 136 cm</span> <span class='o'><b>E</b> 140 cm</span></div><p class="line paper">My answer: ______</p>
+<div class="screen send"><label>My answer <select data-id="q11-twin" data-q="2020 Q11 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+<div class="screen ask"><label><b>Got a question about this one?</b> Ask it here and it comes straight to Papa's coach.<textarea data-id="q11-ask" data-q="2020 Q11: her question" rows="3" placeholder="Type your question here"></textarea></label></div>
 </section><section class="card"><h2>2. Try again: 2020 Q14 (the angles where two lines cross)</h2>
 <p>Open the paper at question 14. Last time you chose <b>E</b>. Have another go before opening anything.</p>
-<p class="line">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<p class="line paper">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<div class="screen send"><label>My new answer <select data-id="q14-retry" data-q="2020 Q14 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>Because <input data-id="q14-because" data-q="2020 Q14 retry: because" placeholder="one sentence"></label></div>
 <div class="help">
 <details><summary>Hint 1</summary><p>124° is printed on the diagram. Is it the angle the question asks for, or a clue to get there?</p></details>
 <details><summary>Hint 2</summary><p>Find the angle inside the triangle at K first. Angles on a straight line add up to 180°.</p></details>
 <details><summary>Walkthrough</summary><ol><li>Call angle PON x. Then angle OLM is 2x.</li><li>Angle KOL is opposite angle PON where the two lines cross, so it is also x (vertically opposite angles are equal).</li><li>The angle inside the triangle at K is 180 − 124 = 56°.</li><li>Angle OLM is outside triangle KOL. An outside angle equals the two far inside angles added: 2x = x + 56.</li><li>So x = 56, and angle OLM = 2 × 56 = 112°.</li><li>Check: the inside angle at L is 180 − 112 = 68°. 56 + 56 + 68 = 180. ✓</li></ol></details>
 <details><summary>Why your answer was tempting</summary><p>124° is the only number on the diagram, so it is easy to pick it. When a question gives you one angle and asks for a different one, the answer is almost never the number you were given.</p></details>
 </div>
-<p><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
-<p class="line">What I did last time (if the guess above is wrong): ______________________________</p>
-<div class="twin"><b>Twin question.</b> In triangle PQR, angle P is 40°. The side QR is made longer, past R. The outside angle at R is three times as big as angle Q. What is angle Q?<div class="opts"><span class='o'><b>A</b> 20°</span> <span class='o'><b>B</b> 30°</span> <span class='o'><b>C</b> 40°</span> <span class='o'><b>D</b> 60°</span> <span class='o'><b>E</b> 120°</span></div><p class="line">My answer: ______</p></div>
+<p class="paper"><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
+<p class="line paper">What I did last time (if the guess above is wrong): ______________________________</p>
+<div class="screen ask"><label><b>Say it back.</b> The key idea is … because …<textarea data-id="q14-sayback" data-q="2020 Q14 say it back" rows="2" placeholder="The key idea is … because …"></textarea></label></div>
+<div class="screen ask"><label>What I did last time (only if the guess in “why it was tempting” is wrong)<input data-id="q14-lasttime" data-q="2020 Q14 what she did last time" style="display:block;width:100%;box-sizing:border-box;margin-top:4px"></label></div>
+<div class="twin"><b>Twin question.</b> In triangle PQR, angle P is 40°. The side QR is made longer, past R. The outside angle at R is three times as big as angle Q. What is angle Q?<div class="opts"><span class='o'><b>A</b> 20°</span> <span class='o'><b>B</b> 30°</span> <span class='o'><b>C</b> 40°</span> <span class='o'><b>D</b> 60°</span> <span class='o'><b>E</b> 120°</span></div><p class="line paper">My answer: ______</p>
+<div class="screen send"><label>My answer <select data-id="q14-twin" data-q="2020 Q14 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+<div class="screen ask"><label><b>Got a question about this one?</b> Ask it here and it comes straight to Papa's coach.<textarea data-id="q14-ask" data-q="2020 Q14: her question" rows="3" placeholder="Type your question here"></textarea></label></div>
 </section><section class="card"><h2>3. Try again: 2020 Q15 (tennis and football)</h2>
 <p>Open the paper at question 15. Last time you chose <b>B</b>. Have another go before opening anything.</p>
-<p class="line">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<p class="line paper">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<div class="screen send"><label>My new answer <select data-id="q15-retry" data-q="2020 Q15 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>Because <input data-id="q15-because" data-q="2020 Q15 retry: because" placeholder="one sentence"></label></div>
 <div class="help">
 <details><summary>Hint 1</summary><p>What does the question ask for: the children who play only football, or everyone who plays football?</p></details>
 <details><summary>Hint 2</summary><p>Draw two overlapping circles. The tennis players equal the “just football” players. So the 42 children split into two equal halves. Which halves?</p></details>
 <details><summary>Walkthrough</summary><ol><li>Three groups: only football (F), only tennis (T), both (B). F + T + B = 42.</li><li>Tennis players are T + B, and that equals F. So F + F = 42, which gives F = 21 and T + B = 21.</li><li>Twice as many play both as play just tennis: B = 2T. So T + 2T = 21, T = 7, B = 14.</li><li>Football players = everyone in the football circle = only football + both = 21 + 14 = 35.</li><li>Check: tennis players = 7 + 14 = 21, the same as only football. ✓</li></ol></details>
 <details><summary>Why your answer was tempting</summary><p>14 is the number who play both. If that is how you got it, you did most of the work right, then stopped before adding the children who play only football. This is a guess: if you got 14 another way, write how on the line below.</p></details>
 </div>
-<p><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
-<p class="line">What I did last time (if the guess above is wrong): ______________________________</p>
-<div class="twin"><b>Twin question.</b> 48 students each study French or Spanish, or both. The number who study Spanish is the same as the number who study only French. Three times as many study both languages as study only Spanish. How many students study French?<div class="opts"><span class='o'><b>A</b> 18</span> <span class='o'><b>B</b> 24</span> <span class='o'><b>C</b> 30</span> <span class='o'><b>D</b> 36</span> <span class='o'><b>E</b> 42</span></div><p class="line">My answer: ______</p></div>
+<p class="paper"><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
+<p class="line paper">What I did last time (if the guess above is wrong): ______________________________</p>
+<div class="screen ask"><label><b>Say it back.</b> The key idea is … because …<textarea data-id="q15-sayback" data-q="2020 Q15 say it back" rows="2" placeholder="The key idea is … because …"></textarea></label></div>
+<div class="screen ask"><label>What I did last time (only if the guess in “why it was tempting” is wrong)<input data-id="q15-lasttime" data-q="2020 Q15 what she did last time" style="display:block;width:100%;box-sizing:border-box;margin-top:4px"></label></div>
+<div class="twin"><b>Twin question.</b> 48 students each study French or Spanish, or both. The number who study Spanish is the same as the number who study only French. Three times as many study both languages as study only Spanish. How many students study French?<div class="opts"><span class='o'><b>A</b> 18</span> <span class='o'><b>B</b> 24</span> <span class='o'><b>C</b> 30</span> <span class='o'><b>D</b> 36</span> <span class='o'><b>E</b> 42</span></div><p class="line paper">My answer: ______</p>
+<div class="screen send"><label>My answer <select data-id="q15-twin" data-q="2020 Q15 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+<div class="screen ask"><label><b>Got a question about this one?</b> Ask it here and it comes straight to Papa's coach.<textarea data-id="q15-ask" data-q="2020 Q15: her question" rows="3" placeholder="Type your question here"></textarea></label></div>
 </section><section class="card"><h2>4. Try again: 2020 Q16 (putting a decimal point in 0625)</h2>
 <p>Open the paper at question 16. Last time you chose <b>D</b>. Have another go before opening anything.</p>
-<p class="line">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<p class="line paper">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<div class="screen send"><label>My new answer <select data-id="q16-retry" data-q="2020 Q16 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>Because <input data-id="q16-because" data-q="2020 Q16 retry: because" placeholder="one sentence"></label></div>
 <div class="help">
 <details><summary>Hint 1</summary><p>Can you turn each fraction into a decimal? Then look at its digits.</p></details>
 <details><summary>Hint 2</summary><p>Start with option A. What do you multiply 25 by to get 100?</p></details>
 <details><summary>Walkthrough</summary><ol><li>6/25: multiply top and bottom by 4 to get 24/100 = 0.24. Its digits are 2 and 4, not 0, 6, 2, 5. So it cannot be made.</li><li>Check the others: 5/8 = 0.625 (point after the 0).</li><li>1/16 = 0.0625 (point at the very start).</li><li>25/4 = 6¼ = 6.25 (point between the 6 and the 2).</li><li>25² = 625 (point at the end: 0625 is just 625).</li></ol></details>
 <details><summary>Why your answer was tempting</summary><p>25/4 looks big and strange, but it is 6¼, which is 6.25. You marked this one as a guess, so the stuck point was probably turning fractions into decimals. Worth knowing by heart: 1/8 = 0.125, so 5/8 = 0.625, and 1/16 = 0.0625. Anything over 25: multiply by 4 to get hundredths.</p></details>
 </div>
-<p><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
-<p class="line">What I did last time (if the guess above is wrong): ______________________________</p>
-<div class="twin"><b>Twin question.</b> You are given the digits “0375” and can put a decimal point at the start, at the end, or between any two digits. Which of these numbers can you not make?<div class="opts"><span class='o'><b>A</b> 3/8</span> <span class='o'><b>B</b> 15/4</span> <span class='o'><b>C</b> 3/80</span> <span class='o'><b>D</b> 3/40</span> <span class='o'><b>E</b> 375</span></div><p class="line">My answer: ______</p></div>
+<p class="paper"><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
+<p class="line paper">What I did last time (if the guess above is wrong): ______________________________</p>
+<div class="screen ask"><label><b>Say it back.</b> The key idea is … because …<textarea data-id="q16-sayback" data-q="2020 Q16 say it back" rows="2" placeholder="The key idea is … because …"></textarea></label></div>
+<div class="screen ask"><label>What I did last time (only if the guess in “why it was tempting” is wrong)<input data-id="q16-lasttime" data-q="2020 Q16 what she did last time" style="display:block;width:100%;box-sizing:border-box;margin-top:4px"></label></div>
+<div class="twin"><b>Twin question.</b> You are given the digits “0375” and can put a decimal point at the start, at the end, or between any two digits. Which of these numbers can you not make?<div class="opts"><span class='o'><b>A</b> 3/8</span> <span class='o'><b>B</b> 15/4</span> <span class='o'><b>C</b> 3/80</span> <span class='o'><b>D</b> 3/40</span> <span class='o'><b>E</b> 375</span></div><p class="line paper">My answer: ______</p>
+<div class="screen send"><label>My answer <select data-id="q16-twin" data-q="2020 Q16 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+<div class="screen ask"><label><b>Got a question about this one?</b> Ask it here and it comes straight to Papa's coach.<textarea data-id="q16-ask" data-q="2020 Q16: her question" rows="3" placeholder="Type your question here"></textarea></label></div>
 </section><section class="card"><h2>5. Try again: 2020 Q18 (two-digit primes)</h2>
 <p>Open the paper at question 18. Last time you chose <b>C</b>. Have another go before opening anything.</p>
-<p class="line">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<p class="line paper">My new answer: ______ &nbsp;&nbsp; Because: ____________________________________________</p>
+<div class="screen send"><label>My new answer <select data-id="q18-retry" data-q="2020 Q18 retry"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label>
+<label>Because <input data-id="q18-because" data-q="2020 Q18 retry: because" placeholder="one sentence"></label></div>
 <div class="help">
 <details><summary>Hint 1</summary><p>Which digits are not prime? Did you remember 0, 1 and 9?</p></details>
 <details><summary>Hint 2</summary><p>A two-digit prime can only end in 1, 3, 7 or 9. Which of those four are non-prime digits?</p></details>
 <details><summary>Walkthrough</summary><ol><li>Non-prime digits: 0, 1, 4, 6, 8, 9.</li><li>A two-digit prime must end in 1, 3, 7 or 9. Of those, only 1 and 9 are non-prime. So the number ends in 1 or 9.</li><li>The first digit can be 1, 4, 6, 8 or 9 (not 0). That gives 10 numbers to test: 11, 19, 41, 49, 61, 69, 81, 89, 91, 99.</li><li>Cross out: 49 = 7 × 7, 69 = 3 × 23, 81 = 9 × 9, 91 = 7 × 13, 99 = 9 × 11.</li><li>Left: 11, 19, 41, 61, 89. That is 5.</li></ol></details>
 <details><summary>Why your answer was tempting</summary><p>You were sure of this one, so probably one prime went missing from your list. 11 is easy to miss because it is hard to remember that 1 is not prime. 91 is a trap too, because it looks prime (it is 7 × 13). I can&#x27;t tell which happened: write the list you made on the line below.</p></details>
 </div>
-<p><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
-<p class="line">What I did last time (if the guess above is wrong): ______________________________</p>
-<div class="twin"><b>Twin question.</b> How many two-digit primes have both of their digits prime?<div class="opts"><span class='o'><b>A</b> 3</span> <span class='o'><b>B</b> 4</span> <span class='o'><b>C</b> 5</span> <span class='o'><b>D</b> 6</span> <span class='o'><b>E</b> 8</span></div><p class="line">My answer: ______</p></div>
+<p class="paper"><b>Say it back.</b> The key idea is ____________________________ because ____________________________.</p>
+<p class="line paper">What I did last time (if the guess above is wrong): ______________________________</p>
+<div class="screen ask"><label><b>Say it back.</b> The key idea is … because …<textarea data-id="q18-sayback" data-q="2020 Q18 say it back" rows="2" placeholder="The key idea is … because …"></textarea></label></div>
+<div class="screen ask"><label>What I did last time (only if the guess in “why it was tempting” is wrong)<input data-id="q18-lasttime" data-q="2020 Q18 what she did last time" style="display:block;width:100%;box-sizing:border-box;margin-top:4px"></label></div>
+<div class="twin"><b>Twin question.</b> How many two-digit primes have both of their digits prime?<div class="opts"><span class='o'><b>A</b> 3</span> <span class='o'><b>B</b> 4</span> <span class='o'><b>C</b> 5</span> <span class='o'><b>D</b> 6</span> <span class='o'><b>E</b> 8</span></div><p class="line paper">My answer: ______</p>
+<div class="screen send"><label>My answer <select data-id="q18-twin" data-q="2020 Q18 twin"><option></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></label></div></div>
+<div class="screen ask"><label><b>Got a question about this one?</b> Ask it here and it comes straight to Papa's coach.<textarea data-id="q18-ask" data-q="2020 Q18: her question" rows="3" placeholder="Type your question here"></textarea></label></div>
 </section>
 <div class="habit"><b>One habit for your next paper.</b> Before you pick a letter, read the last line of the question again and ask: <i>is my number the thing it asks for?</i> (Q11, Q14 and Q15 all went wrong right at that last step.)</div>
 <div class="printonly"><h2>Hints and walkthroughs</h2><h3>1. 2020 Q11 (the wire grid)</h3><p><b>Hint 1:</b> Does the 3 by 3 grid only have wires going across?</p><p><b>Hint 2:</b> In the 3 by 3 grid, count the wires going across and how long each one is. Then do the same for the wires going down. Do they add up to 24 cm?</p>
@@ -90,5 +124,24 @@ summary{cursor:pointer;font-weight:600;color:#a04a00}
 <p><b>Walkthrough:</b></p><ol><li>6/25: multiply top and bottom by 4 to get 24/100 = 0.24. Its digits are 2 and 4, not 0, 6, 2, 5. So it cannot be made.</li><li>Check the others: 5/8 = 0.625 (point after the 0).</li><li>1/16 = 0.0625 (point at the very start).</li><li>25/4 = 6¼ = 6.25 (point between the 6 and the 2).</li><li>25² = 625 (point at the end: 0625 is just 625).</li></ol><p><b>Why your answer was tempting:</b> 25/4 looks big and strange, but it is 6¼, which is 6.25. You marked this one as a guess, so the stuck point was probably turning fractions into decimals. Worth knowing by heart: 1/8 = 0.125, so 5/8 = 0.625, and 1/16 = 0.0625. Anything over 25: multiply by 4 to get hundredths.</p><h3>5. 2020 Q18 (two-digit primes)</h3><p><b>Hint 1:</b> Which digits are not prime? Did you remember 0, 1 and 9?</p><p><b>Hint 2:</b> A two-digit prime can only end in 1, 3, 7 or 9. Which of those four are non-prime digits?</p>
 <p><b>Walkthrough:</b></p><ol><li>Non-prime digits: 0, 1, 4, 6, 8, 9.</li><li>A two-digit prime must end in 1, 3, 7 or 9. Of those, only 1 and 9 are non-prime. So the number ends in 1 or 9.</li><li>The first digit can be 1, 4, 6, 8 or 9 (not 0). That gives 10 numbers to test: 11, 19, 41, 49, 61, 69, 81, 89, 91, 99.</li><li>Cross out: 49 = 7 × 7, 69 = 3 × 23, 81 = 9 × 9, 91 = 7 × 13, 99 = 9 × 11.</li><li>Left: 11, 19, 41, 61, 89. That is 5.</li></ol><p><b>Why your answer was tempting:</b> You were sure of this one, so probably one prime went missing from your list. 11 is easy to miss because it is hard to remember that 1 is not prime. 91 is a trap too, because it looks prime (it is 7 × 13). I can&#x27;t tell which happened: write the list you made on the line below.</p></div>
 <div class="ans"><h2>Twin answers</h2><ol style="list-style:none;padding:0"><li>Twin 1: D (136 cm): 7 lines across × 10 cm = 70 cm, plus 11 lines down × 6 cm = 66 cm.</li><li>Twin 2: A (20°): outside angle at R = P + Q, so 3Q = 40 + Q, 2Q = 40, Q = 20°. Check: inside R = 120°, and 40 + 20 + 120 = 180.</li><li>Twin 3: E (42): only French = 24, only Spanish = 6, both = 18. French = 24 + 18 = 42.</li><li>Twin 4: D (3/40): 3/40 = 0.075, which needs the digits 0, 7, 5 only. The others: 0.375, 3.75, 0.0375, 375.</li><li>Twin 5: B (4): the digits must be 2, 3, 5 or 7, and the number must end in 3 or 7. Test 23, 27, 33, 37, 53, 57, 73, 77. Primes: 23, 37, 53, 73.</li></ol></div>
+<div id="sendbar" class="screen"><button id="send">Send my answers and questions</button><span id="st">Your answers are kept on this device until you send them.</span></div>
+<script src="../../../../assets/send.js"></script>
+<script>
+(function(){
+  var KEY='ember:maths:jmc-fb', SAVE='ember:maths:jmc-fb:2020:';
+  var els=[].slice.call(document.querySelectorAll('[data-id]'));
+  els.forEach(function(el){ var v=localStorage.getItem(SAVE+el.dataset.id); if(v) el.value=v;
+    el.addEventListener('input',function(){ localStorage.setItem(SAVE+el.dataset.id, el.value); }); el.addEventListener('change',function(){ localStorage.setItem(SAVE+el.dataset.id, el.value); }); });
+  if(window.LearnSend) LearnSend.init({key:KEY, title:'Maths Challenge 2020 feedback', kind:'practice'});
+  var st=document.getElementById('st');
+  document.getElementById('send').onclick=function(){
+    if(!window.LearnSend||!LearnSend.enabled()){ st.textContent='Sending only works on the hub on your own device. Show this page to Papa instead.'; return; }
+    var n=0; els.forEach(function(el){ if(el.value.trim()){ n++; LearnSend.put('y2020-'+el.dataset.id,{type:'jmc-fb',q:el.dataset.q,answer:el.value.trim(),source:'JMC 2020 feedback sheet'}); } });
+    if(!n){ st.textContent='Nothing to send yet.'; return; }
+    st.textContent='Sending…';
+    LearnSend.flush().then(function(r){ st.textContent = r==='offline' ? 'No internet: it will send next time you open this page.' : 'Sent. Thank you!'; });
+  };
+})();
+</script>
 <script src="../../../../assets/back.js"></script>
 </body></html>
