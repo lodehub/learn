@@ -1,6 +1,10 @@
 {
   "subjects": [
     {
+      "slug": "echo",
+      "label": "Echo"
+    },
+    {
       "slug": "french",
       "label": "French"
     },
@@ -10,6 +14,13 @@
     }
   ],
   "items": [
+    {
+      "title": "Echo coach: today's cards, 13-week exam path",
+      "path": "echo/exam-coach/",
+      "type": "html",
+      "year": 2026,
+      "status": "current"
+    },
     {
       "title": "Phrase Lab: 12 weeks of everyday structures",
       "path": "french/phrase-lab/",
