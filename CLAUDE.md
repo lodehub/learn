@@ -51,7 +51,7 @@ Owner account: lodehub (anonymous by design).
 - Mobile-first, big tap targets, works on iPad Safari. Add a web manifest and service worker per child folder so each can be installed as a PWA (scoped to that folder).
 - Before pushing: open each page locally, check for broken links, then commit with a clear message.
 
-# Part 2: What exists (state as of 19 Dec 2026)
+# Part 2: What exists (state as of 2 Jan 2027)
 
 ## What it is
 
@@ -78,7 +78,7 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 - **Subject pages** show up to three sections: **Explore** (first-principles journeys, `"strand": "explore"`), **Practise** (HTML tools) and **Print** (PDFs and worksheets attached to a tool via `"print"`).
 - **All printables** shelf on each child's page, grouped by subject.
 - **Archive** toggle: `"status": "archived"` hides finished work without moving files (URLs and saved progress keep working). Grouped by year, then `topic`. Older items were archived to keep the latest two per subject for ember, ninja and bingo.
-- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 9`).
+- **This week** box: manifest top-level `"currentWeek": N`; items tagged `"week": N` show at the top with a tick each. Optional `"checkin"` path adds the half-term check-in link. Currently only ember uses it (`currentWeek: 10`).
 - **Print all this week** (`assets/print-week/?child=<slug>`): when two or more This-week items have a worksheet, the box shows a "Print all N worksheets" row. The page joins every current-week PDF (`print` or type "pdf") into one PDF in the browser (pdf-lib 1.17.1, MIT, vendored), in subject order, with ticks to leave sheets out and an optional blank page so each subject starts on a fresh sheet when printing double-sided. Reads the manifest, so nothing to update week to week.
 - **Back button** on every tool via `back.js` (needed when installed as an app).
 - **Offline and slow wifi** (`<slug>/sw.js`, one identical copy per child, cache `learn-v2`): pages and data wait at most 3 s for the network, then use the saved copy. After install, every current tool in the manifest (page, scripts, styles and the JSON its engine loads) is saved in the background, so it opens offline without being visited first. When changing it, edit one copy and copy it to the other three; bump `CACHE` only if old caches must be thrown away.
@@ -87,9 +87,9 @@ Privacy: slugs and labels only, never real names, schools or personal data. Comm
 
 ## Content by learner
 
-### Ember (secondary, weekly homework rhythm, currently Week 9 = Christmas holiday review)
+### Ember (secondary, weekly homework rhythm, currently Week 10 = first week of spring term)
 - Maths Challenge page (`ember/maths/jmc/`, home-page link "JMC"): countdown to the UKMT Junior Mathematical Challenge, links to UKMT's own paper PDFs (links only; papers, answers and solutions are never copied into the repo), and a hand-in form: 25 answers with a sure / not sure / guessed tag each, timed or not, sent through `send.js` (tool `jmc`). No answer key on the page. Feedback sheets for it may go in `ember/maths/jmc/feedback/`.
-Current (Week 9, optional holiday review, 21 Dec until term starts; all on the Practice engine with a `?print` written paper; topic "Holiday review" for Maths and Science):
+Current (Week 10, first week of spring term, w/c 4 Jan 2027): the Week 9 holiday review tools carried forward, barely used over the holiday and no spring topics known yet. Re-tagged week 10, wording changed from "optional holiday review" to "first week back", PDFs reprinted; folders keep their week9-* names so URLs and saved progress keep working. Topic "Autumn review" for Maths and Science. All on the Practice engine with a `?print` written paper:
 - Maths holiday mix: midpoint (add, then halve), the sign of the gradient, x-axis crossings (y = 0), reflecting in x = a / y = b, discrete vs continuous, ≤ class boundaries, pie charts. AQA 8300/1H Nov 2021 Q9 (octagon, lines of symmetry) and 2H June 2023 Q16 on screen; 3H June 2023 Q9 (pie chart) on paper (`maths/week9-holiday-mix/`)
 - Science holiday chains: the Group 7 arrow, observations, the term's Because Chains (breathing, diver, spanner, hydraulic jack with the word "pressure"). AQA 8462/1H June 2019 Q01.5 and June 2018 Q07.1 on screen; June 2022 Q05.1 on paper (`science/week9-holiday-chains/`)
 - English holiday review: Fezziwig's party, joy and happiness, Quote, effect, So What (AQA 8702/1N Nov 2021 Q02, *A Christmas Carol* Chapter 2 extract; extract-only version) (`english/week9-fezziwig/`)

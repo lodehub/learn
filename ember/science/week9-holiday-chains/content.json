@@ -1,7 +1,7 @@
 {
- "kicker": "Ember · Science · Holiday review",
- "title": "Holiday chains: the arrows, and the term’s best chains",
- "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Your warm-up last week was all right, and the Group 1 arrow is fixed. One thing still flips: the <b>Group 7</b> arrow when it is asked on its own. Then a look back at the chains from this term (breathing, divers, jacks, spanners), each finished with the quantity the question asks about. About 15 minutes on screen.",
+ "kicker": "Ember · Science · Week 10, first week back",
+ "title": "Back-to-school chains: the arrows, and the term’s best chains",
+ "sub": "First week back: this is your homework for Week 10 (you hardly got to it over the holiday, which is fine). Do it in two or three short sittings, and keep reading for fun. Your warm-up before the holidays was all right, and the Group 1 arrow is fixed. One thing still flips: the <b>Group 7</b> arrow when it is asked on its own. Then a look back at the chains from this term (breathing, divers, jacks, spanners), each finished with the quantity the question asks about. About 15 minutes on screen.",
  "skill": "The Because Chain: cause → so → effect → so → the thing the question asks about.",
  "target": "AQA “explain” marks (AO2) come from linked steps. Level 3 answers are “detailed and logically linked”. Each link starts “so…”, and the last link names the quantity in the question (pressure, force, reactivity).",
  "print": "week9-holiday-chains-written.pdf",
@@ -198,7 +198,7 @@
     {
      "type": "info",
      "tone": "big",
-     "html": "If you have time over the holiday, print the written paper: one real AQA prediction and three chains. Write each chain with “so” at the start of every link."
+     "html": "Print the written paper: one real AQA prediction and three chains. Write each chain with “so” at the start of every link."
     }
    ]
   },
@@ -227,8 +227,8 @@
   }
  ],
  "paper": {
-  "title": "Science holiday review (written)",
-  "sub": "Ember · optional · about 15 minutes",
+  "title": "Science Week 10: first week back (written)",
+  "sub": "Ember · Week 10 · about 15 minutes",
   "intro": "<b>Skill: the Because Chain.</b> Start every link with “so”. Finish with the thing the question asks about.",
   "blocks": [
    {

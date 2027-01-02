@@ -1,7 +1,7 @@
 {
- "kicker": "Ember · Maths · Holiday review",
- "title": "Holiday mix: signs, lines and data",
- "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Great news first: in your test revision you named <b>x = 6</b> and <b>y = −3</b> right first time, and moving minus terms across is fixed. This mix goes back over the slips that are left: adding (not subtracting) for a midpoint, the minus sign that belongs to the gradient, which letter is 0 on an axis, and ≤ in grouped tables. Two real AQA questions on screen, one on paper. About 15 minutes on screen.",
+ "kicker": "Ember · Maths · Week 10, first week back",
+ "title": "Back-to-school mix: signs, lines and data",
+ "sub": "First week back: this is your homework for Week 10 (you hardly got to it over the holiday, which is fine). Do it in two or three short sittings, and keep reading for fun. Great news first: in your test revision you named <b>x = 6</b> and <b>y = −3</b> right first time, and moving minus terms across is fixed. This mix goes back over the slips that are left: adding (not subtracting) for a midpoint, the minus sign that belongs to the gradient, which letter is 0 on an axis, and ≤ in grouped tables. Two real AQA questions on screen, one on paper. About 15 minutes on screen.",
  "skill": "Written method and checking: write the rule first, then the numbers, then check the sign.",
  "target": "AQA method marks (M1) come from working you write down. Write the rule (midpoint = add and halve; on the x-axis y = 0) before the numbers, so even a slip keeps the method mark.",
  "print": "week9-holiday-mix-written.pdf",
@@ -259,7 +259,7 @@
     {
      "type": "info",
      "tone": "big",
-     "html": "If you have time over the holiday, print the written paper: one real AQA pie-chart question and four short ones. Write the rule before the numbers. Answers and marks are on the last page."
+     "html": "Print the written paper: one real AQA pie-chart question and four short ones. Write the rule before the numbers. Answers and marks are on the last page."
     }
    ]
   },
@@ -288,8 +288,8 @@
   }
  ],
  "paper": {
-  "title": "Maths holiday review (written)",
-  "sub": "Ember · optional · about 15 minutes",
+  "title": "Maths Week 10: first week back (written)",
+  "sub": "Ember · Week 10 · about 15 minutes",
   "intro": "<b>Skill: written method and checking.</b> Write the rule first, then the numbers. Check every minus sign.",
   "blocks": [
    {

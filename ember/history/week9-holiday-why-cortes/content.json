@@ -1,7 +1,7 @@
 {
- "kicker": "Ember · History · Holiday review",
+ "kicker": "Ember · History · Week 10, first week back",
  "title": "Why did the Spanish win? Your So Whats, put together",
- "sub": "Holiday review: optional. Do it any time before term starts, in two or three short sittings. Reading for fun comes first! Your Tlaxcalan So What last week was grounded (2/2): that is <b>three in a row</b> (poll tax, smallpox, Tlaxcalans). The next step is to keep it up across a whole answer. Here you practise naming the group, then build one full paragraph on screen. The written paper asks for the whole answer: technology, allies and smallpox. About 15 minutes on screen.",
+ "sub": "First week back: this is your homework for Week 10 (you hardly got to it over the holiday, which is fine). Do it in two or three short sittings, and keep reading for fun. Your Tlaxcalan So What before the holidays was grounded (2/2): that is <b>three in a row</b> (poll tax, smallpox, Tlaxcalans). The next step is to keep it up across a whole answer. Here you practise naming the group, then build one full paragraph on screen. The written paper asks for the whole answer: technology, allies and smallpox. About 15 minutes on screen.",
  "skill": "So What? (one habit: after every Evidence sentence, one more sentence on what people wanted, feared or believed).",
  "target": "AQA Level 3 needs developed explanation: evidence, then what it shows. A grounded So What names the group (not “they”), says what they wanted, feared or believed, and points back at the exact words of the evidence.",
  "print": "week9-holiday-why-cortes-written.pdf",
@@ -152,7 +152,7 @@
     {
      "type": "info",
      "tone": "big",
-     "html": "If you have time over the holiday, print the written paper. It asks for the whole answer in three paragraphs: technology, the allies and smallpox. You can reuse your paragraph from above. Then do the claim check table."
+     "html": "Print the written paper. It asks for the whole answer in three paragraphs: technology, the allies and smallpox. You can reuse your paragraph from above. Then do the claim check table."
     }
    ]
   },
@@ -181,7 +181,7 @@
   }
  ],
  "paper": {
-  "title": "History holiday review: why did the Spanish win? (written)",
+  "title": "History Week 10: why did the Spanish win? (written)",
   "sub": "Ember · Three paragraphs · about 25 minutes",
   "intro": "<b>Skill: So What?</b> After every Evidence sentence, one more sentence: what did this show people <b>wanted</b>, <b>feared</b> or <b>believed</b>? Name the group. Use the facts on screen (A4–A8, B2–B7) or your class notes.",
   "blocks": [
